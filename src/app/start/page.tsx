@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { HobbyInput, toChip, type HobbyChip } from "@/components/HobbyInput";
 import { LevelPicker } from "@/components/LevelPicker";
 import type { HobbyLevel } from "@/domain/level";
+import { useAuth } from "@/state/AuthProvider";
 import { BowlProvider, useBowl } from "@/state/BowlProvider";
 
 const POPULAR = ["Sketching", "Guitar", "Japanese", "Lego", "Reading", "Dance", "Stargazing", "Puzzle games", "Exploring", "Gym", "Karaoke", "Making games"]
@@ -26,6 +27,7 @@ export default function StartPage() {
 
 function Onboarding() {
   const bowl = useBowl();
+  const auth = useAuth();
   const router = useRouter();
   const [chips, setChips] = useState<HobbyChip[]>([]);
   const [filling, setFilling] = useState(false);
@@ -145,7 +147,19 @@ function Onboarding() {
             <button type="submit" className="btn-primary cursor-pointer" disabled={!chips.length}>
               Fill my bowl ({chips.length} {chips.length === 1 ? "hobby" : "hobbies"})
             </button>
-            <p className="mt-3 text-sm text-muted">Saved in this browser only. No account needed.</p>
+            <p className="mt-3 text-sm text-muted">
+              {auth.status === "signedIn" ? (
+                "Saved to your account and synced across your devices."
+              ) : (
+                <>
+                  Saved in this browser —{" "}
+                  <Link href="/account" className="font-bold underline">
+                    sign in
+                  </Link>{" "}
+                  to sync across devices. No account needed to start.
+                </>
+              )}
+            </p>
           </div>
         </form>
       )}
