@@ -1,5 +1,5 @@
 import { Header } from "@/components/Header";
-import { DemoBowl, HeroCta } from "./landing-client";
+import { DemoBowl, HeroCta, LandingNav } from "./landing-client";
 
 const STEPS = [
   { emoji: "✍️", title: "Type your hobbies", body: "Guitar, Korean, Lego, birdwatching. Anything you keep meaning to get into." },
@@ -10,7 +10,7 @@ const STEPS = [
 export default function Home() {
   return (
     <main className="mx-auto max-w-[720px] px-4 pt-7 pb-16 sm:px-[18px]">
-      <Header />
+      <Header nav={<LandingNav />} />
       <section className="text-center">
         <p className="mx-auto max-w-[34ch] font-display text-[1.6rem] leading-snug font-semibold text-balance">
           Too many hobbies, never sure where to start?
