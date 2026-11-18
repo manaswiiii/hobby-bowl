@@ -16,9 +16,10 @@ async function bowl(level: HobbyLevel | undefined, ...names: string[]) {
 }
 
 describe("fitsLevel", () => {
-  it("beginner never gets advanced; expert never gets beginner", () => {
+  it("beginner gets only beginner chits; expert never gets beginner", () => {
     expect(fitsLevel("advanced", "beginner")).toBe(false);
-    expect(fitsLevel("intermediate", "beginner")).toBe(true);
+    expect(fitsLevel("intermediate", "beginner")).toBe(false);
+    expect(fitsLevel("beginner", "beginner")).toBe(true);
     expect(fitsLevel("beginner", "expert")).toBe(false);
     expect(fitsLevel("advanced", "intermediate")).toBe(true);
     expect(fitsLevel("any", "expert")).toBe(true);
@@ -35,11 +36,18 @@ describe("fitsLevel", () => {
 describe("level-filtered bowls (curated library)", () => {
   const ALL = ["Electric guitar", "CS research", "Making games", "Music theory", "Sketching", "Japanese", "Puzzle games", "Building apps"];
 
-  it("beginner bowls contain no advanced-only chits", async () => {
+  it("beginner bowls contain only beginner (or any) chits", async () => {
     const d = await bowl("beginner", ...ALL);
     const levels = d.chits.filter((c) => c.origin === "library" || c.origin === "combo").map((c) => chitLevel(c.id));
     expect(levels).not.toContain("advanced");
+    expect(levels).not.toContain("intermediate");
     expect(levels).toContain("beginner");
+  });
+
+  it("a French beginner never draws 'change your phone to French'", async () => {
+    const d = await bowl("beginner", "French");
+    expect(d.chits.some((c) => c.text.includes("phone to French"))).toBe(false);
+    expect(d.chits.filter((c) => c.hobbyKeys.includes("french")).length).toBeGreaterThanOrEqual(5);
   });
 
   it("expert bowls skip beginner chits when the hobby has enough others", async () => {
@@ -51,7 +59,7 @@ describe("level-filtered bowls (curated library)", () => {
 
   it("no level = every chit, like before", async () => {
     const d = await bowl(undefined, "Electric guitar");
-    expect(d.chits.filter((c) => c.hobbyKeys.includes("electric-guitar"))).toHaveLength(10);
+    expect(d.chits.filter((c) => c.hobbyKeys.includes("electric-guitar"))).toHaveLength(lib.raw.hobbies.find((h) => h.key === "electric-guitar")!.chits.length);
   });
 
   it("every hobby on its own keeps a usable bowl at every level", async () => {
@@ -62,19 +70,22 @@ describe("level-filtered bowls (curated library)", () => {
         const n = d.chits.filter((c) => c.hobbyKeys.includes(h.key)).length;
         const own = h.chits.length + (h.includes ? 4 : 0);
         if (n < Math.min(5, own)) counts.push(`${h.key}@${level}=${n}`);
+        // Beginners get real beginner chits, never the generic top-up.
+        if (level === "beginner") expect(d.chits.filter((c) => c.origin === "fallback")).toHaveLength(0);
       }
     }
     expect(counts, counts.join(", ")).toEqual([]);
   });
 
   it("changing level later swaps chits but keeps removed ones removed", async () => {
-    const d = await bowl("beginner", "Electric guitar");
-    const victim = d.chits.find((c) => c.hobbyKeys.includes("electric-guitar") && chitLevel(c.id) === "intermediate")!;
+    const d = await bowl("intermediate", "Electric guitar");
+    const victim = d.chits.find((c) => c.hobbyKeys.includes("electric-guitar") && chitLevel(c.id) === "beginner")!;
     let chits = d.chits.map((c) => (c.id === victim.id ? { ...c, removed: true } : c));
-    const expert = { ...d.profile, hobbies: d.profile.hobbies.map((h) => ({ ...h, level: "expert" as const })) };
-    chits = await rebuildChits(expert, chits, lib);
+    const withLevel = (level: HobbyLevel) => ({ ...d.profile, hobbies: d.profile.hobbies.map((h) => ({ ...h, level })) });
+    chits = await rebuildChits(withLevel("expert"), chits, lib);
     const active = chits.filter((c) => !c.removed && c.hobbyKeys.includes("electric-guitar"));
     expect(active.map((c) => chitLevel(c.id))).not.toContain("beginner");
+    chits = await rebuildChits(withLevel("beginner"), chits, lib);
     expect(chits.find((c) => c.id === victim.id)?.removed).toBe(true);
   });
 });

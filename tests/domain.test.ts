@@ -76,7 +76,7 @@ describe("building a bowl", () => {
   it("Lego gives its curated chits plus wildcards", async () => {
     const d = await bowlFor("Lego");
     const lego = d.chits.filter((c) => c.hobbyKeys.includes("lego"));
-    expect(lego.length).toBe(5);
+    expect(lego.length).toBe(lib.raw.hobbies.find((h) => h.key === "lego")!.chits.length);
     expect(lego.every((c) => c.origin === "library")).toBe(true);
     expect(d.chits.some((c) => c.origin === "wildcard")).toBe(true);
   });
@@ -127,7 +127,7 @@ describe("removed chits stay removed", () => {
     expect(activeChits(chits).some((c) => c.hobbyKeys.includes("lego"))).toBe(false);
     chits = await rebuildChits(withDance, chits, lib, NOW);
     expect(chits.find((c) => c.id === victim.id)?.removed).toBe(true);
-    expect(activeChits(chits).filter((c) => c.hobbyKeys.includes("lego"))).toHaveLength(4);
+    expect(activeChits(chits).filter((c) => c.hobbyKeys.includes("lego"))).toHaveLength(lib.raw.hobbies.find((h) => h.key === "lego")!.chits.length - 1);
   });
   it("keeps edits and custom chits", () => {
     const base: UserChit = { id: "lib:c1", hobbyKeys: ["sketching"], category: "quick", text: "orig", guideKeys: ["sketching"], origin: "library", createdAt: NOW };

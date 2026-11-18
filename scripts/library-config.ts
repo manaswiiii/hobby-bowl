@@ -218,4 +218,198 @@ export const TAG_FIXES: Record<string, Partial<{ level: "any" | "beginner" | "in
   c170: { level: "any" }, // Toastmasters / debate meetup welcomes beginners
   c127: { level: "any" }, // read a translated novel
   c48: { level: "intermediate" }, // flags quiz on a whole continent
+  c132: { level: "advanced" }, // whole phone in French for a day
+  c128: { level: "intermediate" }, // narrate everything in French
+};
+
+type Extra = { id: string; category: "quick" | "medium" | "big"; text: string; level: "beginner" | "intermediate" | "advanced" | "any" };
+const mk = (level: Extra["level"]) => (id: string, category: Extra["category"], text: string): Extra => ({ id, category, text, level });
+const b = mk("beginner");
+const i = mk("intermediate");
+const a = mk("advanced");
+const any = mk("any");
+
+/**
+ * Chits added for the general site, written to be specific and playful.
+ * The founder's library assumed existing skills, so most hobbies needed real
+ * first steps for a "Beginner" bowl (every hobby has 5+ beginner chits), plus a
+ * few creative extras at other levels. Keyed by data guide name.
+ */
+export const EXTRA_CHITS: Record<string, Extra[]> = {
+  "electric guitar": [
+    b("x1", "quick", "Make one string sound like a car engine, a cat and rain, just by how you pick it"),
+    b("x2", "quick", "Invent a riff using only the open low E and the 3rd fret, and give it a dramatic name"),
+    i("x3", "medium", "Write a 30-second theme song for your pet, your roommate or your houseplant"),
+    a("x4", "big", "Arrange a video-game or cartoon theme for distorted guitar and record it"),
+  ],
+  "music theory": [
+    b("x5", "quick", "Play a major chord, then a minor one, and describe each mood in a single word"),
+    b("x6", "quick", "Tap out the rhythm of your full name and loop it into a 4-beat pattern"),
+    b("x7", "medium", "Hum the bassline of 3 songs you love and notice which notes they lean on"),
+    i("x8", "medium", "Rewrite a nursery rhyme in a minor key so it sounds like a horror movie"),
+  ],
+  "acoustic guitar & singing": [
+    b("x9", "quick", "Learn G, C and D, then play Happy Birthday using only those three"),
+    b("x10", "quick", "Sing your grocery list to the tune of a pop song you know"),
+    i("x11", "medium", "Write a 4-line song about your morning over just two chords"),
+  ],
+  "recording songs": [
+    b("x12", "quick", "Record 10 sounds around your home and loop them into a 15-second beat"),
+    b("x13", "quick", "Record the same sentence 5 ways: whisper, shout, sing, robot and sportscaster"),
+    b("x14", "medium", "Record a 1-minute sound postcard of one place, no talking, just what you hear"),
+    i("x15", "medium", "Record a cover where every instrument is made with your mouth"),
+  ],
+  karaoke: [
+    b("x16", "quick", "Find your signature song: try 3 that fit your voice and pick the winner"),
+    any("x17", "medium", "Film your most dramatic 60-second lip-sync, costume encouraged"),
+  ],
+  dance: [
+    b("x18", "quick", "Dance like a different animal for each song on a 3-song shuffle"),
+    i("x19", "medium", "Choreograph 16 counts to an ad jingle that's stuck in your head"),
+  ],
+  gym: [
+    b("x20", "quick", "Do a deck-of-cards workout: each suit is a move, the number is the reps, 15 minutes"),
+    b("x21", "quick", "Learn one stretch for every body part you trained this week"),
+    b("x22", "medium", "Follow a beginner full-body workout video and rate each move out of 5"),
+    b("x23", "big", "Book a free intro session at a gym and ask the trainer your 3 biggest questions"),
+    any("x24", "medium", "Build a 20-minute playlist where every song switches to a new exercise"),
+  ],
+  "sticker book": [
+    b("x25", "quick", "Make a sticker page that tells the story of your week with no words at all"),
+    i("x26", "medium", "Draw a sticker sheet of your own face in 6 different moods"),
+  ],
+  sketching: [
+    b("x27", "quick", "Turn 5 random scribbles or coffee stains into tiny creatures"),
+    i("x28", "medium", "Draw what's in your bag as museum artifacts, each with a fancy label"),
+  ],
+  puzzle: [
+    b("x29", "medium", "Make your own 12-piece puzzle from a cereal box and one of your drawings"),
+    i("x30", "quick", "Build any 20 pieces without ever looking at the box picture"),
+  ],
+  lego: [
+    b("x31", "quick", "Build a tiny creature from exactly 10 bricks and give it a name and backstory"),
+    b("x32", "quick", "Build today's breakfast out of bricks"),
+    b("x33", "medium", "Recreate your favorite emoji flat on a baseplate"),
+    i("x34", "big", "Build a mini diorama of your room and hide a minifig in it for a friend to find"),
+  ],
+  "reading novels": [
+    b("x35", "quick", "Read the first page of 5 books and keep going only with the one that hooks you"),
+    i("x36", "medium", "Cast the movie of your current book: pick an actor for every main character"),
+  ],
+  languages: [
+    b("x37", "quick", "Label 10 things in your room with sticky notes in the language you're learning"),
+    b("x38", "quick", "Switch one app on your phone to your new language and see how much you can guess"),
+    b("x39", "medium", "Learn 10 food words, then name everything on your plate at dinner"),
+  ],
+  french: [
+    b("x40", "quick", "Find 5 French words that look like English ones and use them all in one silly sentence"),
+    i("x41", "medium", "Write a tiny café menu in French, with prices, and draw each dish"),
+    b("x103", "quick", "Learn 5 café phrases, then order your next drink at home in French, out loud"),
+    b("x104", "medium", "Watch a cartoon you already know well, dubbed in French"),
+  ],
+  japanese: [
+    b("x42", "quick", "Learn to write your name in katakana"),
+    b("x105", "quick", "Count to 10 in Japanese on your fingers, then count everything on your desk"),
+    i("x43", "medium", "Read one simple manga page and translate just the sound effects"),
+  ],
+  korean: [
+    b("x44", "quick", "Write the names of 5 K-pop groups or K-dramas you know in Hangul"),
+    b("x106", "quick", "Learn 5 Korean food words, then use them to describe your lunch"),
+    i("x45", "medium", "Translate the label on a Korean snack, then taste it and review it in Korean"),
+  ],
+  geography: [
+    b("x46", "quick", "Point blindly at a map, then learn 3 surprising things about where you landed"),
+    i("x47", "medium", "Plan an imaginary road trip across one country using only tiny towns"),
+  ],
+  history: [
+    b("x48", "quick", "Pick a random year and find out what an ordinary person ate for dinner then"),
+    b("x49", "quick", "Ask an older relative about the first phone they ever owned and write it down"),
+    b("x50", "medium", "Draw a timeline of your own life with 10 events, like a history textbook would"),
+    i("x51", "medium", "Write a fake newspaper front page from the day your town was founded"),
+  ],
+  "science & the body": [
+    b("x52", "quick", "Check your heart rate, do 20 jumping jacks, check again and explain the jump"),
+    b("x53", "quick", "Find out why onions make you cry, then test one trick to stop it"),
+    b("x54", "medium", "Make a rainbow with a glass of water and a sunny window, then explain how"),
+  ],
+  "cs research": [
+    b("x55", "quick", "Read a famous paper's abstract out loud and explain it to a rubber duck"),
+    b("x56", "quick", "Take one CS buzzword you keep hearing and find its simplest explanation in 3 places"),
+    b("x57", "medium", "Watch one conference talk at 1.5x and write down the 3 things you understood"),
+    b("x58", "medium", "Explain one research idea to a 10-year-old in 5 sentences, then check it against the paper"),
+    a("x59", "big", "Turn a paper's main figure into a hand-drawn comic strip that explains it"),
+  ],
+  "english vocabulary": [
+    b("x60", "quick", "Collect 3 words other languages have and English doesn't, like hygge, and use one today"),
+    i("x61", "quick", "Write a 6-word story using 3 words you learned this week"),
+  ],
+  "speaking & articulation": [
+    b("x62", "quick", "Give a 60-second retirement toast to an object in your room"),
+    i("x63", "medium", "Explain your favorite hobby to an imaginary 5-year-old, then to an imaginary professor"),
+  ],
+  "exploring places": [
+    b("x64", "medium", "Go for a walk where you flip a coin at every corner: heads left, tails right"),
+    b("x65", "quick", "Photograph 10 things nearby that are all the same color"),
+  ],
+  "stargazing & astronomy": [
+    b("x66", "quick", "Sketch the moon tonight and guess its phase before you look it up"),
+    b("x67", "quick", "Find the brightest dot in the sky and use a free app to see if it's a planet"),
+    i("x68", "medium", "Invent your own constellation from real stars and write the myth behind it"),
+  ],
+  mythology: [
+    b("x69", "quick", "Find out which god or creature each day of the week is named after"),
+    b("x70", "quick", "Read one myth and retell it in exactly 5 emoji"),
+    b("x71", "medium", "Draw a mythical monster using only its written description, no image search"),
+    i("x72", "medium", "Write a myth that explains something modern, like why Wi-Fi drops at night"),
+  ],
+  documentaries: [
+    b("x73", "quick", "Watch the first 15 minutes of a documentary on a topic you know nothing about"),
+    b("x74", "medium", "Watch a nature documentary on mute and narrate it yourself"),
+    i("x75", "big", "Film a 3-minute mini-documentary about a friend's hobby"),
+  ],
+  "memory techniques": [
+    b("x76", "quick", "Memorize a 5-item shopping list by turning it into a ridiculous story"),
+    b("x77", "quick", "Learn 5 new names today by picturing a silly image for each one"),
+    b("x78", "medium", "Build a memory palace in your home and store the 8 planets in it"),
+    b("x79", "medium", "Memorize a short poem line by line, then recite it to someone"),
+  ],
+  "flags & capitals": [
+    b("x80", "quick", "Learn the flags of the 5 countries closest to you"),
+    b("x81", "quick", "Pick 5 flags and guess what their colors stand for before checking"),
+    b("x82", "medium", "Design a flag for your household or friend group, with a meaning for every color"),
+  ],
+  "making a small game": [
+    b("x83", "quick", "Add one new rule to a game you already know and play a round with it"),
+    b("x84", "medium", "Make a clickable mini game in Scratch, no installs needed"),
+    b("x85", "medium", "Design a board game on paper that only needs one die and some coins"),
+  ],
+  "building apps for my hobbies": [
+    b("x86", "quick", "Write down one daily annoyance an app could fix, in a single sentence"),
+    b("x87", "medium", "Make a web page of your top 10 hobbies with an emoji each, using only HTML"),
+    b("x88", "medium", "Build a hobby tracker in a spreadsheet with checkboxes before you code anything"),
+    b("x89", "big", "Follow a beginner tutorial to build a button that picks a random hobby"),
+  ],
+  "3d modeling & printing": [
+    b("x90", "quick", "Open Tinkercad and build a tiny house from three shapes"),
+    b("x91", "medium", "Model a keychain with your initials in Tinkercad"),
+    b("x92", "medium", "Model your favorite mug as closely as you can, handle included"),
+  ],
+  "puzzle games": [
+    b("x93", "quick", "Do one easy sudoku in pen, no erasing allowed"),
+    b("x94", "quick", "Solve today's word puzzle starting with the strangest word you can think of"),
+  ],
+  "martial arts": [b("x95", "quick", "Learn a fighting stance from a beginner video and hold it through one whole song")],
+  "skateboarding / roller skating": [
+    b("x96", "quick", "Practice falling safely on grass with your pads on"),
+    b("x97", "quick", "Balance on your board or skates on carpet for one full song"),
+    b("x98", "medium", "Watch a beginner stopping tutorial, then practice it on flat ground"),
+  ],
+  volunteering: [
+    b("x99", "quick", "Write 3 causes you care about and one tiny thing you could do for each this week"),
+    b("x100", "medium", "Do a 1-hour mini cleanup of your street or a nearby park"),
+  ],
+  thrifting: [
+    b("x101", "quick", "Look up thrift stores near you and pick one to visit this week"),
+    b("x102", "big", "Find the weirdest item under $5 at a thrift store and explain why you love it"),
+  ],
 };

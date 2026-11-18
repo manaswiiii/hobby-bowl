@@ -1,12 +1,13 @@
 /**
  * Per-hobby level personalization.
- * A chit fits if it's at most one step from the user's level ("any" always fits):
- *   beginner     → beginner + intermediate   (never advanced-only)
+ * Which chit levels each user level gets ("any" always fits):
+ *   beginner     → beginner only            (real first steps, nothing that assumes the basics)
  *   intermediate → everything
- *   expert       → intermediate + advanced   (skips first-steps chits)
+ *   expert       → intermediate + advanced  (skips first-steps chits)
  *
- * Beginners NEVER get advanced-only chits (hard rule, SPEC §10). For other levels,
- * if filtering would leave a hobby too thin, its chits are kept unfiltered.
+ * The beginner rule is strict (SPEC §10: never advanced-only chits; we go further and
+ * skip intermediate too). For experts, if filtering would leave a hobby too thin,
+ * its chits are kept unfiltered.
  */
 import type { LibraryChit } from "./schemas";
 
@@ -27,6 +28,7 @@ export const MIN_CHITS_PER_HOBBY = 5;
 
 export function fitsLevel(chitLevel: LibraryChit["level"], userLevel: HobbyLevel | undefined): boolean {
   if (!userLevel || !chitLevel || chitLevel === "any") return true;
+  if (userLevel === "beginner") return chitLevel === "beginner";
   return Math.abs(CHIT_RANK[chitLevel] - USER_RANK[userLevel]) <= 1;
 }
 

@@ -8,7 +8,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Library, type ComboChit, type Hobby, type LibraryChit } from "../src/domain/schemas";
-import { CHIT_OVERRIDES, CHIT_REASSIGN, GUIDE_OVERRIDES, HOBBIES, LA_LOCALE, TAG_FIXES } from "./library-config";
+import { CHIT_OVERRIDES, CHIT_REASSIGN, EXTRA_CHITS, GUIDE_OVERRIDES, HOBBIES, LA_LOCALE, TAG_FIXES } from "./library-config";
 
 type RawChit = { id: string; category: "quick" | "medium" | "big" | "wild"; text: string; hobby: string; guideKeys: string[] };
 type RawGuide = { why: string; steps: string[]; links: { label: string; url: string }[] };
@@ -70,6 +70,16 @@ for (const c of raw.chits) {
   }
 }
 
+let extras = 0;
+for (const [guideName, chits] of Object.entries(EXTRA_CHITS)) {
+  const h = hobbies.get(keyOf(guideName))!;
+  for (const c of chits) {
+    if (c.text.length > 120) throw new Error(`Extra chit ${c.id} is over 120 characters`);
+    h.chits.push({ ...c, ...TAG_FIXES[c.id] });
+    extras++;
+  }
+}
+
 const library = Library.parse({
   version: 1,
   categories: raw.categories,
@@ -86,5 +96,5 @@ const out = resolve(root, "src/data/library.json");
 writeFileSync(out, JSON.stringify(library, null, 1) + "\n");
 const chitCount = library.hobbies.reduce((n, h) => n + h.chits.length, 0) + library.combos.length;
 console.log(
-  `Wrote ${out}\n  ${library.hobbies.length} hobbies, ${chitCount} chits (${library.combos.length} combos), ${rewritten} chits rewritten`,
+  `Wrote ${out}\n  ${library.hobbies.length} hobbies, ${chitCount} chits (${library.combos.length} combos, ${extras} added chits), ${rewritten} chits rewritten`,
 );

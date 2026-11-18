@@ -155,6 +155,21 @@ export function DrawStage({ demo = false }: { demo?: boolean }) {
           </span>
         )}
       </div>
+      {!demo && data.done.length > 0 && (
+        <div className="text-center">
+          <button
+            type="button"
+            className="cursor-pointer rounded-full px-3 py-1.5 text-[.85rem] font-bold text-muted hover:bg-card hover:text-ink"
+            onClick={() => {
+              if (!confirm("Reset your done marks? Your chits stay. Done this week, all-time and your streak go back to 0.")) return;
+              setCelebrate(null);
+              bowl.clearDone();
+            }}
+          >
+            ↺ Reset done marks
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -34,8 +34,9 @@ For "new", write:
 - chits: 8 to 10 chits. Spread across categories: about 3-4 "quick" (15-30 min), 3 "medium" (~1 hour), 2-3 "big" (2+ hours, often going somewhere or with friends). Rules for every chit:
   - starts with a verb, ${MAX_CHIT_CHARS} characters max, one sentence, no trailing period;
   - specific and doable in its time, never vague ("Practice birdwatching" is bad; "Identify 3 birds outside your window using the Merlin app" is good);
+  - creative and playful: most chits should have a twist, like a constraint, a mini game, a funny angle or a surprising combination ("Dance like a different animal for each song on a 3-song shuffle", "Give a 60-second retirement toast to an object in your room", "Draw what's in your bag as museum artifacts, each with a fancy label"). At most one "watch a tutorial" chit; avoid bland ones like "practice X for 30 minutes";
   - quick and medium chits need no gear purchases; mostly free; no place names or city-specific spots;
-  - cover every skill level so beginners and experts both get a full bowl: at least 3 "beginner" (first steps, no prior skill), 3 "intermediate" (assumes the basics) and 2 "advanced" (stretch goals for experienced people); use "any" only for chits that truly suit everyone;
+  - cover every skill level so beginners and experts both get a full bowl: at least 4 "beginner" (true first steps someone who has never tried it could do today), 3 "intermediate" (assumes the basics) and 2 "advanced" (stretch goals for experienced people); use "any" only for chits that truly suit everyone;
   - tag level, cost, social and setting honestly.
 - why: one encouraging line on why this hobby is worth it.
 - steps: exactly 3 concrete first steps for a total beginner.
