@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Nunito } from "next/font/google";
+import { Footer } from "@/components/Footer";
 import { AuthProvider } from "@/state/AuthProvider";
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${fraunces.variable} ${nunito.variable} antialiased`}>
       <body className="min-h-dvh">
         <AuthProvider>{children}</AuthProvider>
+        <Footer />
       </body>
     </html>
   );
