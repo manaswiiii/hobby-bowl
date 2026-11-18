@@ -6,6 +6,8 @@ import { useState } from "react";
 import { FillingBowl } from "@/components/FillingBowl";
 import { Header } from "@/components/Header";
 import { HobbyInput, toChip, type HobbyChip } from "@/components/HobbyInput";
+import { LevelPicker } from "@/components/LevelPicker";
+import type { HobbyLevel } from "@/domain/level";
 import { BowlProvider, useBowl } from "@/state/BowlProvider";
 
 const POPULAR = ["Sketching", "Guitar", "Japanese", "Lego", "Reading", "Dance", "Stargazing", "Puzzle games", "Exploring", "Gym", "Karaoke", "Making games"]
@@ -28,6 +30,7 @@ function Onboarding() {
   const [chips, setChips] = useState<HobbyChip[]>([]);
   const [filling, setFilling] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [levels, setLevels] = useState<Record<string, HobbyLevel | undefined>>({});
 
   const toggle = (chip: HobbyChip) =>
     setChips((cs) => (cs.some((c) => c.key === chip.key) ? cs.filter((c) => c.key !== chip.key) : [...cs, chip]));
@@ -37,7 +40,7 @@ function Onboarding() {
     setFilling(true);
     setError(null);
     try {
-      const [{ rejected }] = await Promise.all([bowl.create(chips.map((c) => c.name)), new Promise((r) => setTimeout(r, MIN_ANIMATION_MS))]);
+      const [{ rejected }] = await Promise.all([bowl.create(chips.map((c) => c.name), chips.map((c) => levels[c.key])), new Promise((r) => setTimeout(r, MIN_ANIMATION_MS))]);
       if (rejected.length) {
         const bad = new Set(rejected.map((r) => r.input));
         setChips((cs) => cs.filter((c) => !bad.has(c.name)));
@@ -99,6 +102,31 @@ function Onboarding() {
               })}
             </div>
           </div>
+
+          {chips.length > 0 && (
+            <section className="panel mt-4 p-4 sm:p-5" aria-labelledby="levels-h">
+              <h2 id="levels-h" className="font-extrabold">
+                How into each one? <span className="font-semibold text-muted">(optional)</span>
+              </h2>
+              <p className="mt-0.5 mb-3 text-sm text-muted">
+                Beginners get first steps, experts get stretch goals. Skip it to get a bit of everything.
+              </p>
+              <ul className="flex flex-col">
+                {chips.map((c) => (
+                  <li key={c.key} className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-line py-2 last:border-0">
+                    <span className="font-bold">
+                      <span aria-hidden>{c.emoji ?? "✨"}</span> {c.name}
+                    </span>
+                    <LevelPicker
+                      label={`Your level in ${c.name}`}
+                      value={levels[c.key]}
+                      onChange={(lv) => setLevels((l) => ({ ...l, [c.key]: lv }))}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {unknown.length > 0 && (
             <p className="mt-4 rounded-xl bg-wild-bg px-4 py-3 text-[.92rem]">

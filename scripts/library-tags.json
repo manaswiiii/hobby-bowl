@@ -1,0 +1,1298 @@
+{
+ "c5": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c9": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c15": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c27": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c74": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c75": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c76": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c77": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c78": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c79": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c26": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c39": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c58": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c80": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c81": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c82": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c83": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c84": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c22": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c85": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c86": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c87": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c88": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c89": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "friends",
+  "setting": "home"
+ },
+ "c34": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c49": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c90": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c91": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c92": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c93": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c94": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "friends",
+  "setting": "home"
+ },
+ "c12": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c50": {
+  "level": "any",
+  "cost": "low",
+  "social": "friends",
+  "setting": "out"
+ },
+ "c95": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c96": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c97": {
+  "level": "any",
+  "cost": "low",
+  "social": "friends",
+  "setting": "out"
+ },
+ "c98": {
+  "level": "any",
+  "cost": "paid",
+  "social": "friends",
+  "setting": "out"
+ },
+ "c24": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c52": {
+  "level": "beginner",
+  "cost": "low",
+  "social": "either",
+  "setting": "out"
+ },
+ "c57": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c60": {
+  "level": "any",
+  "cost": "low",
+  "social": "friends",
+  "setting": "out"
+ },
+ "c99": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c100": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c101": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c102": {
+  "level": "beginner",
+  "cost": "low",
+  "social": "either",
+  "setting": "out"
+ },
+ "c103": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c104": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c105": {
+  "level": "intermediate",
+  "cost": "paid",
+  "social": "either",
+  "setting": "out"
+ },
+ "c0": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c106": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c107": {
+  "level": "any",
+  "cost": "low",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c108": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c109": {
+  "level": "any",
+  "cost": "low",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c1": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c13": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c30": {
+  "level": "intermediate",
+  "cost": "low",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c110": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c111": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "either",
+  "setting": "anywhere"
+ },
+ "c112": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c113": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c114": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c115": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c116": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c4": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c37": {
+  "level": "any",
+  "cost": "free",
+  "social": "either",
+  "setting": "home"
+ },
+ "c117": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c118": {
+  "level": "any",
+  "cost": "free",
+  "social": "friends",
+  "setting": "home"
+ },
+ "c119": {
+  "level": "beginner",
+  "cost": "paid",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c23": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c56": {
+  "level": "intermediate",
+  "cost": "paid",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c120": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c121": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c122": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c3": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c32": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c123": {
+  "level": "beginner",
+  "cost": "low",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c124": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c125": {
+  "level": "any",
+  "cost": "free",
+  "social": "either",
+  "setting": "home"
+ },
+ "c126": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c127": {
+  "level": "advanced",
+  "cost": "low",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c10": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c14": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c31": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c128": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c129": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c130": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c131": {
+  "level": "advanced",
+  "cost": "low",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c132": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c133": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c134": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c135": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c136": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c137": {
+  "level": "advanced",
+  "cost": "low",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c138": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c139": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c140": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c141": {
+  "level": "advanced",
+  "cost": "low",
+  "social": "either",
+  "setting": "out"
+ },
+ "c8": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c142": {
+  "level": "any",
+  "cost": "free",
+  "social": "either",
+  "setting": "home"
+ },
+ "c143": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c144": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c145": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c146": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c28": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c147": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c148": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c149": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c150": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "either",
+  "setting": "out"
+ },
+ "c29": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c151": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c152": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "either",
+  "setting": "anywhere"
+ },
+ "c153": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c154": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c25": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c33": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c38": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c54": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c155": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c156": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c157": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "friends",
+  "setting": "anywhere"
+ },
+ "c158": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c159": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c160": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "either",
+  "setting": "out"
+ },
+ "c2": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c161": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c162": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c163": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c164": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c6": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c7": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c35": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c165": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c166": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c167": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c168": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c169": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c170": {
+  "level": "advanced",
+  "cost": "low",
+  "social": "friends",
+  "setting": "out"
+ },
+ "c51": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "either",
+  "setting": "out"
+ },
+ "c171": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c172": {
+  "level": "any",
+  "cost": "paid",
+  "social": "either",
+  "setting": "out"
+ },
+ "c173": {
+  "level": "any",
+  "cost": "low",
+  "social": "either",
+  "setting": "out"
+ },
+ "c174": {
+  "level": "any",
+  "cost": "free",
+  "social": "either",
+  "setting": "out"
+ },
+ "c175": {
+  "level": "any",
+  "cost": "low",
+  "social": "either",
+  "setting": "out"
+ },
+ "c16": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c47": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c65": {
+  "level": "intermediate",
+  "cost": "low",
+  "social": "either",
+  "setting": "out"
+ },
+ "c176": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c177": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c19": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c41": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c178": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c179": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c180": {
+  "level": "intermediate",
+  "cost": "low",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c40": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "either",
+  "setting": "home"
+ },
+ "c69": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c181": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c182": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c21": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c183": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c184": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c17": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c48": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c185": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c186": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c42": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c66": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c187": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c188": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c189": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "either",
+  "setting": "anywhere"
+ },
+ "c43": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c190": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c191": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c192": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c44": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c67": {
+  "level": "advanced",
+  "cost": "paid",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c193": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c194": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c195": {
+  "level": "intermediate",
+  "cost": "low",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c18": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c46": {
+  "level": "any",
+  "cost": "low",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c62": {
+  "level": "any",
+  "cost": "paid",
+  "social": "friends",
+  "setting": "out"
+ },
+ "c196": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c197": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c198": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "friends",
+  "setting": "home"
+ },
+ "c20": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c61": {
+  "level": "beginner",
+  "cost": "paid",
+  "social": "either",
+  "setting": "out"
+ },
+ "c199": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c200": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c201": {
+  "level": "any",
+  "cost": "free",
+  "social": "either",
+  "setting": "out"
+ },
+ "c45": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c68": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c202": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c203": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c204": {
+  "level": "any",
+  "cost": "free",
+  "social": "either",
+  "setting": "out"
+ },
+ "c64": {
+  "level": "any",
+  "cost": "free",
+  "social": "either",
+  "setting": "out"
+ },
+ "c205": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c206": {
+  "level": "any",
+  "cost": "free",
+  "social": "friends",
+  "setting": "out"
+ },
+ "c207": {
+  "level": "advanced",
+  "cost": "free",
+  "social": "either",
+  "setting": "out"
+ },
+ "c63": {
+  "level": "any",
+  "cost": "low",
+  "social": "either",
+  "setting": "out"
+ },
+ "c208": {
+  "level": "beginner",
+  "cost": "low",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c209": {
+  "level": "intermediate",
+  "cost": "low",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c210": {
+  "level": "any",
+  "cost": "low",
+  "social": "either",
+  "setting": "out"
+ },
+ "c70": {
+  "level": "any",
+  "cost": "free",
+  "social": "either",
+  "setting": "anywhere"
+ },
+ "c71": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "anywhere"
+ },
+ "c72": {
+  "level": "any",
+  "cost": "free",
+  "social": "friends",
+  "setting": "anywhere"
+ },
+ "c211": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "friends",
+  "setting": "anywhere"
+ },
+ "c212": {
+  "level": "any",
+  "cost": "free",
+  "social": "either",
+  "setting": "anywhere"
+ },
+ "c213": {
+  "level": "any",
+  "cost": "low",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c214": {
+  "level": "any",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c215": {
+  "level": "any",
+  "cost": "free",
+  "social": "friends",
+  "setting": "anywhere"
+ },
+ "c11": {
+  "level": "beginner",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c36": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ },
+ "c53": {
+  "level": "any",
+  "cost": "low",
+  "social": "either",
+  "setting": "out"
+ },
+ "c55": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "either",
+  "setting": "out"
+ },
+ "c59": {
+  "level": "intermediate",
+  "cost": "low",
+  "social": "solo",
+  "setting": "out"
+ },
+ "c73": {
+  "level": "intermediate",
+  "cost": "free",
+  "social": "solo",
+  "setting": "home"
+ }
+}

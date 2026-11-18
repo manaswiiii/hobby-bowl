@@ -7,6 +7,7 @@
  */
 import type { LibraryRepo } from "@/repos/types";
 import { fallbackChits } from "./fallback";
+import { filterByLevel, fitsLevel, MIN_CHITS_PER_HOBBY } from "./level";
 import type { LibraryChit, UserChit, UserProfile } from "./schemas";
 
 export type BuildContext = {
@@ -46,19 +47,35 @@ const toUserChit = (
 export const librarySource: ChitSource = {
   id: "library",
   async chitsFor({ profile, library, now }) {
-    const keys = profile.hobbies.filter((h) => h.source !== "fallback").map((h) => h.key);
-    const hobbies = await library.getHobbies(keys);
+    const mine = profile.hobbies.filter((h) => h.source !== "fallback");
+    const hobbies = await library.getHobbies(mine.map((h) => h.key));
     const out: UserChit[] = [];
-    for (const key of keys) {
+    for (const uh of mine) {
+      const key = uh.key;
       const h = hobbies.get(key);
       if (!h) continue;
       const origin = h.source === "generated" ? "generated" : "library";
-      for (const c of h.chits) out.push(toUserChit(c, `${origin === "generated" ? "gen" : "lib"}:${c.id}`, [key], origin, now));
+      // Own chits + chits of included hobbies (e.g. Japanese also gets general language chits),
+      // then filtered to the user's level for this hobby.
+      const candidates: { chit: LibraryChit; id: string; origin: UserChit["origin"]; guide: string }[] = h.chits.map((c) => ({
+        chit: c,
+        id: `${origin === "generated" ? "gen" : "lib"}:${c.id}`,
+        origin,
+        guide: key,
+      }));
       if (h.includes?.length) {
-        const extra = await library.getHobbies(h.includes);
-        for (const inc of extra.values()) {
-          // Credited to the user's hobby (e.g. Japanese), guide from the included one.
-          for (const c of inc.chits) out.push(toUserChit(c, `lib:${c.id}`, [key], "library", now, [inc.key]));
+        for (const inc of (await library.getHobbies(h.includes)).values()) {
+          for (const c of inc.chits) candidates.push({ chit: c, id: `lib:${c.id}`, origin: "library", guide: inc.key });
+        }
+      }
+      const kept = new Set(filterByLevel(candidates.map((x) => x.chit), uh.level));
+      for (const x of candidates) {
+        if (kept.has(x.chit)) out.push(toUserChit(x.chit, x.id, [key], x.origin, now, [x.guide]));
+      }
+      // Beginners in advanced-heavy hobbies: top up with generic first-step chits.
+      if (uh.level === "beginner" && kept.size < MIN_CHITS_PER_HOBBY) {
+        for (const c of fallbackChits(uh.name).slice(0, MIN_CHITS_PER_HOBBY - kept.size)) {
+          out.push(toUserChit(c, `fb:${key}:${c.id}`, [key], "fallback", now));
         }
       }
     }
@@ -91,6 +108,8 @@ export const comboSource: ChitSource = {
     const combos = await library.getCombos();
     return combos
       .filter((c) => c.hobbyKeys.every((k) => owner.has(k)))
+      // a combo must suit the user's level in every hobby it touches
+      .filter((c) => c.hobbyKeys.every((k) => fitsLevel(c.level, profile.hobbies.find((h) => h.key === owner.get(k))?.level)))
       .map((c) => {
         const own = [...new Set(c.hobbyKeys.map((k) => owner.get(k)!))];
         return toUserChit(c, `combo:${c.id}`, own, "combo", now, c.hobbyKeys);

@@ -71,52 +71,92 @@
     {
      "id": "c5",
      "category": "quick",
-     "text": "Learn one new chord shape on electric and use it in a song"
+     "text": "Learn one new chord shape on electric and use it in a song",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c9",
      "category": "quick",
-     "text": "15 min of palm muting + power chords"
+     "text": "15 min of palm muting + power chords",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c15",
      "category": "quick",
-     "text": "String bends + vibrato drill, 15 min"
+     "text": "String bends + vibrato drill, 15 min",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c27",
      "category": "medium",
-     "text": "Learn a full song on electric guitar"
+     "text": "Learn a full song on electric guitar",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c74",
      "category": "quick",
-     "text": "Improvise over an A-minor backing track on YouTube for 15 min"
+     "text": "Improvise over an A-minor backing track on YouTube for 15 min",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c75",
      "category": "quick",
-     "text": "Learn the main riff of a song stuck in your head"
+     "text": "Learn the main riff of a song stuck in your head",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c76",
      "category": "quick",
-     "text": "Play with your eyes closed for 10 min to feel your way around the fretboard"
+     "text": "Play with your eyes closed for 10 min to feel your way around the fretboard",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c77",
      "category": "medium",
-     "text": "Take an acoustic song you know and turn it into a rock version with distortion"
+     "text": "Take an acoustic song you know and turn it into a rock version with distortion",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c78",
      "category": "medium",
-     "text": "Pick one guitarist and copy their style for a whole song"
+     "text": "Pick one guitarist and copy their style for a whole song",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c79",
      "category": "big",
-     "text": "Learn a full guitar solo: slowly first, then up to speed"
+     "text": "Learn a full guitar solo: slowly first, then up to speed",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     }
    ]
   },
@@ -160,42 +200,74 @@
     {
      "id": "c26",
      "category": "medium",
-     "text": "Learn one minor pentatonic shape across the neck"
+     "text": "Learn one minor pentatonic shape across the neck",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c39",
      "category": "medium",
-     "text": "Learn why chords in a key work together (I–IV–V, ii–V–I)"
+     "text": "Learn why chords in a key work together (I–IV–V, ii–V–I)",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c58",
      "category": "big",
-     "text": "Write your own chord progression + melody using theory"
+     "text": "Write your own chord progression + melody using theory",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c80",
      "category": "quick",
-     "text": "Figure out the key of a song you love by ear"
+     "text": "Figure out the key of a song you love by ear",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c81",
      "category": "quick",
-     "text": "Learn every note on the low E and A strings"
+     "text": "Learn every note on the low E and A strings",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c82",
      "category": "medium",
-     "text": "Write out a favorite song's chords as numbers (like I–V–vi–IV) and find 3 other songs that use them"
+     "text": "Write out a favorite song's chords as numbers (like I–V–vi–IV) and find 3 other songs that use them",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c83",
      "category": "medium",
-     "text": "Learn the CAGED shapes for one chord all the way up the neck"
+     "text": "Learn the CAGED shapes for one chord all the way up the neck",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c84",
      "category": "big",
-     "text": "Rewrite a happy song in a minor key and see how the mood changes"
+     "text": "Rewrite a happy song in a minor key and see how the mood changes",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     }
    ]
   },
@@ -241,32 +313,56 @@
     {
      "id": "c22",
      "category": "quick",
-     "text": "Play one song on acoustic and sing it through"
+     "text": "Play one song on acoustic and sing it through",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c85",
      "category": "quick",
-     "text": "Learn a new strumming pattern and use it on a song you know"
+     "text": "Learn a new strumming pattern and use it on a song you know",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c86",
      "category": "quick",
-     "text": "Sing a song in a totally different style than the original"
+     "text": "Sing a song in a totally different style than the original",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c87",
      "category": "medium",
-     "text": "Make an acoustic mashup of two songs that share the same chords"
+     "text": "Make an acoustic mashup of two songs that share the same chords",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c88",
      "category": "medium",
-     "text": "Sing a harmony line over the original recording"
+     "text": "Sing a harmony line over the original recording",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c89",
      "category": "big",
-     "text": "Play a mini 5-song set for friends or roommates"
+     "text": "Play a mini 5-song set for friends or roommates",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "friends"
     }
    ]
   },
@@ -312,37 +408,65 @@
     {
      "id": "c34",
      "category": "medium",
-     "text": "Record a rough phone take of a song"
+     "text": "Record a rough phone take of a song",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c49",
      "category": "big",
-     "text": "Record a full song — guitar + vocals layered"
+     "text": "Record a full song — guitar + vocals layered",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c90",
      "category": "quick",
-     "text": "Record a 30-sec riff idea in voice memos and start a \"riff vault\""
+     "text": "Record a 30-sec riff idea in voice memos and start a \"riff vault\"",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c91",
      "category": "medium",
-     "text": "Record a cover in one take, no edits allowed"
+     "text": "Record a cover in one take, no edits allowed",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c92",
      "category": "medium",
-     "text": "Record the same song 3 ways: acoustic, rock and lo-fi"
+     "text": "Record the same song 3 ways: acoustic, rock and lo-fi",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c93",
      "category": "big",
-     "text": "Shoot a phone music video for one of your recordings"
+     "text": "Shoot a phone music video for one of your recordings",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c94",
      "category": "big",
-     "text": "Record a duet with a friend"
+     "text": "Record a duet with a friend",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "friends"
     }
    ]
   },
@@ -374,32 +498,56 @@
     {
      "id": "c12",
      "category": "quick",
-     "text": "Sing one karaoke track at home, full voice"
+     "text": "Sing one karaoke track at home, full voice",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c50",
      "category": "big",
-     "text": "Karaoke night with friends"
+     "text": "Karaoke night with friends",
+     "level": "any",
+     "cost": "low",
+     "setting": "out",
+     "social": "friends"
     },
     {
      "id": "c95",
      "category": "quick",
-     "text": "Karaoke a song in a language you're learning"
+     "text": "Karaoke a song in a language you're learning",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c96",
      "category": "medium",
-     "text": "Pick a genre you never sing (rap, musical theatre, country) and nail one song"
+     "text": "Pick a genre you never sing (rap, musical theatre, country) and nail one song",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c97",
      "category": "big",
-     "text": "Themed karaoke night: anime openings, 2000s hits or one decade only"
+     "text": "Themed karaoke night: anime openings, 2000s hits or one decade only",
+     "level": "any",
+     "cost": "low",
+     "setting": "out",
+     "social": "friends"
     },
     {
      "id": "c98",
      "category": "big",
      "text": "Book a private karaoke room with friends",
+     "level": "any",
+     "cost": "paid",
+     "setting": "out",
+     "social": "friends",
      "variants": [
       {
        "locale": "los-angeles",
@@ -452,47 +600,83 @@
     {
      "id": "c24",
      "category": "medium",
-     "text": "Follow a YouTube dance tutorial start to finish"
+     "text": "Follow a YouTube dance tutorial start to finish",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c52",
      "category": "big",
-     "text": "Take a drop-in beginner dance class"
+     "text": "Take a drop-in beginner dance class",
+     "level": "beginner",
+     "cost": "low",
+     "setting": "out",
+     "social": "either"
     },
     {
      "id": "c57",
      "category": "big",
-     "text": "Learn a full dance choreo (K-pop counts!)"
+     "text": "Learn a full dance choreo (K-pop counts!)",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c60",
      "category": "big",
-     "text": "Dance night out with friends"
+     "text": "Dance night out with friends",
+     "level": "any",
+     "cost": "low",
+     "setting": "out",
+     "social": "friends"
     },
     {
      "id": "c99",
      "category": "quick",
-     "text": "Learn one 8-count from a choreo"
+     "text": "Learn one 8-count from a choreo",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c100",
      "category": "quick",
-     "text": "Freestyle alone in your room to 3 random songs"
+     "text": "Freestyle alone in your room to 3 random songs",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c101",
      "category": "medium",
-     "text": "Learn a viral dance and film it"
+     "text": "Learn a viral dance and film it",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c102",
      "category": "medium",
-     "text": "Try a style you've never done: salsa, bachata, popping or waacking"
+     "text": "Try a style you've never done: salsa, bachata, popping or waacking",
+     "level": "beginner",
+     "cost": "low",
+     "setting": "out",
+     "social": "either"
     },
     {
      "id": "c103",
      "category": "big",
      "text": "Film a full dance cover somewhere cool in your city",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo",
      "variants": [
       {
        "locale": "los-angeles",
@@ -536,12 +720,20 @@
     {
      "id": "c104",
      "category": "quick",
-     "text": "Learn perfect form for one lift from a coach's video"
+     "text": "Learn perfect form for one lift from a coach's video",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c105",
      "category": "medium",
-     "text": "Try a workout you've never done: spin, climbing, swimming, a new split"
+     "text": "Try a workout you've never done: spin, climbing, swimming, a new split",
+     "level": "intermediate",
+     "cost": "paid",
+     "setting": "out",
+     "social": "either"
     }
    ]
   },
@@ -583,27 +775,47 @@
     {
      "id": "c0",
      "category": "quick",
-     "text": "Fill one page of your sticker book"
+     "text": "Fill one page of your sticker book",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c106",
      "category": "quick",
-     "text": "Make a themed sticker page: one color, one animal or one memory"
+     "text": "Make a themed sticker page: one color, one animal or one memory",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c107",
      "category": "quick",
-     "text": "Decorate your planner, laptop or water bottle"
+     "text": "Decorate your planner, laptop or water bottle",
+     "level": "any",
+     "cost": "low",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c108",
      "category": "medium",
-     "text": "Make a \"my week\" spread with stickers, doodles and ticket stubs"
+     "text": "Make a \"my week\" spread with stickers, doodles and ticket stubs",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c109",
      "category": "big",
      "text": "Stationery hunt: find a new shop for stickers and washi tape",
+     "level": "any",
+     "cost": "low",
+     "setting": "out",
+     "social": "solo",
      "variants": [
       {
        "locale": "los-angeles",
@@ -655,52 +867,92 @@
     {
      "id": "c1",
      "category": "quick",
-     "text": "Sketch one object in your room — 15 min timer"
+     "text": "Sketch one object in your room — 15 min timer",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c13",
      "category": "quick",
-     "text": "Free doodle — fill a page, no rules"
+     "text": "Free doodle — fill a page, no rules",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c30",
      "category": "medium",
-     "text": "Sketch a scene from a window or café"
+     "text": "Sketch a scene from a window or café",
+     "level": "intermediate",
+     "cost": "low",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c110",
      "category": "quick",
-     "text": "Draw your own non-dominant hand"
+     "text": "Draw your own non-dominant hand",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c111",
      "category": "quick",
-     "text": "Blind contour: draw someone across the room without looking at the paper"
+     "text": "Blind contour: draw someone across the room without looking at the paper",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "either"
     },
     {
      "id": "c112",
      "category": "quick",
-     "text": "Five 1-minute sketches of people at the library or gym"
+     "text": "Five 1-minute sketches of people at the library or gym",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c113",
      "category": "quick",
-     "text": "Draw a map of your day"
+     "text": "Draw a map of your day",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c114",
      "category": "medium",
-     "text": "Draw one object 3 ways: realistic, cartoon and minimalist"
+     "text": "Draw one object 3 ways: realistic, cartoon and minimalist",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c115",
      "category": "medium",
-     "text": "Draw your meal before you eat it"
+     "text": "Draw your meal before you eat it",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c116",
      "category": "big",
      "text": "Urban sketching: sit outside and draw a building",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo",
      "variants": [
       {
        "locale": "los-angeles",
@@ -740,27 +992,47 @@
     {
      "id": "c4",
      "category": "quick",
-     "text": "Finish one section or corner of your puzzle"
+     "text": "Finish one section or corner of your puzzle",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c37",
      "category": "medium",
-     "text": "Puzzle marathon — 1 hour"
+     "text": "Puzzle marathon — 1 hour",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "either"
     },
     {
      "id": "c117",
      "category": "quick",
-     "text": "Sort puzzle pieces by color while listening to a podcast"
+     "text": "Sort puzzle pieces by color while listening to a podcast",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c118",
      "category": "medium",
-     "text": "Puzzle race: you vs a friend vs the timer"
+     "text": "Puzzle race: you vs a friend vs the timer",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "friends"
     },
     {
      "id": "c119",
      "category": "big",
-     "text": "Start a new puzzle of a place you want to visit someday"
+     "text": "Start a new puzzle of a place you want to visit someday",
+     "level": "beginner",
+     "cost": "paid",
+     "setting": "home",
+     "social": "solo"
     }
    ]
   },
@@ -798,22 +1070,38 @@
     {
      "id": "c23",
      "category": "medium",
-     "text": "Lego session — 1 hour"
+     "text": "Lego session — 1 hour",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c56",
      "category": "big",
-     "text": "Build a big chunk of a Lego set"
+     "text": "Build a big chunk of a Lego set",
+     "level": "intermediate",
+     "cost": "paid",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c120",
      "category": "quick",
-     "text": "Free build: make something from random bricks in 15 min, no instructions"
+     "text": "Free build: make something from random bricks in 15 min, no instructions",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c121",
      "category": "medium",
      "text": "Build a mini version of your room or a building you love",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo",
      "variants": [
       {
        "locale": "los-angeles",
@@ -824,7 +1112,11 @@
     {
      "id": "c122",
      "category": "big",
-     "text": "Build a scene from your favorite novel"
+     "text": "Build a scene from your favorite novel",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     }
    ]
   },
@@ -865,37 +1157,65 @@
     {
      "id": "c3",
      "category": "quick",
-     "text": "Read one chapter of your book"
+     "text": "Read one chapter of your book",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c32",
      "category": "medium",
-     "text": "Read for one uninterrupted hour"
+     "text": "Read for one uninterrupted hour",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c123",
      "category": "quick",
-     "text": "Read in a new spot: a park, a café, a library you've never used"
+     "text": "Read in a new spot: a park, a café, a library you've never used",
+     "level": "beginner",
+     "cost": "low",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c124",
      "category": "quick",
-     "text": "Write down your favorite line from today's reading"
+     "text": "Write down your favorite line from today's reading",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c125",
      "category": "medium",
-     "text": "Read a chapter aloud with full dramatic voices"
+     "text": "Read a chapter aloud with full dramatic voices",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "either"
     },
     {
      "id": "c126",
      "category": "medium",
-     "text": "Write a one-paragraph review and give it a rating"
+     "text": "Write a one-paragraph review and give it a rating",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c127",
      "category": "big",
-     "text": "Read a novel translated from another language"
+     "text": "Read a novel translated from another language",
+     "level": "any",
+     "cost": "low",
+     "setting": "anywhere",
+     "social": "solo"
     }
    ]
   },
@@ -956,17 +1276,29 @@
     {
      "id": "c10",
      "category": "quick",
-     "text": "Write 5 sentences in the language you're learning"
+     "text": "Write 5 sentences in the language you're learning",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c14",
      "category": "quick",
-     "text": "Learn 10 new words in the language you're learning"
+     "text": "Learn 10 new words in the language you're learning",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c31",
      "category": "medium",
-     "text": "Learn one grammar point and fill a practice page in your language notebook"
+     "text": "Learn one grammar point and fill a practice page in your language notebook",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     }
    ]
   },
@@ -1011,27 +1343,47 @@
     {
      "id": "c128",
      "category": "quick",
-     "text": "Narrate everything you're doing in French for 5 minutes"
+     "text": "Narrate everything you're doing in French for 5 minutes",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c129",
      "category": "quick",
-     "text": "Text yourself 5 sentences in French about your day"
+     "text": "Text yourself 5 sentences in French about your day",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c130",
      "category": "medium",
-     "text": "Watch a French film scene with French subtitles and repeat the lines"
+     "text": "Watch a French film scene with French subtitles and repeat the lines",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c131",
      "category": "medium",
-     "text": "Cook a French recipe from a French-language recipe"
+     "text": "Cook a French recipe from a French-language recipe",
+     "level": "advanced",
+     "cost": "low",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c132",
      "category": "big",
-     "text": "Change your phone to French for a whole day"
+     "text": "Change your phone to French for a whole day",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     }
    ]
   },
@@ -1075,27 +1427,47 @@
     {
      "id": "c133",
      "category": "quick",
-     "text": "Write 10 kana or kanji in your notebook"
+     "text": "Write 10 kana or kanji in your notebook",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c134",
      "category": "quick",
-     "text": "Read one NHK News Web Easy article"
+     "text": "Read one NHK News Web Easy article",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c135",
      "category": "medium",
-     "text": "Watch an anime episode with Japanese subtitles"
+     "text": "Watch an anime episode with Japanese subtitles",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c136",
      "category": "medium",
-     "text": "Learn to sing an anime opening"
+     "text": "Learn to sing an anime opening",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c137",
      "category": "big",
      "text": "Find a Japanese restaurant or market and order everything in Japanese",
+     "level": "intermediate",
+     "cost": "low",
+     "setting": "out",
+     "social": "solo",
      "variants": [
       {
        "locale": "los-angeles",
@@ -1145,22 +1517,38 @@
     {
      "id": "c138",
      "category": "quick",
-     "text": "Write your friends' names in Hangul"
+     "text": "Write your friends' names in Hangul",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c139",
      "category": "quick",
-     "text": "Learn 5 phrases from a K-drama scene"
+     "text": "Learn 5 phrases from a K-drama scene",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c140",
      "category": "medium",
-     "text": "Translate a K-pop chorus line by line"
+     "text": "Translate a K-pop chorus line by line",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c141",
      "category": "big",
      "text": "Find a Korean restaurant and order your food in Korean",
+     "level": "intermediate",
+     "cost": "low",
+     "setting": "out",
+     "social": "either",
      "variants": [
       {
        "locale": "los-angeles",
@@ -1208,32 +1596,56 @@
     {
      "id": "c8",
      "category": "quick",
-     "text": "Look up how one country got its borders"
+     "text": "Look up how one country got its borders",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c142",
      "category": "quick",
-     "text": "Play 3 rounds of GeoGuessr"
+     "text": "Play 3 rounds of GeoGuessr",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "either"
     },
     {
      "id": "c143",
      "category": "quick",
-     "text": "Draw a world map from memory, then check how close you got"
+     "text": "Draw a world map from memory, then check how close you got",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c144",
      "category": "quick",
-     "text": "Look up the weirdest border in the world"
+     "text": "Look up the weirdest border in the world",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c145",
      "category": "medium",
-     "text": "Pick a random country and learn 5 surprising facts about it"
+     "text": "Pick a random country and learn 5 surprising facts about it",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c146",
      "category": "medium",
-     "text": "Plan a dream trip through 3 countries: route, food, sights"
+     "text": "Plan a dream trip through 3 countries: route, food, sights",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     }
    ]
   },
@@ -1273,27 +1685,47 @@
     {
      "id": "c28",
      "category": "medium",
-     "text": "Deep-dive one country: how it formed + its key history"
+     "text": "Deep-dive one country: how it formed + its key history",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c147",
      "category": "quick",
-     "text": "Look up what happened on today's date in history"
+     "text": "Look up what happened on today's date in history",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c148",
      "category": "medium",
-     "text": "Listen to a history podcast episode on a long walk"
+     "text": "Listen to a history podcast episode on a long walk",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c149",
      "category": "medium",
-     "text": "Draw a timeline of one empire in your notebook"
+     "text": "Draw a timeline of one empire in your notebook",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c150",
      "category": "big",
      "text": "Visit a historic spot in your city and learn its story",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "out",
+     "social": "either",
      "variants": [
       {
        "locale": "los-angeles",
@@ -1344,27 +1776,47 @@
     {
      "id": "c29",
      "category": "medium",
-     "text": "How the body works: pick one system (heart, brain, immune…)"
+     "text": "How the body works: pick one system (heart, brain, immune…)",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c151",
      "category": "quick",
-     "text": "Learn what happens inside your body during a workout"
+     "text": "Learn what happens inside your body during a workout",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c152",
      "category": "quick",
-     "text": "Answer one random \"why\" question (why do we yawn? why is the sky blue?)"
+     "text": "Answer one random \"why\" question (why do we yawn? why is the sky blue?)",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "either"
     },
     {
      "id": "c153",
      "category": "medium",
-     "text": "Learn the muscles you train at the gym and sketch them"
+     "text": "Learn the muscles you train at the gym and sketch them",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c154",
      "category": "medium",
-     "text": "Watch one lecture from a free online science course"
+     "text": "Watch one lecture from a free online science course",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     }
    ]
   },
@@ -1410,12 +1862,20 @@
     {
      "id": "c25",
      "category": "medium",
-     "text": "Read a CS paper's abstract, intro + figures; write a 5-line summary"
+     "text": "Read a CS paper's abstract, intro + figures; write a 5-line summary",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c33",
      "category": "medium",
      "text": "Find a researcher whose work you like and skim one of their recent papers",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo",
      "variants": [
       {
        "locale": "los-angeles",
@@ -1426,42 +1886,74 @@
     {
      "id": "c38",
      "category": "medium",
-     "text": "Mini coding project inspired by something you read"
+     "text": "Mini coding project inspired by something you read",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c54",
      "category": "big",
-     "text": "2-hr research block: read a paper, take notes, draft an email to a professor"
+     "text": "2-hr research block: read a paper, take notes, draft an email to a professor",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c155",
      "category": "quick",
-     "text": "Read one arXiv abstract from a CS field you know nothing about"
+     "text": "Read one arXiv abstract from a CS field you know nothing about",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c156",
      "category": "quick",
-     "text": "Browse trending papers on Hugging Face and save one to read"
+     "text": "Browse trending papers on Hugging Face and save one to read",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c157",
      "category": "medium",
-     "text": "Explain a paper to a non-CS friend in 5 minutes"
+     "text": "Explain a paper to a non-CS friend in 5 minutes",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "friends"
     },
     {
      "id": "c158",
      "category": "medium",
-     "text": "Write a short blog post about a paper you liked"
+     "text": "Write a short blog post about a paper you liked",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c159",
      "category": "medium",
-     "text": "Try to reproduce one figure or result from a paper"
+     "text": "Try to reproduce one figure or result from a paper",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c160",
      "category": "big",
      "text": "Attend a CS seminar, meetup or research talk (many are free and open)",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "out",
+     "social": "either",
      "variants": [
       {
        "locale": "los-angeles",
@@ -1511,27 +2003,47 @@
     {
      "id": "c2",
      "category": "quick",
-     "text": "Add 5 new words from what you're reading to a word bank, each with your own sentence"
+     "text": "Add 5 new words from what you're reading to a word bank, each with your own sentence",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c161",
      "category": "quick",
-     "text": "Learn one word and use it 3 times today"
+     "text": "Learn one word and use it 3 times today",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c162",
      "category": "quick",
-     "text": "Look up where 3 words come from (etymology)"
+     "text": "Look up where 3 words come from (etymology)",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c163",
      "category": "quick",
-     "text": "All day: swap one boring word in your texts for a better one"
+     "text": "All day: swap one boring word in your texts for a better one",
+     "level": "any",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c164",
      "category": "medium",
-     "text": "Write a short story using 10 of your new words"
+     "text": "Write a short story using 10 of your new words",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     }
    ]
   },
@@ -1577,47 +2089,83 @@
     {
      "id": "c6",
      "category": "quick",
-     "text": "Pick a general-knowledge topic and explain it out loud in 60 seconds"
+     "text": "Pick a general-knowledge topic and explain it out loud in 60 seconds",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c7",
      "category": "quick",
-     "text": "Record a 1-min voice memo about your day — no 'um's, use pauses"
+     "text": "Record a 1-min voice memo about your day — no 'um's, use pauses",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c35",
      "category": "medium",
-     "text": "Watch a great talk and note how the speaker pauses and structures"
+     "text": "Watch a great talk and note how the speaker pauses and structures",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c165",
      "category": "quick",
-     "text": "5 minutes of tongue twisters"
+     "text": "5 minutes of tongue twisters",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c166",
      "category": "quick",
-     "text": "Describe a random object for 1 minute without saying \"um\""
+     "text": "Describe a random object for 1 minute without saying \"um\"",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c167",
      "category": "quick",
-     "text": "Answer a random question with point → reason → example → point"
+     "text": "Answer a random question with point → reason → example → point",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c168",
      "category": "medium",
-     "text": "Record yourself explaining your work or studies, listen back, then redo it better"
+     "text": "Record yourself explaining your work or studies, listen back, then redo it better",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c169",
      "category": "medium",
-     "text": "Read a famous speech out loud like you're giving it"
+     "text": "Read a famous speech out loud like you're giving it",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c170",
      "category": "big",
-     "text": "Go to a Toastmasters or debate meetup"
+     "text": "Go to a Toastmasters or debate meetup",
+     "level": "any",
+     "cost": "low",
+     "setting": "out",
+     "social": "friends"
     }
    ]
   },
@@ -1661,6 +2209,10 @@
      "id": "c51",
      "category": "big",
      "text": "Explore a neighborhood in your city you've never been to",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "out",
+     "social": "either",
      "variants": [
       {
        "locale": "los-angeles",
@@ -1671,17 +2223,29 @@
     {
      "id": "c171",
      "category": "quick",
-     "text": "Take a new route somewhere you go every day"
+     "text": "Take a new route somewhere you go every day",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c172",
      "category": "medium",
-     "text": "Try a cuisine you've never had"
+     "text": "Try a cuisine you've never had",
+     "level": "any",
+     "cost": "paid",
+     "setting": "out",
+     "social": "either"
     },
     {
      "id": "c173",
      "category": "big",
      "text": "Pick a random bus or train stop and explore what's there",
+     "level": "any",
+     "cost": "low",
+     "setting": "out",
+     "social": "either",
      "variants": [
       {
        "locale": "los-angeles",
@@ -1693,6 +2257,10 @@
      "id": "c174",
      "category": "big",
      "text": "Catch the sunset from the best viewpoint in your city",
+     "level": "any",
+     "cost": "free",
+     "setting": "out",
+     "social": "either",
      "variants": [
       {
        "locale": "los-angeles",
@@ -1703,7 +2271,11 @@
     {
      "id": "c175",
      "category": "big",
-     "text": "Spend a morning at a farmers market"
+     "text": "Spend a morning at a farmers market",
+     "level": "any",
+     "cost": "low",
+     "setting": "out",
+     "social": "either"
     }
    ]
   },
@@ -1742,17 +2314,29 @@
     {
      "id": "c16",
      "category": "quick",
-     "text": "Step outside tonight and find one constellation with a stargazing app"
+     "text": "Step outside tonight and find one constellation with a stargazing app",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c47",
      "category": "medium",
-     "text": "Find out which planets are visible this month and spot one"
+     "text": "Find out which planets are visible this month and spot one",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c65",
      "category": "big",
      "text": "Night trip to an observatory or somewhere with dark skies",
+     "level": "intermediate",
+     "cost": "low",
+     "setting": "out",
+     "social": "either",
      "variants": [
       {
        "locale": "los-angeles",
@@ -1763,12 +2347,20 @@
     {
      "id": "c176",
      "category": "quick",
-     "text": "Look at the moon with your phone zoom or binoculars and sketch it"
+     "text": "Look at the moon with your phone zoom or binoculars and sketch it",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c177",
      "category": "medium",
-     "text": "Learn the myth behind one constellation"
+     "text": "Learn the myth behind one constellation",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     }
    ]
   },
@@ -1807,27 +2399,47 @@
     {
      "id": "c19",
      "category": "quick",
-     "text": "Read one myth — Greek, Norse, Japanese or Korean"
+     "text": "Read one myth — Greek, Norse, Japanese or Korean",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c41",
      "category": "medium",
-     "text": "Deep-dive one mythology: its main gods and best stories"
+     "text": "Deep-dive one mythology: its main gods and best stories",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c178",
      "category": "quick",
-     "text": "Compare a Greek god with their Norse or Roman version"
+     "text": "Compare a Greek god with their Norse or Roman version",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c179",
      "category": "medium",
-     "text": "Draw a mythical creature from a story you read"
+     "text": "Draw a mythical creature from a story you read",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c180",
      "category": "big",
-     "text": "Read a novel that retells a myth"
+     "text": "Read a novel that retells a myth",
+     "level": "intermediate",
+     "cost": "low",
+     "setting": "anywhere",
+     "social": "solo"
     }
    ]
   },
@@ -1868,22 +2480,38 @@
     {
      "id": "c40",
      "category": "medium",
-     "text": "Watch a documentary and tell someone the 3 best things you learned"
+     "text": "Watch a documentary and tell someone the 3 best things you learned",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "either"
     },
     {
      "id": "c69",
      "category": "big",
-     "text": "Documentary marathon on one big topic (space, WWII, the ocean…)"
+     "text": "Documentary marathon on one big topic (space, WWII, the ocean…)",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c181",
      "category": "quick",
-     "text": "Watch a 15-min mini-documentary on YouTube"
+     "text": "Watch a 15-min mini-documentary on YouTube",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c182",
      "category": "medium",
-     "text": "Watch a documentary about a country you're learning about"
+     "text": "Watch a documentary about a country you're learning about",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     }
    ]
   },
@@ -1922,17 +2550,29 @@
     {
      "id": "c21",
      "category": "quick",
-     "text": "Build a memory palace and memorize 10 vocab words in it"
+     "text": "Build a memory palace and memorize 10 vocab words in it",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c183",
      "category": "quick",
-     "text": "Memorize 10 more digits of pi with a memory trick"
+     "text": "Memorize 10 more digits of pi with a memory trick",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c184",
      "category": "medium",
-     "text": "Use a memory palace to memorize all the planets' moons or a country list"
+     "text": "Use a memory palace to memorize all the planets' moons or a country list",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     }
    ]
   },
@@ -1972,22 +2612,38 @@
     {
      "id": "c17",
      "category": "quick",
-     "text": "Learn the flags + capitals of 10 countries in one region"
+     "text": "Learn the flags + capitals of 10 countries in one region",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c48",
      "category": "medium",
-     "text": "Flags & capitals quiz: try to beat your score on a whole continent"
+     "text": "Flags & capitals quiz: try to beat your score on a whole continent",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c185",
      "category": "quick",
-     "text": "Draw 5 flags from memory"
+     "text": "Draw 5 flags from memory",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c186",
      "category": "medium",
-     "text": "Learn what the symbols on 5 flags actually mean"
+     "text": "Learn what the symbols on 5 flags actually mean",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     }
    ]
   },
@@ -2033,27 +2689,47 @@
     {
      "id": "c42",
      "category": "medium",
-     "text": "Follow a beginner Godot tutorial for an hour"
+     "text": "Follow a beginner Godot tutorial for an hour",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c66",
      "category": "big",
-     "text": "Build a tiny playable game in one sitting"
+     "text": "Build a tiny playable game in one sitting",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c187",
      "category": "quick",
-     "text": "Sketch a game idea on paper: goal, controls, one cool mechanic"
+     "text": "Sketch a game idea on paper: goal, controls, one cool mechanic",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c188",
      "category": "medium",
-     "text": "Make Pong or Snake from scratch"
+     "text": "Make Pong or Snake from scratch",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c189",
      "category": "big",
-     "text": "Join a weekend game jam on itch.io"
+     "text": "Join a weekend game jam on itch.io",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "either"
     }
    ]
   },
@@ -2098,22 +2774,38 @@
     {
      "id": "c43",
      "category": "medium",
-     "text": "Add one small feature to an app for your hobbies"
+     "text": "Add one small feature to an app for your hobbies",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c190",
      "category": "quick",
-     "text": "List 5 app ideas that would help with your hobbies"
+     "text": "List 5 app ideas that would help with your hobbies",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c191",
      "category": "medium",
-     "text": "Build a mini flashcard app for your language vocab"
+     "text": "Build a mini flashcard app for your language vocab",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c192",
      "category": "big",
-     "text": "Build a tracker app for your hobby streaks"
+     "text": "Build a tracker app for your hobby streaks",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     }
    ]
   },
@@ -2158,27 +2850,47 @@
     {
      "id": "c44",
      "category": "medium",
-     "text": "Model a simple object in Tinkercad or Blender"
+     "text": "Model a simple object in Tinkercad or Blender",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c67",
      "category": "big",
-     "text": "Design something and get it 3D printed"
+     "text": "Design something and get it 3D printed",
+     "level": "advanced",
+     "cost": "paid",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c193",
      "category": "quick",
-     "text": "Watch one part of a beginner Blender tutorial"
+     "text": "Watch one part of a beginner Blender tutorial",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c194",
      "category": "medium",
-     "text": "Model a Lego brick that would actually snap together"
+     "text": "Model a Lego brick that would actually snap together",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c195",
      "category": "big",
      "text": "Find a makerspace or library 3D printer and print your first design",
+     "level": "intermediate",
+     "cost": "low",
+     "setting": "out",
+     "social": "solo",
      "variants": [
       {
        "locale": "los-angeles",
@@ -2231,32 +2943,56 @@
     {
      "id": "c18",
      "category": "quick",
-     "text": "Do today's NYT games — Wordle, Connections, the Mini"
+     "text": "Do today's NYT games — Wordle, Connections, the Mini",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c46",
      "category": "medium",
-     "text": "Sudoku or crossword session with a coffee"
+     "text": "Sudoku or crossword session with a coffee",
+     "level": "any",
+     "cost": "low",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c62",
      "category": "big",
-     "text": "Escape room with friends"
+     "text": "Escape room with friends",
+     "level": "any",
+     "cost": "paid",
+     "setting": "out",
+     "social": "friends"
     },
     {
      "id": "c196",
      "category": "quick",
-     "text": "Sudoku against a timer: beat your best time"
+     "text": "Sudoku against a timer: beat your best time",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c197",
      "category": "medium",
-     "text": "Try a cryptic crossword with a guide"
+     "text": "Try a cryptic crossword with a guide",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c198",
      "category": "big",
-     "text": "Design your own mini escape room for friends"
+     "text": "Design your own mini escape room for friends",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "home",
+     "social": "friends"
     }
    ]
   },
@@ -2299,12 +3035,20 @@
     {
      "id": "c20",
      "category": "quick",
-     "text": "Shadowboxing + footwork, 15 min with a YouTube video"
+     "text": "Shadowboxing + footwork, 15 min with a YouTube video",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c61",
      "category": "big",
      "text": "Drop in on a beginner martial arts class: taekwondo, BJJ, boxing or kendo",
+     "level": "beginner",
+     "cost": "paid",
+     "setting": "out",
+     "social": "either",
      "variants": [
       {
        "locale": "los-angeles",
@@ -2315,17 +3059,29 @@
     {
      "id": "c199",
      "category": "quick",
-     "text": "Learn one basic punch or kick combo and drill it"
+     "text": "Learn one basic punch or kick combo and drill it",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c200",
      "category": "medium",
-     "text": "Flexibility session for higher kicks"
+     "text": "Flexibility session for higher kicks",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c201",
      "category": "big",
-     "text": "Watch a local martial arts tournament or an open practice"
+     "text": "Watch a local martial arts tournament or an open practice",
+     "level": "any",
+     "cost": "free",
+     "setting": "out",
+     "social": "either"
     }
    ]
   },
@@ -2366,6 +3122,10 @@
      "id": "c45",
      "category": "medium",
      "text": "Skate or roller skate around your neighborhood for an hour",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo",
      "variants": [
       {
        "locale": "los-angeles",
@@ -2376,22 +3136,38 @@
     {
      "id": "c68",
      "category": "big",
-     "text": "Skate to a new spot and explore it"
+     "text": "Skate to a new spot and explore it",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c202",
      "category": "quick",
-     "text": "15 min of balance and pushing practice"
+     "text": "15 min of balance and pushing practice",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c203",
      "category": "medium",
-     "text": "Learn one trick: turning, stopping, or an ollie attempt"
+     "text": "Learn one trick: turning, stopping, or an ollie attempt",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c204",
      "category": "big",
      "text": "Skate or roll along a beach path, boardwalk or long park trail",
+     "level": "any",
+     "cost": "free",
+     "setting": "out",
+     "social": "either",
      "variants": [
       {
        "locale": "los-angeles",
@@ -2436,6 +3212,10 @@
      "id": "c64",
      "category": "big",
      "text": "Volunteer for an afternoon: animal shelter, tutoring or a local event",
+     "level": "any",
+     "cost": "free",
+     "setting": "out",
+     "social": "either",
      "variants": [
       {
        "locale": "los-angeles",
@@ -2446,17 +3226,29 @@
     {
      "id": "c205",
      "category": "medium",
-     "text": "Find one volunteer opportunity and sign up"
+     "text": "Find one volunteer opportunity and sign up",
+     "level": "beginner",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c206",
      "category": "big",
-     "text": "Join a beach cleanup"
+     "text": "Join a beach cleanup",
+     "level": "any",
+     "cost": "free",
+     "setting": "out",
+     "social": "friends"
     },
     {
      "id": "c207",
      "category": "big",
-     "text": "Teach kids or beginners some coding"
+     "text": "Teach kids or beginners some coding",
+     "level": "advanced",
+     "cost": "free",
+     "setting": "out",
+     "social": "either"
     }
    ]
   },
@@ -2492,22 +3284,38 @@
     {
      "id": "c63",
      "category": "big",
-     "text": "Thrift trip to a neighborhood you haven't explored"
+     "text": "Thrift trip to a neighborhood you haven't explored",
+     "level": "any",
+     "cost": "low",
+     "setting": "out",
+     "social": "either"
     },
     {
      "id": "c208",
      "category": "quick",
-     "text": "Upcycle one thrifted item: sticker it, paint it, patch it"
+     "text": "Upcycle one thrifted item: sticker it, paint it, patch it",
+     "level": "beginner",
+     "cost": "low",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c209",
      "category": "medium",
-     "text": "Thrift challenge: a full outfit under $15"
+     "text": "Thrift challenge: a full outfit under $15",
+     "level": "intermediate",
+     "cost": "low",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c210",
      "category": "big",
      "text": "Go to a big flea market or vintage fair",
+     "level": "any",
+     "cost": "low",
+     "setting": "out",
+     "social": "either",
      "variants": [
       {
        "locale": "los-angeles",
@@ -2538,42 +3346,74 @@
     {
      "id": "c70",
      "category": "wild",
-     "text": "🃏 Your choice — anything you're in the mood for"
+     "text": "🃏 Your choice — anything you're in the mood for",
+     "level": "any",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "either"
     },
     {
      "id": "c71",
      "category": "wild",
-     "text": "🃏 Do two quick ones"
+     "text": "🃏 Do two quick ones",
+     "level": "any",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "solo"
     },
     {
      "id": "c72",
      "category": "wild",
-     "text": "🃏 Invite a friend to join any hobby"
+     "text": "🃏 Invite a friend to join any hobby",
+     "level": "any",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "friends"
     },
     {
      "id": "c211",
      "category": "wild",
-     "text": "🃏 Teach someone one of your hobbies"
+     "text": "🃏 Teach someone one of your hobbies",
+     "level": "intermediate",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "friends"
     },
     {
      "id": "c212",
      "category": "wild",
-     "text": "🃏 Combine two random hobbies into one activity"
+     "text": "🃏 Combine two random hobbies into one activity",
+     "level": "any",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "either"
     },
     {
      "id": "c213",
      "category": "wild",
-     "text": "🃏 Do any hobby somewhere you've never done it before"
+     "text": "🃏 Do any hobby somewhere you've never done it before",
+     "level": "any",
+     "cost": "low",
+     "setting": "out",
+     "social": "solo"
     },
     {
      "id": "c214",
      "category": "wild",
-     "text": "🃏 Phone-off hobby hour: pick anything, no screens"
+     "text": "🃏 Phone-off hobby hour: pick anything, no screens",
+     "level": "any",
+     "cost": "free",
+     "setting": "home",
+     "social": "solo"
     },
     {
      "id": "c215",
      "category": "wild",
-     "text": "🃏 Draw again and do that one with a friend"
+     "text": "🃏 Draw again and do that one with a friend",
+     "level": "any",
+     "cost": "free",
+     "setting": "anywhere",
+     "social": "friends"
     }
    ]
   }
@@ -2583,6 +3423,10 @@
    "id": "c11",
    "category": "quick",
    "text": "Watch one science or history explainer video",
+   "level": "beginner",
+   "cost": "free",
+   "setting": "home",
+   "social": "solo",
    "hobbyKeys": [
     "science",
     "history"
@@ -2592,6 +3436,10 @@
    "id": "c36",
    "category": "medium",
    "text": "Learn a song in the language you're learning, for pronunciation",
+   "level": "intermediate",
+   "cost": "free",
+   "setting": "home",
+   "social": "solo",
    "hobbyKeys": [
     "languages",
     "guitar-singing"
@@ -2601,6 +3449,10 @@
    "id": "c53",
    "category": "big",
    "text": "Visit a museum you've never been to and learn one story from it",
+   "level": "any",
+   "cost": "low",
+   "setting": "out",
+   "social": "either",
    "variants": [
     {
      "locale": "los-angeles",
@@ -2616,6 +3468,10 @@
    "id": "c55",
    "category": "big",
    "text": "Go on a hike and sketch the view at the top",
+   "level": "intermediate",
+   "cost": "free",
+   "setting": "out",
+   "social": "either",
    "hobbyKeys": [
     "exploring",
     "sketching"
@@ -2625,6 +3481,10 @@
    "id": "c59",
    "category": "big",
    "text": "Café day: read, sketch and practice your language",
+   "level": "intermediate",
+   "cost": "low",
+   "setting": "out",
+   "social": "solo",
    "hobbyKeys": [
     "reading",
     "sketching",
@@ -2635,6 +3495,10 @@
    "id": "c73",
    "category": "medium",
    "text": "Follow a dance tutorial, then do karaoke at home",
+   "level": "intermediate",
+   "cost": "free",
+   "setting": "home",
+   "social": "solo",
    "hobbyKeys": [
     "dance",
     "karaoke"

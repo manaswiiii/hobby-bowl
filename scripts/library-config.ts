@@ -208,3 +208,14 @@ export const GUIDE_OVERRIDES: Record<string, Partial<Guide>> = {
 };
 
 export const LA_LOCALE = LA;
+
+/** Human corrections on top of the AI-proposed tags in library-tags.json. */
+export const TAG_FIXES: Record<string, Partial<{ level: "any" | "beginner" | "intermediate" | "advanced"; cost: "free" | "low" | "paid"; social: "solo" | "friends" | "either"; setting: "home" | "out" | "anywhere" }>> = {
+  c155: { level: "beginner" }, // read one arXiv abstract
+  c25: { level: "intermediate" }, // paper abstract + 5-line summary
+  c137: { level: "intermediate" }, // order in Japanese
+  c141: { level: "intermediate" }, // order in Korean
+  c170: { level: "any" }, // Toastmasters / debate meetup welcomes beginners
+  c127: { level: "any" }, // read a translated novel
+  c48: { level: "intermediate" }, // flags quiz on a whole continent
+};

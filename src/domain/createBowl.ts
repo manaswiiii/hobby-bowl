@@ -7,6 +7,7 @@ import { buildDesiredChits, mergeBowl, type ChitSource, M1_SOURCES } from "./bui
 import { NEW_SESSION } from "./draw";
 import { fallbackGuide } from "./fallback";
 import type { HobbyInfo } from "./guide";
+import type { HobbyLevel } from "./level";
 import type { UserChit, UserData, UserHobby, UserProfile } from "./schemas";
 
 export const newId = (prefix: string) =>
@@ -19,6 +20,8 @@ export async function resolveHobbiesDetailed(
   inputs: string[],
   library: LibraryRepo,
   existing: UserHobby[] = [],
+  /** Optional level per input, same order as `inputs`. */
+  levels: (HobbyLevel | undefined)[] = [],
 ): Promise<{ hobbies: UserHobby[]; rejected: Rejected[] }> {
   const matches = await Promise.all(inputs.map((i) => library.resolve(i)));
   const hobbies = [...existing];
@@ -28,7 +31,7 @@ export async function resolveHobbiesDetailed(
     if (m.kind === "rejected") return void rejected.push({ input: inputs[i], reason: m.reason });
     if (hobbies.some((h) => h.key === m.key)) return;
     const source = m.kind === "library" ? "library" : m.kind === "generated" ? "generated" : "fallback";
-    hobbies.push({ key: m.key, name: m.name, source });
+    hobbies.push({ key: m.key, name: m.name, source, ...(levels[i] ? { level: levels[i] } : {}) });
   });
   return { hobbies, rejected };
 }

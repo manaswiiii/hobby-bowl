@@ -35,7 +35,8 @@ For "new", write:
   - starts with a verb, ${MAX_CHIT_CHARS} characters max, one sentence, no trailing period;
   - specific and doable in its time, never vague ("Practice birdwatching" is bad; "Identify 3 birds outside your window using the Merlin app" is good);
   - quick and medium chits need no gear purchases; mostly free; no place names or city-specific spots;
-  - mix of beginner-friendly and stretch activities; tag level, cost, social and setting honestly.
+  - cover every skill level so beginners and experts both get a full bowl: at least 3 "beginner" (first steps, no prior skill), 3 "intermediate" (assumes the basics) and 2 "advanced" (stretch goals for experienced people); use "any" only for chits that truly suit everyone;
+  - tag level, cost, social and setting honestly.
 - why: one encouraging line on why this hobby is worth it.
 - steps: exactly 3 concrete first steps for a total beginner.
 - links: 2-4 well-known, long-lived free resources (official sites, Wikipedia, major nonprofits, popular free courses or apps, or a YouTube search URL like https://www.youtube.com/results?search_query=...). https only. Never invent URLs; if unsure, use a YouTube search URL.

@@ -94,7 +94,7 @@ export const UserHobby = z.object({
   /** Display name. For library hobbies it's the library name; otherwise what the user typed. */
   name: z.string(),
   source: HobbySource,
-  level: z.enum(["never", "beginner", "some", "experienced"]).optional(),
+  level: z.enum(["beginner", "intermediate", "expert"]).optional(),
   goal: z.enum(["relax", "improve", "social", "create"]).optional(),
   focus: z.boolean().optional(),
 });

@@ -9,7 +9,8 @@
     "lint": "eslint",
     "import-library": "tsx scripts/import-library.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "tag-library": "node --env-file=.env.local --import tsx scripts/tag-library.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.10.0",

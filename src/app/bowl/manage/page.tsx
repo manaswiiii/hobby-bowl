@@ -7,6 +7,7 @@ import { Dot } from "@/components/FilterBar";
 import { GuidePanel } from "@/components/GuidePanel";
 import { Header } from "@/components/Header";
 import { HobbyInput } from "@/components/HobbyInput";
+import { LevelPicker } from "@/components/LevelPicker";
 import { activeChits } from "@/domain/buildBowl";
 import { hobbyLabel, type HobbyInfo } from "@/domain/guide";
 import { CATEGORY_IDS, type CategoryId, type UserChit } from "@/domain/schemas";
@@ -214,14 +215,20 @@ function HobbiesPanel() {
       </h2>
       <ul className="flex flex-col">
         {stats.map(({ hobby, count, lastDone }) => (
-          <li key={hobby.key} className="flex flex-wrap items-center gap-x-2 gap-y-0.5 border-b border-dashed border-line py-2">
+          <li key={hobby.key} className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-dashed border-line py-2">
             <span aria-hidden>{bowl.info[hobby.key]?.emoji ?? "✨"}</span>
             <span className="font-bold">{hobby.name}</span>
             {hobby.source === "fallback" && (
               <span className="rounded-full bg-wild-bg px-2 py-0.5 text-xs">starter set · AI chits next visit</span>
             )}
             {hobby.source === "generated" && <span className="rounded-full bg-wild-bg px-2 py-0.5 text-xs">✨ AI-written</span>}
-            <span className="ml-auto flex items-center gap-1">
+            <span className="ml-auto flex flex-wrap items-center justify-end gap-1">
+              <LevelPicker
+                size="sm"
+                label={`Your level in ${hobby.name}`}
+                value={hobby.level}
+                onChange={(lv) => void bowl.setHobbyLevel(hobby.key, lv)}
+              />
               <span className="text-[.8rem] text-muted">
                 {counts.get(hobby.key) ?? 0} chits · {count ? `done ${count}×${lastDone ? `, last ${ago(lastDone)}` : ""}` : "not tried yet"}
               </span>
@@ -250,7 +257,10 @@ function HobbiesPanel() {
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-[.8rem] text-muted">★ = focus: drawn a bit more often.</p>
+      <p className="mt-2 text-[.8rem] text-muted">
+        ★ = focus: drawn a bit more often. Level: beginners get first steps, experts get stretch goals; changing it swaps
+        that hobby&apos;s chits (your own chits and removals stay).
+      </p>
       {addError && (
         <p role="alert" className="mt-2 text-[.9rem] text-big">
           {addError}

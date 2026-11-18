@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { createBowlData, hobbyInfoFor, newId, rebuildChits, resolveHobbies, resolveHobbiesDetailed, type Rejected } from "@/domain/createBowl";
 import { afterDone, afterDraw, afterPutBack, canDraw, canPutBack, drawChit, type Filter } from "@/domain/draw";
 import type { HobbyInfo } from "@/domain/guide";
+import type { HobbyLevel } from "@/domain/level";
 import type { CategoryId, DoneEntry, UserChit, UserData, UserHobby } from "@/domain/schemas";
 import { getUserRepo, library } from "@/repos";
 import type { LibraryRepo, UserRepo } from "@/repos/types";
@@ -16,8 +17,10 @@ export type BowlApi = {
   info: Record<string, HobbyInfo>;
   current: UserChit | null;
   /** Start a new bowl from typed hobby names. If any are rejected, nothing is created. */
-  create(inputs: string[]): Promise<{ rejected: Rejected[] }>;
-  addHobbies(inputs: string[]): Promise<{ rejected: Rejected[] }>;
+  create(inputs: string[], levels?: (HobbyLevel | undefined)[]): Promise<{ rejected: Rejected[] }>;
+  addHobbies(inputs: string[], levels?: (HobbyLevel | undefined)[]): Promise<{ rejected: Rejected[] }>;
+  /** Change one hobby's level; its chits are rebuilt to match. */
+  setHobbyLevel(key: string, level: HobbyLevel | undefined): Promise<void>;
   removeHobby(key: string): Promise<void>;
   toggleFocus(key: string): Promise<void>;
   draw(filter: Filter): UserChit | null;
@@ -174,8 +177,8 @@ export function BowlProvider({
       info,
       current,
 
-      async create(inputs) {
-        const { hobbies, rejected } = await resolveHobbiesDetailed(inputs, lib);
+      async create(inputs, levels) {
+        const { hobbies, rejected } = await resolveHobbiesDetailed(inputs, lib, [], levels);
         if (rejected.length || !hobbies.length) return { rejected };
         const d = await createBowlData(hobbies, lib);
         await repo.create(d);
@@ -183,10 +186,20 @@ export function BowlProvider({
         commit(d);
         return { rejected };
       },
-      async addHobbies(inputs) {
-        const { hobbies, rejected } = await resolveHobbiesDetailed(inputs, lib, need().profile.hobbies);
+      async addHobbies(inputs, levels) {
+        const { hobbies, rejected } = await resolveHobbiesDetailed(inputs, lib, need().profile.hobbies, levels);
         if (hobbies.length !== need().profile.hobbies.length) await changeHobbies(hobbies);
         return { rejected };
+      },
+      async setHobbyLevel(key, level) {
+        await changeHobbies(
+          need().profile.hobbies.map((h) => {
+            if (h.key !== key) return h;
+            const { level: _old, ...rest } = h;
+            void _old;
+            return level ? { ...rest, level } : rest;
+          }),
+        );
       },
       async removeHobby(key) {
         await changeHobbies(need().profile.hobbies.filter((h) => h.key !== key));

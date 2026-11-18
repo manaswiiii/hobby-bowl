@@ -5,10 +5,10 @@
  *
  * M3 will reuse this transform to seed the Supabase library tables.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Library, type ComboChit, type Hobby, type LibraryChit } from "../src/domain/schemas";
-import { CHIT_OVERRIDES, CHIT_REASSIGN, GUIDE_OVERRIDES, HOBBIES, LA_LOCALE } from "./library-config";
+import { CHIT_OVERRIDES, CHIT_REASSIGN, GUIDE_OVERRIDES, HOBBIES, LA_LOCALE, TAG_FIXES } from "./library-config";
 
 type RawChit = { id: string; category: "quick" | "medium" | "big" | "wild"; text: string; hobby: string; guideKeys: string[] };
 type RawGuide = { why: string; steps: string[]; links: { label: string; url: string }[] };
@@ -16,6 +16,11 @@ type Raw = { categories: Record<string, unknown>; guides: Record<string, RawGuid
 
 const root = resolve(__dirname, "..");
 const raw: Raw = JSON.parse(readFileSync(resolve(root, "hobby-bowl-data.json"), "utf8"));
+// level / cost / social / setting tags (AI-proposed by tag-library.ts, then TAG_FIXES by hand)
+const tagsPath = resolve(__dirname, "library-tags.json");
+const TAGS: Record<string, Pick<LibraryChit, "level" | "cost" | "social" | "setting">> = existsSync(tagsPath)
+  ? JSON.parse(readFileSync(tagsPath, "utf8"))
+  : {};
 
 const keyOf = (guideName: string) => {
   const cfg = HOBBIES[guideName];
@@ -54,6 +59,8 @@ for (const c of raw.chits) {
     id: c.id,
     category,
     text,
+    ...TAGS[c.id],
+    ...TAG_FIXES[c.id],
     ...(ov?.la ? { variants: [{ locale: LA_LOCALE, text: c.text }] } : {}),
   };
   if (guideKeys.length > 1) {
