@@ -30,7 +30,7 @@ export function FillingBowl({ hobbies, writing = [] }: { hobbies: string[]; writ
       <p className="mt-1 text-muted">
         {hobbies.length === 1 ? hobbies[0] : `${hobbies.slice(0, -1).join(", ")} and ${hobbies.at(-1)}`}
       </p>
-      {writing.length > 0 && <p className="mt-3 text-sm text-muted">✨ Writing fresh chits for {writing.join(", ")}…</p>}
+      {writing.length > 0 && <p className="mt-3 text-sm text-muted">✨ Fresh AI chits for {writing.join(", ")} are on the way</p>}
     </div>
   );
 }

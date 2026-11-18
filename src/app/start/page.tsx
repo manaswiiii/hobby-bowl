@@ -131,7 +131,8 @@ function Onboarding() {
           {unknown.length > 0 && (
             <p className="mt-4 rounded-xl bg-wild-bg px-4 py-3 text-[.92rem]">
               ✨ <b>{unknown.map((c) => c.name).join(", ")}</b> {unknown.length === 1 ? "isn't" : "aren't"} in our curated
-              library yet, so AI will write chits for {unknown.length === 1 ? "it" : "them"}. Takes a few seconds.
+              library yet, so AI will write fresh chits for {unknown.length === 1 ? "it" : "them"}. They pop into your bowl a few
+              seconds after it opens.
             </p>
           )}
           {error && (

@@ -56,7 +56,7 @@ export function drawChit({ chits, filter, lastId, done, focusKeys = [], now = ne
   const focus = new Set(focusKeys);
   const weights = candidates.map((c) => {
     let w = 1 / Math.sqrt(perHobby.get(hobbyOf(c))!);
-    if (c.category === "wild") w *= 0.6;
+    if (c.category === "wild") w *= 0.25; // wildcards stay a rare treat
     if (c.hobbyKeys.some((k) => focus.has(k))) w *= 1.5;
     if (c.hobbyKeys.length && c.hobbyKeys.every((k) => now.getTime() - (lastDoneByHobby.get(k) ?? 0) > 7 * DAY)) w *= 1.3;
     return w;

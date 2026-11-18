@@ -5,6 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import { DrawStage } from "@/components/DrawStage";
 import { staticLibrary } from "@/repos";
 import { MemoryUserRepo, STORAGE_KEY } from "@/repos/user/local";
+import { useAuth } from "@/state/AuthProvider";
 import { BowlProvider, useBowl } from "@/state/BowlProvider";
 
 const DEMO_HOBBIES = ["Sketching", "Lego", "Japanese", "Stargazing", "Karaoke", "Reading"];
@@ -19,11 +20,13 @@ function hasLocalBowl() {
 
 /** "Make my bowl", or "Go to my bowl" for returning visitors. */
 export function HeroCta() {
-  const returning = useSyncExternalStore(
+  const auth = useAuth();
+  const local = useSyncExternalStore(
     () => () => {},
     hasLocalBowl,
     () => false,
   );
+  const returning = local || auth.status === "signedIn";
   return returning ? (
     <div className="flex flex-wrap justify-center gap-2.5">
       <Link href="/bowl" className="btn-primary no-underline">

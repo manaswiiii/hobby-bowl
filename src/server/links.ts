@@ -1,7 +1,7 @@
 import "server-only";
 import type { Link } from "@/domain/schemas";
 
-const TIMEOUT_MS = 5000;
+const TIMEOUT_MS = 3000;
 const UA = "Mozilla/5.0 (compatible; HobbyBowlLinkCheck/1.0)";
 
 async function reachable(url: string): Promise<boolean> {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DrawStage } from "@/components/DrawStage";
+import { AccountLink } from "@/components/AccountLink";
 import { Header } from "@/components/Header";
 import { WhenReady } from "./redirect";
 
@@ -14,8 +15,9 @@ export default function BowlPage() {
               ← Home
             </Link>
             <Link href="/bowl/manage" className="hover:text-ink">
-              📜 My chits &amp; hobbies
+              📜 My chits
             </Link>
+            <AccountLink />
           </>
         }
       />

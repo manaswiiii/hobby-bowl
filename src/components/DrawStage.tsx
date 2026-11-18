@@ -12,6 +12,7 @@ import { ChitCard } from "./ChitCard";
 import { Celebration } from "./Celebration";
 import { FilterBar } from "./FilterBar";
 import { GuidePanel } from "./GuidePanel";
+import { Notice } from "./Notice";
 
 const REVEAL_DELAY = 380;
 
@@ -73,6 +74,7 @@ export function DrawStage({ demo = false }: { demo?: boolean }) {
 
   return (
     <div>
+      <Notice />
       <FilterBar value={filter} onChange={setFilter} />
 
       <div className="relative flex h-[300px] items-end justify-center">

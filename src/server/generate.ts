@@ -68,9 +68,11 @@ export async function generateHobby(input: string): Promise<GenerateResult> {
       model,
       max_tokens: 8000,
       cache_control: { type: "ephemeral" },
+      // No extended thinking + low effort: fast, and plenty for short creative lists.
+      thinking: { type: "disabled" },
+      output_config: { format: zodOutputFormat(GenOutput), effort: "low" },
       system: SYSTEM,
       messages: [{ role: "user", content: `Hobby the user typed: ${JSON.stringify(input)}` }],
-      output_config: { format: zodOutputFormat(GenOutput) },
     });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return { kind: "failed", reason: "anthropic rate limited", usage };

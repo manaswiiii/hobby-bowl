@@ -3,16 +3,19 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, type ReactNode } from "react";
+import { AccountLink } from "@/components/AccountLink";
 import { Dot } from "@/components/FilterBar";
 import { GuidePanel } from "@/components/GuidePanel";
 import { Header } from "@/components/Header";
 import { HobbyInput } from "@/components/HobbyInput";
 import { LevelPicker } from "@/components/LevelPicker";
+import { Notice } from "@/components/Notice";
 import { activeChits } from "@/domain/buildBowl";
 import { hobbyLabel, type HobbyInfo } from "@/domain/guide";
 import { CATEGORY_IDS, type CategoryId, type UserChit } from "@/domain/schemas";
 import { doneThisWeek, hobbyStats } from "@/domain/stats";
 import { categories } from "@/repos";
+import { useAuth } from "@/state/AuthProvider";
 import { useBowl } from "@/state/BowlProvider";
 import { WhenReady } from "../redirect";
 
@@ -26,9 +29,7 @@ export default function ManagePage() {
             <Link href="/bowl" className="hover:text-ink">
               ← Back to drawing
             </Link>
-            <Link href="/" className="hover:text-ink">
-              Home
-            </Link>
+            <AccountLink />
           </>
         }
       />
@@ -49,6 +50,7 @@ function ManageContent() {
 
   return (
     <>
+      <Notice />
       <HobbiesPanel />
 
       <Section title={`📜 See all chits (${active.length})`} open>
@@ -219,7 +221,7 @@ function HobbiesPanel() {
             <span aria-hidden>{bowl.info[hobby.key]?.emoji ?? "✨"}</span>
             <span className="font-bold">{hobby.name}</span>
             {hobby.source === "fallback" && (
-              <span className="rounded-full bg-wild-bg px-2 py-0.5 text-xs">starter set · AI chits next visit</span>
+              <span className="rounded-full bg-wild-bg px-2 py-0.5 text-xs">✨ AI chits on the way</span>
             )}
             {hobby.source === "generated" && <span className="rounded-full bg-wild-bg px-2 py-0.5 text-xs">✨ AI-written</span>}
             <span className="ml-auto flex flex-wrap items-center justify-end gap-1">
@@ -268,7 +270,7 @@ function HobbiesPanel() {
       )}
       <div className="mt-4">
         <HobbyInput
-          label={busy ? "Adding… (new hobbies take a few seconds)" : "Add a hobby"}
+          label={busy ? "Adding…" : "Add a hobby"}
           placeholder="e.g. pottery, French, skating…"
           chips={[]}
           hideChips
@@ -340,6 +342,7 @@ function AddChit() {
 
 function ResetPanel() {
   const bowl = useBowl();
+  const auth = useAuth();
   const router = useRouter();
   return (
     <div className="flex flex-wrap gap-2 pt-1.5 pb-4">
@@ -354,7 +357,7 @@ function ResetPanel() {
         type="button"
         className="btn-ghost cursor-pointer"
         onClick={async () => {
-          if (!confirm("Start over? This deletes your bowl, custom chits and history from this browser.")) return;
+          if (!confirm(`Start over? This deletes your bowl, custom chits and history${auth.status === "signedIn" ? " from your account, on every device" : " from this browser"}.`)) return;
           await bowl.resetAll();
           router.replace("/start");
         }}
