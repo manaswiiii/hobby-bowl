@@ -1,0 +1,56 @@
+"use client";
+
+import Link from "next/link";
+import { useState, useSyncExternalStore } from "react";
+import { DrawStage } from "@/components/DrawStage";
+import { MemoryUserRepo, STORAGE_KEY } from "@/repos/user/local";
+import { BowlProvider, useBowl } from "@/state/BowlProvider";
+
+const DEMO_HOBBIES = ["Sketching", "Lego", "Japanese", "Stargazing", "Karaoke", "Reading"];
+
+function hasLocalBowl() {
+  try {
+    return !!localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return false;
+  }
+}
+
+/** "Make my bowl", or "Go to my bowl" for returning visitors. */
+export function HeroCta() {
+  const returning = useSyncExternalStore(
+    () => () => {},
+    hasLocalBowl,
+    () => false,
+  );
+  return returning ? (
+    <div className="flex flex-wrap justify-center gap-2.5">
+      <Link href="/bowl" className="btn-primary no-underline">
+        Go to my bowl →
+      </Link>
+      <Link href="/bowl/manage" className="btn-ghost no-underline">
+        Edit my hobbies
+      </Link>
+    </div>
+  ) : (
+    <Link href="/start" className="btn-primary no-underline">
+      Make my bowl →
+    </Link>
+  );
+}
+
+/** A live bowl built from the starter library, kept in memory only. */
+export function DemoBowl() {
+  const [repo] = useState(() => new MemoryUserRepo());
+  return (
+    <BowlProvider repo={repo} seedHobbies={DEMO_HOBBIES}>
+      <DemoInner />
+    </BowlProvider>
+  );
+}
+
+function DemoInner() {
+  const { status } = useBowl();
+  if (status !== "ready") return <div className="h-[420px]" aria-busy="true" />;
+  return <DrawStage demo />;
+}

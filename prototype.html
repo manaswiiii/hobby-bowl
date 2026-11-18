@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hobby Bowl</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf6ee; --ink:#2b2420; --muted:#7a6e66; --card:#fffdf9; --line:#eadfd2;
+    --green:#5fae7e; --green-bg:#e3f3e8; --yellow:#e2b33d; --yellow-bg:#fbf0d2;
+    --red:#e0664f; --red-bg:#fbe2dc; --purple:#8b6fd6; --purple-bg:#ece6fb;
+    --bowl:#c98f5e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-family:Fraunces,serif;font-weight:800;font-size:2.4rem;margin:0;text-align:center;letter-spacing:-.5px}
+  .sub{text-align:center;color:var(--muted);margin:6px 0 22px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
+  .filters button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:700 .92rem Nunito;cursor:pointer;color:var(--ink)}
+  .filters button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .stage{position:relative;height:300px;display:flex;align-items:flex-end;justify-content:center}
+  .bowl{position:relative;width:280px;height:150px}
+  .bowl svg{width:100%;height:100%}
+  .chit{position:absolute;left:50%;top:40px;transform:translateX(-50%) scale(.3);opacity:0;width:min(92%,420px);
+        background:var(--card);border-radius:16px;padding:22px 22px 18px;box-shadow:0 12px 30px rgba(60,40,20,.18);
+        border-top:10px solid var(--green);transition:transform .55s cubic-bezier(.2,1.4,.4,1),opacity .3s;text-align:center;z-index:3}
+  .chit.show{transform:translateX(-50%) translateY(-10px) scale(1) rotate(-1.5deg);opacity:1}
+  .chit .tag{font:800 .75rem Nunito;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;display:inline-block}
+  .chit .text{font-family:Fraunces,serif;font-weight:600;font-size:1.35rem;line-height:1.3;margin:12px 0 4px}
+  .chit .hob{color:var(--muted);font-size:.9rem}
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .btn{border:none;border-radius:14px;padding:13px 22px;font:800 1rem Nunito;cursor:pointer}
+  .btn.primary{background:var(--ink);color:#fff;font-size:1.1rem;padding:15px 34px}
+  .btn.ghost{background:var(--card);border:2px solid var(--line);color:var(--ink)}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+  .rule{text-align:center;color:var(--muted);font-size:.88rem;margin-top:12px;min-height:1.2em}
+  .stats{display:flex;justify-content:center;gap:18px;margin:26px 0 8px;color:var(--muted);font-size:.9rem;flex-wrap:wrap}
+  .stats b{color:var(--ink);font-size:1.1rem}
+  details{background:var(--card);border:2px solid var(--line);border-radius:16px;margin-top:16px;padding:4px 16px}
+  summary{cursor:pointer;font:800 1rem Nunito;padding:12px 0}
+  .group h3{font-family:Fraunces,serif;margin:14px 0 6px;font-size:1.05rem}
+  .group ul{list-style:none;padding:0;margin:0 0 8px}
+  .group li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .group li .h{color:var(--muted);font-size:.8rem;margin-left:auto;white-space:nowrap}
+  .group li.done span.t{text-decoration:line-through;color:var(--muted)}
+  .group li button{border:none;background:none;color:var(--muted);cursor:pointer;font-size:.9rem}
+  .add{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0 14px}
+  .add input{flex:1 1 220px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font:600 .95rem Nunito;background:#fff}
+  .add select{padding:10px;border:2px solid var(--line);border-radius:10px;font:600 .95rem Nunito;background:#fff}
+  .small{font-size:.85rem;color:var(--muted)}
+  .guide{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--green);border-radius:16px;padding:16px 20px;margin-top:18px;display:none}
+  .guide.show{display:block}
+  .guide h3{font-family:Fraunces,serif;margin:0 0 4px;font-size:1.2rem}
+  .guide .why{color:var(--muted);margin:0 0 10px}
+  .guide .now{background:var(--bg);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-weight:600}
+  .guide ol{margin:0 0 12px;padding-left:20px}
+  .guide li{margin-bottom:6px}
+  .guide .links{display:flex;flex-wrap:wrap;gap:8px}
+  .guide .links a{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:.88rem}
+  .guide .links a:hover{border-color:var(--ink)}
+  .guide hr{border:none;border-top:1px dashed var(--line);margin:14px 0}
+  .group li .t{cursor:pointer}
+  .group li .t:hover{text-decoration:underline}
+  @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+  .shake{animation:shake .5s ease}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🥣 Hobby Bowl</h1>
+  <p class="sub">Pick how much time you've got, then draw a chit and do it.</p>
+
+  <div class="filters" id="filters">
+    <button data-f="all" class="on">🎲 Anything</button>
+    <button data-f="quick"><span class="dot" style="background:var(--green)"></span>Quick · 15–30 min</button>
+    <button data-f="medium"><span class="dot" style="background:var(--yellow)"></span>Medium · ~1 hr</button>
+    <button data-f="big"><span class="dot" style="background:var(--red)"></span>Big · 2+ hrs</button>
+  </div>
+
+  <div class="stage">
+    <div class="chit" id="chit">
+      <span class="tag" id="ctag">Quick</span>
+      <div class="text" id="ctext"></div>
+      <div class="hob" id="chob"></div>
+    </div>
+    <div class="bowl" id="bowl">
+      <svg viewBox="0 0 280 150" aria-hidden="true">
+        <ellipse cx="140" cy="22" rx="132" ry="20" fill="#a8744a"/>
+        <rect x="70" y="8" width="26" height="22" rx="3" fill="#5fae7e" transform="rotate(-12 83 19)"/>
+        <rect x="112" y="4" width="26" height="22" rx="3" fill="#e2b33d" transform="rotate(8 125 15)"/>
+        <rect x="150" y="6" width="26" height="22" rx="3" fill="#e0664f" transform="rotate(-6 163 17)"/>
+        <rect x="186" y="10" width="26" height="22" rx="3" fill="#8b6fd6" transform="rotate(14 199 21)"/>
+        <rect x="96" y="14" width="22" height="18" rx="3" fill="#fffdf9" transform="rotate(20 107 23)"/>
+        <path d="M8 22 Q 20 140 140 146 Q 260 140 272 22 Q 140 50 8 22 Z" fill="var(--bowl)"/>
+        <path d="M30 60 Q 140 82 250 60" stroke="#e7b98f" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="draw">Draw a chit</button>
+    <button class="btn ghost" id="putback" disabled>↩︎ Put back (1 left)</button>
+    <button class="btn ghost" id="done" disabled>✅ Did it!</button>
+  </div>
+  <p class="rule" id="rule">Rule: you can put back one chit. After that, you do the next one you draw.</p>
+  <div class="actions" style="margin-top:4px"><button class="btn ghost" id="howBtn" disabled>💡 How do I start?</button></div>
+  <div class="guide" id="guide"></div>
+
+  <div class="stats">
+    <span>Done this week: <b id="sWeek">0</b></span>
+    <span>All-time: <b id="sAll">0</b></span>
+    <span>Chits in bowl: <b id="sCount">0</b></span>
+  </div>
+
+  <details>
+    <summary>📜 See all chits</summary>
+    <div id="list"></div>
+    <p class="small">Tap any chit to see its "how to start" guide. Tap ✕ to remove a chit you're done with for good.</p>
+  </details>
+
+  <details>
+    <summary>➕ Add your own chit</summary>
+    <div class="add">
+      <input id="newText" placeholder="e.g. Try a new café and sketch it">
+      <input id="newHob" placeholder="Hobby (e.g. Sketching)" style="flex:0 1 160px">
+      <select id="newCat">
+        <option value="quick">Quick</option>
+        <option value="medium">Medium</option>
+        <option value="big">Big</option>
+        <option value="wild">Wildcard</option>
+      </select>
+      <button class="btn ghost" id="addBtn">Add</button>
+    </div>
+    <p class="small">Chits you add or remove are saved in this browser only.</p>
+  </details>
+
+  <details>
+    <summary>🔁 Reset</summary>
+    <div class="add">
+      <button class="btn ghost" id="resetDone">Clear "done" marks</button>
+      <button class="btn ghost" id="resetAll">Restore original chits</button>
+    </div>
+  </details>
+</div>
+
+<script>
+const DEFAULT = [
+  // QUICK
+  ["quick","Fill one page of your sticker book","Sticker book"],
+  ["quick","Sketch one object in your room — 15 min timer","Sketching"],
+  ["quick","Add 5 words from your novel to your word bank, each with your own sentence","English vocabulary"],
+  ["quick","Read one chapter of your novel","Reading novels"],
+  ["quick","Finish one section or corner of your puzzle","Puzzle"],
+  ["quick","Learn one new chord shape on electric and use it in a song","Electric guitar"],
+  ["quick","Pick a GK topic and explain it out loud in 60 seconds","Speaking & articulation"],
+  ["quick","Record a 1-min voice memo about your day — no 'um's, use pauses","Speaking & articulation"],
+  ["quick","Look up how one country got its borders","Geography"],
+  ["quick","15 min of palm muting + power chords","Electric guitar"],
+  ["quick","Write 5 sentences in your language book","French / Japanese / Korean"],
+  ["quick","Watch one science or history explainer video","Science / history"],
+  ["quick","Sing one karaoke track at home, full voice","Karaoke"],
+  ["quick","Free doodle — fill a page, no rules","Sketching"],
+  ["quick","Learn 10 words in your 'maintenance' language","French / Japanese / Korean"],
+  ["quick","String bends + vibrato drill, 15 min","Electric guitar"],
+  ["quick","Step outside tonight and find one constellation with a stargazing app","Stargazing & astronomy"],
+  ["quick","Learn the flags + capitals of 10 countries in one region","Flags & capitals"],
+  ["quick","Do today's NYT games — Wordle, Connections, the Mini","Puzzle games"],
+  ["quick","Read one myth — Greek, Norse, Japanese or Korean","Mythology"],
+  ["quick","Shadowboxing + footwork, 15 min with a YouTube video","Martial arts"],
+  ["quick","Build a memory palace and memorize 10 vocab words in it","Memory techniques"],
+  ["quick","Play one song on acoustic and sing it through","Acoustic guitar & singing"],
+  // MEDIUM
+  ["medium","Lego session — 1 hour","Lego"],
+  ["medium","Follow a YouTube dance tutorial start to finish","Dance"],
+  ["medium","Read a CS paper's abstract, intro + figures; write a 5-line summary","CS research"],
+  ["medium","Learn one minor pentatonic shape across the neck","Music theory"],
+  ["medium","Learn a full song on electric guitar","Electric guitar"],
+  ["medium","Deep-dive one country: how it formed + its key history","History"],
+  ["medium","How the body works: pick one system (heart, brain, immune…)","Science & the body"],
+  ["medium","Sketch a scene from a window or café","Sketching"],
+  ["medium","Language book: one grammar point + a practice page","French / Japanese / Korean"],
+  ["medium","Read for one uninterrupted hour","Reading novels"],
+  ["medium","Find a USC professor whose work you like and skim a recent paper","CS research"],
+  ["medium","Record a rough phone take of a song","Recording songs"],
+  ["medium","Watch a great talk and note how the speaker pauses and structures","Speaking & articulation"],
+  ["medium","Learn a K-pop / J-pop / French song for pronunciation","Languages + singing"],
+  ["medium","Puzzle marathon — 1 hour","Puzzle"],
+  ["medium","Mini coding project inspired by something you read","CS research"],
+  ["medium","Learn why chords in a key work together (I–IV–V, ii–V–I)","Music theory"],
+  ["medium","Watch a documentary and tell someone the 3 best things you learned","Documentaries"],
+  ["medium","Deep-dive one mythology: its main gods and best stories","Mythology"],
+  ["medium","Follow a beginner Godot tutorial for an hour","Making a small game"],
+  ["medium","Add one small feature to an app for your hobbies","Building apps for my hobbies"],
+  ["medium","Model a simple object in Tinkercad or Blender","3D modeling & printing"],
+  ["medium","Skate or roller skate around campus for an hour","Skateboarding / roller skating"],
+  ["medium","Sudoku or crossword session with a coffee","Puzzle games"],
+  ["medium","Find out which planets are visible this month and spot one","Stargazing & astronomy"],
+  ["medium","Flags & capitals quiz: try to beat your score on a whole continent","Flags & capitals"],
+  // BIG
+  ["big","Record a full song — guitar + vocals layered","Recording songs"],
+  ["big","Karaoke night with friends","Karaoke"],
+  ["big","Explore an LA neighborhood you've never been to","Exploring places"],
+  ["big","Take a drop-in beginner dance class","Dance"],
+  ["big","Visit a museum (Natural History Museum and Science Center are next to campus!)","Exploring + GK"],
+  ["big","2-hr research block: read a paper, take notes, draft an email to a professor","CS research"],
+  ["big","Go on a hike and sketch the view at the top","Exploring + sketching"],
+  ["big","Build a big chunk of a Lego set","Lego"],
+  ["big","Learn a full dance choreo (K-pop counts!)","Dance"],
+  ["big","Write your own chord progression + melody using theory","Music theory + songwriting"],
+  ["big","Café day: read + sketch + language book","Reading · sketching · languages"],
+  ["big","Dance night out with friends","Dance"],
+  ["big","Drop in on a USC martial arts practice — Taekwondo, Kendo, BJJ or boxing","Martial arts"],
+  ["big","Escape room with friends","Puzzle games"],
+  ["big","Thrift trip to a neighborhood you haven't explored","Thrifting"],
+  ["big","Volunteer for an afternoon — animal shelter, tutoring or an LA event","Volunteering"],
+  ["big","Night trip to Griffith Observatory or somewhere with dark skies","Stargazing & astronomy"],
+  ["big","Build a tiny playable game in one sitting","Making a small game"],
+  ["big","Design something and get it 3D printed","3D modeling & printing"],
+  ["big","Skate to a new spot and explore it","Skateboarding / roller skating"],
+  ["big","Documentary marathon on one big topic (space, WWII, the ocean…)","Documentaries"],
+  // WILDCARDS
+  ["wild","🃏 Your choice — anything you're in the mood for","Wildcard"],
+  ["wild","🃏 Do two quick ones","Wildcard"],
+  ["wild","🃏 Invite a friend to join any hobby","Wildcard"],
+  ["wild","🃏 Combo: dance tutorial, then karaoke at home","Wildcard"],
+];
+const CAT = {q:"quick",m:"medium",b:"big",w:"wild"};
+const MORE = `
+q|Improvise over an A-minor backing track on YouTube for 15 min|Electric guitar
+q|Learn the main riff of a song stuck in your head|Electric guitar
+q|Play with your eyes closed for 10 min to feel your way around the fretboard|Electric guitar
+m|Take an acoustic song you know and turn it into a rock version with distortion|Electric guitar
+m|Pick one guitarist and copy their style for a whole song|Electric guitar
+b|Learn a full guitar solo: slowly first, then up to speed|Electric guitar
+q|Figure out the key of a song you love by ear|Music theory
+q|Learn every note on the low E and A strings|Music theory
+m|Write out a favorite song's chords as numbers (like I–V–vi–IV) and find 3 other songs that use them|Music theory
+m|Learn the CAGED shapes for one chord all the way up the neck|Music theory
+b|Rewrite a happy song in a minor key and see how the mood changes|Music theory
+q|Learn a new strumming pattern and use it on a song you know|Acoustic guitar & singing
+q|Sing a song in a totally different style than the original|Acoustic guitar & singing
+m|Make an acoustic mashup of two songs that share the same chords|Acoustic guitar & singing
+m|Sing a harmony line over the original recording|Acoustic guitar & singing
+b|Play a mini 5-song set for friends or roommates|Acoustic guitar & singing
+q|Record a 30-sec riff idea in voice memos and start a "riff vault"|Recording songs
+m|Record a cover in one take, no edits allowed|Recording songs
+m|Record the same song 3 ways: acoustic, rock and lo-fi|Recording songs
+b|Shoot a phone music video for one of your recordings|Recording songs
+b|Record a duet with a friend|Recording songs
+q|Karaoke a song in a language you're learning|Karaoke
+m|Pick a genre you never sing (rap, musical theatre, country) and nail one song|Karaoke
+b|Themed karaoke night: anime openings, 2000s hits or one decade only|Karaoke
+b|Koreatown noraebang night with friends|Karaoke
+q|Learn one 8-count from a choreo|Dance
+q|Freestyle alone in your room to 3 random songs|Dance
+m|Learn a viral dance and film it|Dance
+m|Try a style you've never done: salsa, bachata, popping or waacking|Dance
+b|Film a full dance cover somewhere cool around LA|Dance
+q|Learn perfect form for one lift from a coach's video|Gym
+m|Try a workout you've never done: spin, climbing, swimming, a new split|Gym
+q|Make a themed sticker page: one color, one animal or one memory|Sticker book
+q|Decorate your planner, laptop or water bottle|Sticker book
+m|Make a "my week" spread with stickers, doodles and ticket stubs|Sticker book
+b|Stationery hunt in Little Tokyo or Koreatown for new stickers|Sticker book
+q|Draw your own non-dominant hand|Sketching
+q|Blind contour: draw someone across the room without looking at the paper|Sketching
+q|Five 1-minute sketches of people at the library or gym|Sketching
+q|Draw a map of your day|Sketching
+m|Draw one object 3 ways: realistic, cartoon and minimalist|Sketching
+m|Draw your meal before you eat it|Sketching
+b|Urban sketching: sit on campus and draw a building|Sketching
+q|Sort puzzle pieces by color while listening to a podcast|Puzzle
+m|Puzzle race: you vs a friend vs the timer|Puzzle
+b|Start a new puzzle of a place you want to visit someday|Puzzle
+q|Free build: make something from random bricks in 15 min, no instructions|Lego
+m|Build a mini version of your room or a USC building|Lego
+b|Build a scene from your favorite novel|Lego
+q|Read in a new spot: a park, a café, a library you've never used|Reading novels
+q|Write down your favorite line from today's reading|Reading novels
+m|Read a chapter aloud with full dramatic voices|Reading novels
+m|Write a one-paragraph review and give it a rating|Reading novels
+b|Read a novel by a French, Japanese or Korean author|Reading novels
+q|Narrate everything you're doing in French for 5 minutes|French
+q|Text yourself 5 sentences in French about your day|French
+m|Watch a French film scene with French subtitles and repeat the lines|French
+m|Cook a French recipe from a French-language recipe|French
+b|Change your phone to French for a whole day|French
+q|Write 10 kana or kanji in your language book|Japanese
+q|Read one NHK News Web Easy article|Japanese
+m|Watch an anime episode with Japanese subtitles|Japanese
+m|Learn to sing an anime opening|Japanese
+b|Little Tokyo trip: order everything in Japanese|Japanese
+q|Write your friends' names in Hangul|Korean
+q|Learn 5 phrases from a K-drama scene|Korean
+m|Translate a K-pop chorus line by line|Korean
+b|Koreatown trip: order your food in Korean|Korean
+q|Play 3 rounds of GeoGuessr|Geography
+q|Draw a world map from memory, then check how close you got|Geography
+q|Look up the weirdest border in the world|Geography
+m|Pick a random country and learn 5 surprising facts about it|Geography
+m|Plan a dream trip through 3 countries: route, food, sights|Geography
+q|Look up what happened on today's date in history|History
+m|Listen to a history podcast episode on a long walk|History
+m|Draw a timeline of one empire in your notebook|History
+b|Visit a historic spot in LA like Olvera Street and learn its story|History
+q|Learn what happens inside your body during a workout|Science & the body
+q|Answer one random "why" question (why do we yawn? why is the sky blue?)|Science & the body
+m|Learn the muscles you train at the gym and sketch them|Science & the body
+m|Watch one lecture from a free online science course|Science & the body
+q|Read one arXiv abstract from a CS field you know nothing about|CS research
+q|Browse trending papers on Hugging Face and save one to read|CS research
+m|Explain a paper to a non-CS friend in 5 minutes|CS research
+m|Write a short blog post about a paper you liked|CS research
+m|Try to reproduce one figure or result from a paper|CS research
+b|Attend a USC CS seminar or research talk|CS research
+q|Learn one word and use it 3 times today|English vocabulary
+q|Look up where 3 words come from (etymology)|English vocabulary
+q|All day: swap one boring word in your texts for a better one|English vocabulary
+m|Write a short story using 10 of your new words|English vocabulary
+q|5 minutes of tongue twisters|Speaking & articulation
+q|Describe a random object for 1 minute without saying "um"|Speaking & articulation
+q|Answer a random question with point → reason → example → point|Speaking & articulation
+m|Record yourself explaining your major, listen back, then redo it better|Speaking & articulation
+m|Read a famous speech out loud like you're giving it|Speaking & articulation
+b|Go to a Toastmasters or debate meetup|Speaking & articulation
+q|Take a new route to class|Exploring places
+m|Try a cuisine you've never had|Exploring places
+b|Pick a random Metro stop and explore what's there|Exploring places
+b|Catch the sunset from an LA viewpoint|Exploring places
+b|Spend a morning at a farmers market|Exploring places
+q|Look at the moon with your phone zoom or binoculars and sketch it|Stargazing & astronomy
+m|Learn the myth behind one constellation|Stargazing & astronomy
+q|Compare a Greek god with their Norse or Roman version|Mythology
+m|Draw a mythical creature from a story you read|Mythology
+b|Read a novel that retells a myth|Mythology
+q|Watch a 15-min mini-documentary on YouTube|Documentaries
+m|Watch a documentary about a country you're learning about|Documentaries
+q|Memorize 10 more digits of pi with a memory trick|Memory techniques
+m|Use a memory palace to memorize all the planets' moons or a country list|Memory techniques
+q|Draw 5 flags from memory|Flags & capitals
+m|Learn what the symbols on 5 flags actually mean|Flags & capitals
+q|Sketch a game idea on paper: goal, controls, one cool mechanic|Making a small game
+m|Make Pong or Snake from scratch|Making a small game
+b|Join a weekend game jam on itch.io|Making a small game
+q|List 5 app ideas that would help with your hobbies|Building apps for my hobbies
+m|Build a mini flashcard app for your language vocab|Building apps for my hobbies
+b|Build a tracker app for your hobby streaks|Building apps for my hobbies
+q|Watch one part of a beginner Blender tutorial|3D modeling & printing
+m|Model a Lego brick that would actually snap together|3D modeling & printing
+b|Find a campus makerspace and print your first design|3D modeling & printing
+q|Sudoku against a timer: beat your best time|Puzzle games
+m|Try a cryptic crossword with a guide|Puzzle games
+b|Design your own mini escape room for friends|Puzzle games
+q|Learn one basic punch or kick combo and drill it|Martial arts
+m|Flexibility session for higher kicks|Martial arts
+b|Watch a local martial arts tournament or an open practice|Martial arts
+q|15 min of balance and pushing practice|Skateboarding / roller skating
+m|Learn one trick: turning, stopping, or an ollie attempt|Skateboarding / roller skating
+b|Skate or roll the beach path at Venice or Santa Monica|Skateboarding / roller skating
+m|Find one volunteer opportunity and sign up|Volunteering
+b|Join a beach cleanup|Volunteering
+b|Teach kids or beginners some coding|Volunteering
+q|Upcycle one thrifted item: sticker it, paint it, patch it|Thrifting
+m|Thrift challenge: a full outfit under $15|Thrifting
+b|Go to a big flea market (Rose Bowl Flea Market is monthly)|Thrifting
+w|🃏 Teach someone one of your hobbies|Wildcard
+w|🃏 Combine two random hobbies into one activity|Wildcard
+w|🃏 Do any hobby somewhere you've never done it before|Wildcard
+w|🃏 Phone-off hobby hour: pick anything, no screens|Wildcard
+w|🃏 Draw again and do that one with a friend|Wildcard
+`.trim().split("\n").map(l=>{const [c,t,h]=l.split("|");return [CAT[c],t,h];});
+DEFAULT.push(...MORE);
+const META = {
+  quick:{label:"Quick · 15–30 min",c:"var(--green)",bg:"var(--green-bg)"},
+  medium:{label:"Medium · ~1 hr",c:"var(--yellow)",bg:"var(--yellow-bg)"},
+  big:{label:"Big · 2+ hrs",c:"var(--red)",bg:"var(--red-bg)"},
+  wild:{label:"Wildcard",c:"var(--purple)",bg:"var(--purple-bg)"},
+};
+const YT = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const GUIDES = {
+  "electric guitar":{why:"You already know chords from acoustic, so focus on what's new: tone, muting, bends and riffs.",
+    steps:["Plug in and set a clean tone first, then add a little gain. Too much distortion hides mistakes.","Rest the side of your picking hand lightly on the strings near the bridge to mute the noise (palm muting).","Pick one song you love and learn just the main riff before trying the whole thing."],
+    links:[["JustinGuitar (free course)","https://www.justinguitar.com"],["Songsterr tabs","https://www.songsterr.com"],["Backing tracks",YT("A minor backing track guitar")]]},
+  "music theory":{why:"Theory makes the fretboard make sense. Learn it on the guitar, not just on paper.",
+    steps:["Start with the major scale and how chords are built from it (I, IV, V…).","Learn the minor pentatonic box and play it over a backing track.","Take songs you already play and figure out their chord numbers."],
+    links:[["musictheory.net lessons","https://www.musictheory.net/lessons"],["Hooktheory: chords in real songs","https://www.hooktheory.com/theorytab"],["Pentatonic tutorial",YT("minor pentatonic 5 shapes guitar lesson")]]},
+  "acoustic guitar & singing":{why:"This is your strength already, so use it to stretch and try new things.",
+    steps:["Warm up your voice for 3 minutes (lip trills, humming scales).","Pick a song slightly outside your comfort zone in style or range.","Record it on your phone and listen back once. Note one thing to improve."],
+    links:[["Ultimate Guitar chords","https://www.ultimate-guitar.com"],["Vocal warm-ups",YT("5 minute vocal warm up")],["Strumming patterns",YT("strumming patterns lesson acoustic")]]},
+  "recording songs":{why:"Recording turns practice into something you keep. Start simple and avoid buying gear at first.",
+    steps:["Use your phone or free software. Find the quietest room (closets with clothes are great).","Record guitar first, then vocals on a second track while wearing headphones.","Don't over-edit. Finish it, save it, and move on to the next one."],
+    links:[["BandLab (free, any device)","https://www.bandlab.com"],["GarageBand","https://www.apple.com/mac/garageband/"],["Home recording basics",YT("home recording for beginners guitar vocals")]]},
+  "karaoke":{why:"Karaoke is confidence practice disguised as fun.",
+    steps:["Pick a song you know by heart for your first one, so you can focus on performing.","Stand up, hold the mic (or a hairbrush), and look up from the lyrics sometimes.","For going out, Koreatown is full of private noraebang rooms, which are less scary than a stage."],
+    links:[["Karaoke tracks",YT("Sing King karaoke")],["K-town noraebang ideas",YT("Koreatown LA karaoke noraebang")]]},
+  "dance":{why:"Dance builds coordination and confidence, and it doubles as cardio on gym rest days.",
+    steps:["Use mirrored tutorials and learn 8 counts at a time. Slow the video to 0.75x.","Drill each 8-count until it's smooth before adding the next.","Film yourself at the end. It feels weird, but it shows you what to fix."],
+    links:[["1MILLION Dance Studio","https://www.youtube.com/@1MILLIONDanceStudio"],["Beginner tutorials",YT("easy dance tutorial for beginners mirrored")],["STEEZY classes","https://www.steezy.co"]]},
+  "gym":{why:"You already go daily. These chits are about variety and good form.",
+    steps:["Pick one lift and watch a form breakdown before your next session.","Film one set from the side to check your form.","Try one new class or format a month to keep it fun."],
+    links:[["Jeff Nippard (science-based training)","https://www.youtube.com/@JeffNippard"],["USC Recreational Sports","https://recsports.usc.edu"]]},
+  "sticker book":{why:"Low energy, high satisfaction. Perfect after a long day.",
+    steps:["Pick a theme for the page before you start (a color, a mood, a memory).","Lay stickers out loosely before peeling, so you can rearrange them.","Add a date and one line about your day so it becomes a memory book too."],
+    links:[["Sticker journal ideas","https://www.pinterest.com/search/pins/?q=sticker%20journal%20layout"],["Journaling with stickers",YT("sticker journaling ideas")]]},
+  "sketching":{why:"Sketching is about seeing, not talent. Short, frequent sketches beat long, rare ones.",
+    steps:["Use a timer. Short limits stop you from overthinking.","Draw what you see (shapes and lines), not what you think it looks like.","Don't erase. Keep every page, even the bad ones, and watch yourself improve."],
+    links:[["Drawabox (free fundamentals)","https://drawabox.com"],["Line of Action (timed drawing)","https://line-of-action.com"],["Proko","https://www.youtube.com/@ProkoTV"]]},
+  "puzzle":{why:"A calm, phone-free way to reset your brain.",
+    steps:["Find the edge pieces first and build the frame.","Sort the rest into piles by color or pattern.","Put on a podcast or music. It pairs perfectly with GK listening."],
+    links:[["Puzzle strategy tips",YT("jigsaw puzzle tips and strategy")]]},
+  "lego":{why:"Building without instructions is where Lego gets creative.",
+    steps:["Dump out mixed bricks and pick a simple goal (a car, a tiny house).","Build the base first, then add details.","Take a photo of what you make before you take it apart."],
+    links:[["Rebrickable: what to build with your bricks","https://rebrickable.com"],["Lego building techniques",YT("lego building techniques tips")]]},
+  "reading novels":{why:"Reading is rest and vocabulary practice at the same time.",
+    steps:["Keep the book somewhere you'll see it (on your pillow or in your bag).","Read with a pencil and underline words and lines you like.","Read at the same time each day, like before bed."],
+    links:[["Goodreads (track books)","https://www.goodreads.com"],["Libby (free library ebooks)","https://libbyapp.com"]]},
+  "languages":{why:"Pick one main language to push, and keep the others in maintenance mode.",
+    steps:["Use your language book: new words, one sentence you made, one grammar point per session.","Listen more than you study. Shows, songs and podcasts in the language.","Speak out loud, even alone. Talking to yourself counts."],
+    links:[["Anki flashcards","https://apps.ankiweb.net"],["Language exchange (HelloTalk)","https://www.hellotalk.com"]]},
+  "french":{why:"French rewards listening a lot. Your ear gets used to it before your mouth does.",
+    steps:["Start each session by listening to 5 min of easy French.","Add new words to your language book with your own example sentence.","Say your sentences out loud, slowly and clearly."],
+    links:[["InnerFrench (podcast + YouTube)","https://innerfrench.com"],["TV5Monde Apprendre","https://apprendre.tv5monde.com"],["Easy French",YT("Easy French street interviews")]]},
+  "japanese":{why:"Get the writing systems solid and everything else gets easier.",
+    steps:["If kana is rusty, review hiragana and katakana first (a week of 10 min a day).","Learn kanji with words, not alone. Use Anki for review.","Use anime and songs for listening, and read easy news for reading."],
+    links:[["Tofugu hiragana guide","https://www.tofugu.com/japanese/learn-hiragana/"],["NHK News Web Easy","https://www3.nhk.or.jp/news/easy/"],["Anki","https://apps.ankiweb.net"]]},
+  "korean":{why:"Hangul can be learned in a day, so you can start reading right away.",
+    steps:["Review Hangul until you can read any word slowly.","Learn phrases from K-dramas and K-pop you already like.","Practice in real life: order in Korean in Koreatown."],
+    links:[["Talk To Me In Korean","https://talktomeinkorean.com"],["How to Study Korean","https://www.howtostudykorean.com"],["Learn Hangul",YT("learn hangul in 1 hour")]]},
+  "geography":{why:"Geography sticks best through games and stories, not memorizing lists.",
+    steps:["Play a geography game for 10 min to build your mental map.","Pick one country and learn why its borders look the way they do.","Tell someone one fact you learned. That's how it sticks."],
+    links:[["GeoGuessr","https://www.geoguessr.com"],["Seterra map quizzes","https://www.geoguessr.com/seterra"],["Geography Now","https://www.youtube.com/@GeographyNow"]]},
+  "history":{why:"History is stories. Follow the ones that grab you.",
+    steps:["Pick one era, empire or event that sounds interesting.","Watch an overview video first, then go deeper with a podcast or article.","Draw a quick timeline in your notebook so the order makes sense."],
+    links:[["OverSimplified","https://www.youtube.com/@OverSimplified"],["Crash Course","https://thecrashcourse.com"],["On This Day","https://www.onthisday.com"]]},
+  "science & the body":{why:"Start with questions you're actually curious about.",
+    steps:["Write down a question (why do muscles get sore?).","Watch a short explainer, then read one article to go deeper.","Explain the answer out loud in 60 seconds."],
+    links:[["Kurzgesagt","https://www.youtube.com/@kurzgesagt"],["Khan Academy: health & medicine","https://www.khanacademy.org/science/health-and-medicine"],["MIT OpenCourseWare","https://ocw.mit.edu"]]},
+  "cs research":{why:"Research is reading, asking questions and trying things. You can start today.",
+    steps:["Read papers in 3 passes: abstract and figures first, then the intro and conclusion, then details only if it's worth it.","Write a 5-line summary: problem, idea, result, one weakness, one question.","Find USC professors whose papers you liked and email them a specific question."],
+    links:[["How to Read a Paper (Keshav)","http://ccr.sigcomm.org/online/files/p83-keshavA.pdf"],["arXiv CS","https://arxiv.org/list/cs/recent"],["Hugging Face daily papers","https://huggingface.co/papers"],["USC Computer Science","https://www.cs.usc.edu"]]},
+  "english vocabulary":{why:"A word is yours once you've used it, not just looked it up.",
+    steps:["Collect words from what you read and write them in your word bank.","Write your own sentence for each word.","Use each word in a real conversation or text that week."],
+    links:[["Merriam-Webster Word of the Day","https://www.merriam-webster.com/word-of-the-day"],["Etymonline (word origins)","https://www.etymonline.com"],["Vocabulary.com","https://www.vocabulary.com"]]},
+  "speaking & articulation":{why:"Confident speakers pause instead of rushing. That's a skill you can practice.",
+    steps:["Replace 'um' with a short silent pause.","Use point → reason → example → point to structure answers.","Record yourself, listen back once, and fix one thing at a time."],
+    links:[["Find a Toastmasters club","https://www.toastmasters.org/find-a-club"],["TED talks","https://www.ted.com/talks"],["Speaking tips",YT("how to speak clearly and confidently")]]},
+  "exploring places":{why:"LA is huge, so there's always somewhere new within a Metro ride.",
+    steps:["Pick a place using one of the links below or a random Metro stop.","Bring your sketchbook or camera so the outing has a mini-mission.","Try one food you've never had while you're there."],
+    links:[["Atlas Obscura: LA","https://www.atlasobscura.com/things-to-do/los-angeles-california"],["LA Metro trip planner","https://www.metro.net"],["Discover Los Angeles","https://www.discoverlosangeles.com"]]},
+  "stargazing & astronomy":{why:"Even in LA you can see the moon, planets and bright stars.",
+    steps:["Use a sky map app to find what's up tonight.","Find the brightest objects first (the moon, planets, then constellations).","For dark skies, plan a trip out of the city or go to Griffith Observatory."],
+    links:[["Stellarium Web (sky map)","https://stellarium-web.org"],["Griffith Observatory","https://griffithobservatory.org"]]},
+  "mythology":{why:"Myths explain how ancient cultures saw the world, and they connect to history and languages.",
+    steps:["Pick one mythology and start with its creation story.","Learn the main gods and one famous story for each.","Compare: notice the same ideas showing up across cultures."],
+    links:[["TED-Ed myth animations",YT("TED-Ed myths")],["Theoi (Greek mythology)","https://www.theoi.com"]]},
+  "documentaries":{why:"The easiest way to learn something big without studying.",
+    steps:["Pick a topic you're curious about, not one you 'should' know.","Keep your notebook nearby and write down 3 things that surprised you.","Tell someone about it afterward."],
+    links:[["Kanopy (free with library card)","https://www.kanopy.com"],["PBS documentaries","https://www.pbs.org/video/"],["Free docs on YouTube",YT("full documentary")]]},
+  "memory techniques":{why:"Memory is a trainable skill, and it helps with vocab and facts.",
+    steps:["Picture a place you know well, like your room, and pick 10 spots in order.","Turn each item into a weird, vivid image and 'place' it at a spot.","Walk through the place in your mind to recall them."],
+    links:[["Memory palace explained",YT("memory palace technique explained")],["Anki (spaced repetition)","https://apps.ankiweb.net"]]},
+  "flags & capitals":{why:"Quick wins that make your geography feel real.",
+    steps:["Learn one region at a time, not the whole world.","Quiz yourself with a game and try to beat your score.","Learn one story behind a flag. It makes it stick."],
+    links:[["Seterra flag & capital quizzes","https://www.geoguessr.com/seterra"],["Sporcle geography","https://www.sporcle.com/games/category/geography"]]},
+  "making a small game":{why:"Games are the most fun way to practice programming.",
+    steps:["Start tiny: Pong, Snake or one-button games.","Follow one tutorial, then change something on your own.","Finish small games. A done game beats a perfect unfinished one."],
+    links:[["Godot engine (free)","https://godotengine.org"],["Brackeys tutorials","https://www.youtube.com/@Brackeys"],["itch.io game jams","https://itch.io/jams"]]},
+  "building apps for my hobbies":{why:"Building for yourself means you always know what to make next.",
+    steps:["Pick one small problem from your own life.","Build the simplest version that works, even if it's ugly.","Use it for a week and add one feature at a time."],
+    links:[["freeCodeCamp","https://www.freecodecamp.org"],["React docs","https://react.dev"],["Expo (mobile apps)","https://expo.dev"]]},
+  "3d modeling & printing":{why:"Like Lego, but you design the pieces yourself.",
+    steps:["Start in Tinkercad. It's simple and works in the browser.","Make something small and useful (a keychain, a phone stand).","Move to Blender when you want more control."],
+    links:[["Tinkercad","https://www.tinkercad.com"],["Blender (free)","https://www.blender.org"],["Blender Guru","https://www.youtube.com/@blenderguru"]]},
+  "puzzle games":{why:"Short brain workouts that fit into any break.",
+    steps:["Do the daily puzzles as a quick ritual (with coffee or between classes).","Track your times and try to beat your best.","For escape rooms, go with 3–5 friends and talk through everything you find."],
+    links:[["NYT Games","https://www.nytimes.com/crosswords"],["Sudoku.com","https://sudoku.com"],["Cracking the Cryptic","https://www.youtube.com/@CrackingTheCryptic"]]},
+  "martial arts":{why:"Basics can start at home, but sparring and grappling need a real coach.",
+    steps:["At home: practice stance, footwork and basic strikes with a video.","Stretch daily if you're interested in kicking styles.","Drop in on a USC club practice. All of these welcome beginners."],
+    links:[["USC Taekwondo","https://sites.google.com/usc.edu/usctkd/home"],["USC Brazilian Jiu Jitsu","https://engage.usc.edu/brazilianjiujitsu/home/"],["USC Kendo","https://engage.usc.edu/kendoclubatusc/home/"],["Shadowboxing for beginners",YT("shadowboxing for beginners")]]},
+  "skateboarding / roller skating":{why:"A fun way to get around campus and explore.",
+    steps:["Wear a helmet and learn to fall safely first.","Practice balance, pushing and stopping on smooth, flat ground.","Learn one trick at a time with short tutorials."],
+    links:[["Braille Skateboarding","https://www.youtube.com/@BrailleSkateboarding"],["Roller skating basics",YT("roller skating for beginners")]]},
+  "volunteering":{why:"Feels good, meets new people and gets you out exploring.",
+    steps:["Pick a cause you care about (animals, kids, environment).","Sign up for one shift. No long commitment needed.","Bring a friend if you're nervous."],
+    links:[["LA Works","https://www.laworks.com"],["VolunteerMatch","https://www.volunteermatch.org"],["Heal the Bay (beach cleanups)","https://healthebay.org"]]},
+  "thrifting":{why:"Treasure hunting plus exploring, on a budget.",
+    steps:["Set a budget and a mission before you go (a jacket, a lamp, a $15 outfit).","Check every rack quickly first, then go back to the good ones.","Upcycle what you find with stickers, paint or patches."],
+    links:[["Rose Bowl Flea Market","https://rgcshows.com"],["Thrifting tips",YT("thrifting tips how to thrift")]]},
+  "wildcard":{why:"Wildcards are a break from the rules. Have fun with it.",
+    steps:["Don't overthink it. Pick the first thing that comes to mind.","If you're stuck, combine two hobbies you love.","Tell someone what you did. Sharing makes hobbies stick."],
+    links:[]},
+};
+const ALIAS = {"french / japanese / korean":"languages","exploring":"exploring places","gk":"history","science":"science & the body","history":"history","sketching":"sketching","reading":"reading novels","languages":"languages","singing":"acoustic guitar & singing","songwriting":"music theory","music theory":"music theory","french":"french","japanese":"japanese","korean":"korean","science & the body":"science & the body"};
+function guidesFor(hob){
+  const k = hob.toLowerCase();
+  if(GUIDES[k]) return [k];
+  if(ALIAS[k]) return [ALIAS[k]];
+  const out=[];
+  k.split(/\s*(?:\+|\/|·)\s*/).forEach(p=>{const g=GUIDES[p]?p:ALIAS[p]; if(g && !out.includes(g)) out.push(g);});
+  return out;
+}
+const NOW = {
+  quick:"⏱️ Set a 15-minute timer and start right now. Done is better than perfect.",
+  medium:"⏱️ Block off an hour, put your phone on Do Not Disturb, and pick one of the links below to get going.",
+  big:"📅 Pick a day this week or weekend for this one, and invite a friend if it sounds more fun with company.",
+  wild:"🎲 Wildcard: you get to decide. Go with your gut.",
+};
+function showGuide(c){
+  const g=$("guide"), keys=guidesFor(c.hob), m=META[c.cat];
+  let html=`<h3>💡 ${esc(c.text)}</h3><div class="now">${NOW[c.cat]}</div>`;
+  if(!keys.length) html+=`<p class="why">This is your own chit. Break it into 3 small steps and start with the first one.</p>`;
+  keys.forEach((k,i)=>{
+    const gd=GUIDES[k];
+    if(i>0) html+="<hr>";
+    html+=`<p class="why"><b>${esc(k.charAt(0).toUpperCase()+k.slice(1))}:</b> ${esc(gd.why)}</p><ol>${gd.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`;
+    if(gd.links.length) html+=`<div class="links">${gd.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join("")}</div>`;
+  });
+  g.innerHTML=html; g.style.borderLeftColor=m.c; g.classList.add("show");
+}
+function hideGuide(){ $("guide").classList.remove("show"); }
+function esc(s){return String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))}
+
+const fresh = () => DEFAULT.map((c,i)=>({id:"c"+i,cat:c[0],text:c[1],hob:c[2]}));
+
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+let removed = load("hb3_removed", []);
+let chits = load("hb3_chits", null) || fresh();
+fresh().forEach(d=>{ if(!chits.some(c=>c.id===d.id) && !removed.includes(d.id)) chits.push(d); });
+let doneLog = load("hb3_done", []);
+let filter = "all", current = null, putBacks = 1, lastId = null;
+
+const $ = id => document.getElementById(id);
+
+function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
+function doneIds(){return new Set(doneLog.filter(x=>x.t>=weekStart()).map(x=>x.id))}
+function pool(){ return chits.filter(c => filter==="all" ? true : (c.cat===filter || c.cat==="wild")); }
+
+function draw(){
+  let p = pool().filter(c=>c.id!==lastId);
+  if(!p.length) p = pool();
+  if(!p.length) return;
+  const wd = doneIds(), notYet = p.filter(c=>!wd.has(c.id));
+  const src = notYet.length ? notYet : p;
+  current = src[Math.floor(Math.random()*src.length)];
+  lastId = current.id;
+  hideGuide(); $("howBtn").disabled=false;
+  const bowl=$("bowl"), chit=$("chit");
+  chit.classList.remove("show");
+  bowl.classList.remove("shake"); void bowl.offsetWidth; bowl.classList.add("shake");
+  setTimeout(()=>{
+    const m=META[current.cat];
+    chit.style.borderTopColor=m.c;
+    $("ctag").textContent=m.label; $("ctag").style.background=m.bg;
+    $("ctext").textContent=current.text;
+    $("chob").textContent=current.hob;
+    chit.classList.add("show");
+  },380);
+  $("draw").disabled=true; $("done").disabled=false;
+  $("putback").disabled = putBacks<=0;
+  $("putback").textContent = putBacks>0 ? "↩︎ Put back (1 left)" : "↩︎ No put-backs left";
+  $("rule").textContent = putBacks>0 ? "Rule: you can put back one chit. After that, you do the next one you draw." : "No more put-backs: this one's yours. 💪";
+}
+
+$("draw").onclick = draw;
+$("howBtn").onclick = ()=>{ if(!current) return; if($("guide").classList.contains("show")) hideGuide(); else showGuide(current); };
+$("putback").onclick = ()=>{ if(putBacks<=0) return; putBacks--; hideGuide(); $("chit").classList.remove("show"); current=null; setTimeout(draw,250); };
+$("done").onclick = ()=>{
+  if(!current) return;
+  doneLog.push({id:current.id,t:Date.now()}); save("hb3_done",doneLog);
+  $("chit").classList.remove("show"); current=null; putBacks=1; hideGuide(); $("howBtn").disabled=true;
+  $("done").disabled=true; $("putback").disabled=true; $("putback").textContent="↩︎ Put back (1 left)";
+  $("draw").disabled=false;
+  $("rule").textContent="Nice! 🎉 Logged. Draw another whenever you're ready.";
+  render();
+};
+
+document.querySelectorAll("#filters button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); filter=b.dataset.f; render();
+  };
+});
+
+function render(){
+  const wd = doneIds();
+  $("sWeek").textContent = doneLog.filter(x=>x.t>=weekStart()).length;
+  $("sAll").textContent = doneLog.length;
+  $("sCount").textContent = pool().length;
+  const list=$("list"); list.innerHTML="";
+  ["quick","medium","big","wild"].forEach(cat=>{
+    const items=chits.filter(c=>c.cat===cat); if(!items.length) return;
+    const g=document.createElement("div"); g.className="group";
+    g.innerHTML=`<h3><span class="dot" style="background:${META[cat].c}"></span>${META[cat].label} (${items.length})</h3>`;
+    const ul=document.createElement("ul");
+    items.forEach(c=>{
+      const li=document.createElement("li"); if(wd.has(c.id)) li.className="done";
+      const t=document.createElement("span"); t.className="t"; t.textContent=c.text;
+      t.onclick=()=>{showGuide(c); $("guide").scrollIntoView({behavior:"smooth",block:"start"});};
+      const h=document.createElement("span"); h.className="h"; h.textContent=c.hob;
+      const x=document.createElement("button"); x.textContent="✕"; x.title="Remove chit";
+      x.onclick=()=>{chits=chits.filter(y=>y.id!==c.id); removed.push(c.id); save("hb3_removed",removed); save("hb3_chits",chits); render();};
+      li.append(t,h,x); ul.append(li);
+    });
+    g.append(ul); list.append(g);
+  });
+}
+
+$("addBtn").onclick=()=>{
+  const text=$("newText").value.trim(); if(!text) return;
+  chits.push({id:"u"+Date.now(),cat:$("newCat").value,text,hob:$("newHob").value.trim()||"Custom"});
+  save("hb3_chits",chits); $("newText").value=""; $("newHob").value=""; render();
+};
+$("resetDone").onclick=()=>{doneLog=[];save("hb3_done",doneLog);render();};
+$("resetAll").onclick=()=>{chits=fresh();removed=[];save("hb3_removed",removed);save("hb3_chits",chits);render();};
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,2739 @@
+{
+  "categories": {
+    "quick": {
+      "label": "Quick",
+      "time": "15–30 min",
+      "color": "#5fae7e",
+      "bg": "#e3f3e8",
+      "nudge": "⏱️ Set a 15-minute timer and start right now. Done is better than perfect."
+    },
+    "medium": {
+      "label": "Medium",
+      "time": "~1 hr",
+      "color": "#e2b33d",
+      "bg": "#fbf0d2",
+      "nudge": "⏱️ Block off an hour, put your phone on Do Not Disturb, and pick one of the links below to get going."
+    },
+    "big": {
+      "label": "Big",
+      "time": "2+ hrs",
+      "color": "#e0664f",
+      "bg": "#fbe2dc",
+      "nudge": "📅 Pick a day this week or weekend for this one, and invite a friend if it sounds more fun with company."
+    },
+    "wild": {
+      "label": "Wildcard",
+      "time": "any",
+      "color": "#8b6fd6",
+      "bg": "#ece6fb",
+      "nudge": "🎲 Wildcard: you get to decide. Go with your gut."
+    }
+  },
+  "guides": {
+    "electric guitar": {
+      "why": "You already know chords from acoustic, so focus on what's new: tone, muting, bends and riffs.",
+      "steps": [
+        "Plug in and set a clean tone first, then add a little gain. Too much distortion hides mistakes.",
+        "Rest the side of your picking hand lightly on the strings near the bridge to mute the noise (palm muting).",
+        "Pick one song you love and learn just the main riff before trying the whole thing."
+      ],
+      "links": [
+        {
+          "label": "JustinGuitar (free course)",
+          "url": "https://www.justinguitar.com"
+        },
+        {
+          "label": "Songsterr tabs",
+          "url": "https://www.songsterr.com"
+        },
+        {
+          "label": "Backing tracks",
+          "url": "https://www.youtube.com/results?search_query=A%20minor%20backing%20track%20guitar"
+        }
+      ]
+    },
+    "music theory": {
+      "why": "Theory makes the fretboard make sense. Learn it on the guitar, not just on paper.",
+      "steps": [
+        "Start with the major scale and how chords are built from it (I, IV, V…).",
+        "Learn the minor pentatonic box and play it over a backing track.",
+        "Take songs you already play and figure out their chord numbers."
+      ],
+      "links": [
+        {
+          "label": "musictheory.net lessons",
+          "url": "https://www.musictheory.net/lessons"
+        },
+        {
+          "label": "Hooktheory: chords in real songs",
+          "url": "https://www.hooktheory.com/theorytab"
+        },
+        {
+          "label": "Pentatonic tutorial",
+          "url": "https://www.youtube.com/results?search_query=minor%20pentatonic%205%20shapes%20guitar%20lesson"
+        }
+      ]
+    },
+    "acoustic guitar & singing": {
+      "why": "This is your strength already, so use it to stretch and try new things.",
+      "steps": [
+        "Warm up your voice for 3 minutes (lip trills, humming scales).",
+        "Pick a song slightly outside your comfort zone in style or range.",
+        "Record it on your phone and listen back once. Note one thing to improve."
+      ],
+      "links": [
+        {
+          "label": "Ultimate Guitar chords",
+          "url": "https://www.ultimate-guitar.com"
+        },
+        {
+          "label": "Vocal warm-ups",
+          "url": "https://www.youtube.com/results?search_query=5%20minute%20vocal%20warm%20up"
+        },
+        {
+          "label": "Strumming patterns",
+          "url": "https://www.youtube.com/results?search_query=strumming%20patterns%20lesson%20acoustic"
+        }
+      ]
+    },
+    "recording songs": {
+      "why": "Recording turns practice into something you keep. Start simple and avoid buying gear at first.",
+      "steps": [
+        "Use your phone or free software. Find the quietest room (closets with clothes are great).",
+        "Record guitar first, then vocals on a second track while wearing headphones.",
+        "Don't over-edit. Finish it, save it, and move on to the next one."
+      ],
+      "links": [
+        {
+          "label": "BandLab (free, any device)",
+          "url": "https://www.bandlab.com"
+        },
+        {
+          "label": "GarageBand",
+          "url": "https://www.apple.com/mac/garageband/"
+        },
+        {
+          "label": "Home recording basics",
+          "url": "https://www.youtube.com/results?search_query=home%20recording%20for%20beginners%20guitar%20vocals"
+        }
+      ]
+    },
+    "karaoke": {
+      "why": "Karaoke is confidence practice disguised as fun.",
+      "steps": [
+        "Pick a song you know by heart for your first one, so you can focus on performing.",
+        "Stand up, hold the mic (or a hairbrush), and look up from the lyrics sometimes.",
+        "For going out, Koreatown is full of private noraebang rooms, which are less scary than a stage."
+      ],
+      "links": [
+        {
+          "label": "Karaoke tracks",
+          "url": "https://www.youtube.com/results?search_query=Sing%20King%20karaoke"
+        },
+        {
+          "label": "K-town noraebang ideas",
+          "url": "https://www.youtube.com/results?search_query=Koreatown%20LA%20karaoke%20noraebang"
+        }
+      ]
+    },
+    "dance": {
+      "why": "Dance builds coordination and confidence, and it doubles as cardio on gym rest days.",
+      "steps": [
+        "Use mirrored tutorials and learn 8 counts at a time. Slow the video to 0.75x.",
+        "Drill each 8-count until it's smooth before adding the next.",
+        "Film yourself at the end. It feels weird, but it shows you what to fix."
+      ],
+      "links": [
+        {
+          "label": "1MILLION Dance Studio",
+          "url": "https://www.youtube.com/@1MILLIONDanceStudio"
+        },
+        {
+          "label": "Beginner tutorials",
+          "url": "https://www.youtube.com/results?search_query=easy%20dance%20tutorial%20for%20beginners%20mirrored"
+        },
+        {
+          "label": "STEEZY classes",
+          "url": "https://www.steezy.co"
+        }
+      ]
+    },
+    "gym": {
+      "why": "You already go daily. These chits are about variety and good form.",
+      "steps": [
+        "Pick one lift and watch a form breakdown before your next session.",
+        "Film one set from the side to check your form.",
+        "Try one new class or format a month to keep it fun."
+      ],
+      "links": [
+        {
+          "label": "Jeff Nippard (science-based training)",
+          "url": "https://www.youtube.com/@JeffNippard"
+        },
+        {
+          "label": "USC Recreational Sports",
+          "url": "https://recsports.usc.edu"
+        }
+      ]
+    },
+    "sticker book": {
+      "why": "Low energy, high satisfaction. Perfect after a long day.",
+      "steps": [
+        "Pick a theme for the page before you start (a color, a mood, a memory).",
+        "Lay stickers out loosely before peeling, so you can rearrange them.",
+        "Add a date and one line about your day so it becomes a memory book too."
+      ],
+      "links": [
+        {
+          "label": "Sticker journal ideas",
+          "url": "https://www.pinterest.com/search/pins/?q=sticker%20journal%20layout"
+        },
+        {
+          "label": "Journaling with stickers",
+          "url": "https://www.youtube.com/results?search_query=sticker%20journaling%20ideas"
+        }
+      ]
+    },
+    "sketching": {
+      "why": "Sketching is about seeing, not talent. Short, frequent sketches beat long, rare ones.",
+      "steps": [
+        "Use a timer. Short limits stop you from overthinking.",
+        "Draw what you see (shapes and lines), not what you think it looks like.",
+        "Don't erase. Keep every page, even the bad ones, and watch yourself improve."
+      ],
+      "links": [
+        {
+          "label": "Drawabox (free fundamentals)",
+          "url": "https://drawabox.com"
+        },
+        {
+          "label": "Line of Action (timed drawing)",
+          "url": "https://line-of-action.com"
+        },
+        {
+          "label": "Proko",
+          "url": "https://www.youtube.com/@ProkoTV"
+        }
+      ]
+    },
+    "puzzle": {
+      "why": "A calm, phone-free way to reset your brain.",
+      "steps": [
+        "Find the edge pieces first and build the frame.",
+        "Sort the rest into piles by color or pattern.",
+        "Put on a podcast or music. It pairs perfectly with GK listening."
+      ],
+      "links": [
+        {
+          "label": "Puzzle strategy tips",
+          "url": "https://www.youtube.com/results?search_query=jigsaw%20puzzle%20tips%20and%20strategy"
+        }
+      ]
+    },
+    "lego": {
+      "why": "Building without instructions is where Lego gets creative.",
+      "steps": [
+        "Dump out mixed bricks and pick a simple goal (a car, a tiny house).",
+        "Build the base first, then add details.",
+        "Take a photo of what you make before you take it apart."
+      ],
+      "links": [
+        {
+          "label": "Rebrickable: what to build with your bricks",
+          "url": "https://rebrickable.com"
+        },
+        {
+          "label": "Lego building techniques",
+          "url": "https://www.youtube.com/results?search_query=lego%20building%20techniques%20tips"
+        }
+      ]
+    },
+    "reading novels": {
+      "why": "Reading is rest and vocabulary practice at the same time.",
+      "steps": [
+        "Keep the book somewhere you'll see it (on your pillow or in your bag).",
+        "Read with a pencil and underline words and lines you like.",
+        "Read at the same time each day, like before bed."
+      ],
+      "links": [
+        {
+          "label": "Goodreads (track books)",
+          "url": "https://www.goodreads.com"
+        },
+        {
+          "label": "Libby (free library ebooks)",
+          "url": "https://libbyapp.com"
+        }
+      ]
+    },
+    "languages": {
+      "why": "Pick one main language to push, and keep the others in maintenance mode.",
+      "steps": [
+        "Use your language book: new words, one sentence you made, one grammar point per session.",
+        "Listen more than you study. Shows, songs and podcasts in the language.",
+        "Speak out loud, even alone. Talking to yourself counts."
+      ],
+      "links": [
+        {
+          "label": "Anki flashcards",
+          "url": "https://apps.ankiweb.net"
+        },
+        {
+          "label": "Language exchange (HelloTalk)",
+          "url": "https://www.hellotalk.com"
+        }
+      ]
+    },
+    "french": {
+      "why": "French rewards listening a lot. Your ear gets used to it before your mouth does.",
+      "steps": [
+        "Start each session by listening to 5 min of easy French.",
+        "Add new words to your language book with your own example sentence.",
+        "Say your sentences out loud, slowly and clearly."
+      ],
+      "links": [
+        {
+          "label": "InnerFrench (podcast + YouTube)",
+          "url": "https://innerfrench.com"
+        },
+        {
+          "label": "TV5Monde Apprendre",
+          "url": "https://apprendre.tv5monde.com"
+        },
+        {
+          "label": "Easy French",
+          "url": "https://www.youtube.com/results?search_query=Easy%20French%20street%20interviews"
+        }
+      ]
+    },
+    "japanese": {
+      "why": "Get the writing systems solid and everything else gets easier.",
+      "steps": [
+        "If kana is rusty, review hiragana and katakana first (a week of 10 min a day).",
+        "Learn kanji with words, not alone. Use Anki for review.",
+        "Use anime and songs for listening, and read easy news for reading."
+      ],
+      "links": [
+        {
+          "label": "Tofugu hiragana guide",
+          "url": "https://www.tofugu.com/japanese/learn-hiragana/"
+        },
+        {
+          "label": "NHK News Web Easy",
+          "url": "https://www3.nhk.or.jp/news/easy/"
+        },
+        {
+          "label": "Anki",
+          "url": "https://apps.ankiweb.net"
+        }
+      ]
+    },
+    "korean": {
+      "why": "Hangul can be learned in a day, so you can start reading right away.",
+      "steps": [
+        "Review Hangul until you can read any word slowly.",
+        "Learn phrases from K-dramas and K-pop you already like.",
+        "Practice in real life: order in Korean in Koreatown."
+      ],
+      "links": [
+        {
+          "label": "Talk To Me In Korean",
+          "url": "https://talktomeinkorean.com"
+        },
+        {
+          "label": "How to Study Korean",
+          "url": "https://www.howtostudykorean.com"
+        },
+        {
+          "label": "Learn Hangul",
+          "url": "https://www.youtube.com/results?search_query=learn%20hangul%20in%201%20hour"
+        }
+      ]
+    },
+    "geography": {
+      "why": "Geography sticks best through games and stories, not memorizing lists.",
+      "steps": [
+        "Play a geography game for 10 min to build your mental map.",
+        "Pick one country and learn why its borders look the way they do.",
+        "Tell someone one fact you learned. That's how it sticks."
+      ],
+      "links": [
+        {
+          "label": "GeoGuessr",
+          "url": "https://www.geoguessr.com"
+        },
+        {
+          "label": "Seterra map quizzes",
+          "url": "https://www.geoguessr.com/seterra"
+        },
+        {
+          "label": "Geography Now",
+          "url": "https://www.youtube.com/@GeographyNow"
+        }
+      ]
+    },
+    "history": {
+      "why": "History is stories. Follow the ones that grab you.",
+      "steps": [
+        "Pick one era, empire or event that sounds interesting.",
+        "Watch an overview video first, then go deeper with a podcast or article.",
+        "Draw a quick timeline in your notebook so the order makes sense."
+      ],
+      "links": [
+        {
+          "label": "OverSimplified",
+          "url": "https://www.youtube.com/@OverSimplified"
+        },
+        {
+          "label": "Crash Course",
+          "url": "https://thecrashcourse.com"
+        },
+        {
+          "label": "On This Day",
+          "url": "https://www.onthisday.com"
+        }
+      ]
+    },
+    "science & the body": {
+      "why": "Start with questions you're actually curious about.",
+      "steps": [
+        "Write down a question (why do muscles get sore?).",
+        "Watch a short explainer, then read one article to go deeper.",
+        "Explain the answer out loud in 60 seconds."
+      ],
+      "links": [
+        {
+          "label": "Kurzgesagt",
+          "url": "https://www.youtube.com/@kurzgesagt"
+        },
+        {
+          "label": "Khan Academy: health & medicine",
+          "url": "https://www.khanacademy.org/science/health-and-medicine"
+        },
+        {
+          "label": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu"
+        }
+      ]
+    },
+    "cs research": {
+      "why": "Research is reading, asking questions and trying things. You can start today.",
+      "steps": [
+        "Read papers in 3 passes: abstract and figures first, then the intro and conclusion, then details only if it's worth it.",
+        "Write a 5-line summary: problem, idea, result, one weakness, one question.",
+        "Find USC professors whose papers you liked and email them a specific question."
+      ],
+      "links": [
+        {
+          "label": "How to Read a Paper (Keshav)",
+          "url": "http://ccr.sigcomm.org/online/files/p83-keshavA.pdf"
+        },
+        {
+          "label": "arXiv CS",
+          "url": "https://arxiv.org/list/cs/recent"
+        },
+        {
+          "label": "Hugging Face daily papers",
+          "url": "https://huggingface.co/papers"
+        },
+        {
+          "label": "USC Computer Science",
+          "url": "https://www.cs.usc.edu"
+        }
+      ]
+    },
+    "english vocabulary": {
+      "why": "A word is yours once you've used it, not just looked it up.",
+      "steps": [
+        "Collect words from what you read and write them in your word bank.",
+        "Write your own sentence for each word.",
+        "Use each word in a real conversation or text that week."
+      ],
+      "links": [
+        {
+          "label": "Merriam-Webster Word of the Day",
+          "url": "https://www.merriam-webster.com/word-of-the-day"
+        },
+        {
+          "label": "Etymonline (word origins)",
+          "url": "https://www.etymonline.com"
+        },
+        {
+          "label": "Vocabulary.com",
+          "url": "https://www.vocabulary.com"
+        }
+      ]
+    },
+    "speaking & articulation": {
+      "why": "Confident speakers pause instead of rushing. That's a skill you can practice.",
+      "steps": [
+        "Replace 'um' with a short silent pause.",
+        "Use point → reason → example → point to structure answers.",
+        "Record yourself, listen back once, and fix one thing at a time."
+      ],
+      "links": [
+        {
+          "label": "Find a Toastmasters club",
+          "url": "https://www.toastmasters.org/find-a-club"
+        },
+        {
+          "label": "TED talks",
+          "url": "https://www.ted.com/talks"
+        },
+        {
+          "label": "Speaking tips",
+          "url": "https://www.youtube.com/results?search_query=how%20to%20speak%20clearly%20and%20confidently"
+        }
+      ]
+    },
+    "exploring places": {
+      "why": "LA is huge, so there's always somewhere new within a Metro ride.",
+      "steps": [
+        "Pick a place using one of the links below or a random Metro stop.",
+        "Bring your sketchbook or camera so the outing has a mini-mission.",
+        "Try one food you've never had while you're there."
+      ],
+      "links": [
+        {
+          "label": "Atlas Obscura: LA",
+          "url": "https://www.atlasobscura.com/things-to-do/los-angeles-california"
+        },
+        {
+          "label": "LA Metro trip planner",
+          "url": "https://www.metro.net"
+        },
+        {
+          "label": "Discover Los Angeles",
+          "url": "https://www.discoverlosangeles.com"
+        }
+      ]
+    },
+    "stargazing & astronomy": {
+      "why": "Even in LA you can see the moon, planets and bright stars.",
+      "steps": [
+        "Use a sky map app to find what's up tonight.",
+        "Find the brightest objects first (the moon, planets, then constellations).",
+        "For dark skies, plan a trip out of the city or go to Griffith Observatory."
+      ],
+      "links": [
+        {
+          "label": "Stellarium Web (sky map)",
+          "url": "https://stellarium-web.org"
+        },
+        {
+          "label": "Griffith Observatory",
+          "url": "https://griffithobservatory.org"
+        }
+      ]
+    },
+    "mythology": {
+      "why": "Myths explain how ancient cultures saw the world, and they connect to history and languages.",
+      "steps": [
+        "Pick one mythology and start with its creation story.",
+        "Learn the main gods and one famous story for each.",
+        "Compare: notice the same ideas showing up across cultures."
+      ],
+      "links": [
+        {
+          "label": "TED-Ed myth animations",
+          "url": "https://www.youtube.com/results?search_query=TED-Ed%20myths"
+        },
+        {
+          "label": "Theoi (Greek mythology)",
+          "url": "https://www.theoi.com"
+        }
+      ]
+    },
+    "documentaries": {
+      "why": "The easiest way to learn something big without studying.",
+      "steps": [
+        "Pick a topic you're curious about, not one you 'should' know.",
+        "Keep your notebook nearby and write down 3 things that surprised you.",
+        "Tell someone about it afterward."
+      ],
+      "links": [
+        {
+          "label": "Kanopy (free with library card)",
+          "url": "https://www.kanopy.com"
+        },
+        {
+          "label": "PBS documentaries",
+          "url": "https://www.pbs.org/video/"
+        },
+        {
+          "label": "Free docs on YouTube",
+          "url": "https://www.youtube.com/results?search_query=full%20documentary"
+        }
+      ]
+    },
+    "memory techniques": {
+      "why": "Memory is a trainable skill, and it helps with vocab and facts.",
+      "steps": [
+        "Picture a place you know well, like your room, and pick 10 spots in order.",
+        "Turn each item into a weird, vivid image and 'place' it at a spot.",
+        "Walk through the place in your mind to recall them."
+      ],
+      "links": [
+        {
+          "label": "Memory palace explained",
+          "url": "https://www.youtube.com/results?search_query=memory%20palace%20technique%20explained"
+        },
+        {
+          "label": "Anki (spaced repetition)",
+          "url": "https://apps.ankiweb.net"
+        }
+      ]
+    },
+    "flags & capitals": {
+      "why": "Quick wins that make your geography feel real.",
+      "steps": [
+        "Learn one region at a time, not the whole world.",
+        "Quiz yourself with a game and try to beat your score.",
+        "Learn one story behind a flag. It makes it stick."
+      ],
+      "links": [
+        {
+          "label": "Seterra flag & capital quizzes",
+          "url": "https://www.geoguessr.com/seterra"
+        },
+        {
+          "label": "Sporcle geography",
+          "url": "https://www.sporcle.com/games/category/geography"
+        }
+      ]
+    },
+    "making a small game": {
+      "why": "Games are the most fun way to practice programming.",
+      "steps": [
+        "Start tiny: Pong, Snake or one-button games.",
+        "Follow one tutorial, then change something on your own.",
+        "Finish small games. A done game beats a perfect unfinished one."
+      ],
+      "links": [
+        {
+          "label": "Godot engine (free)",
+          "url": "https://godotengine.org"
+        },
+        {
+          "label": "Brackeys tutorials",
+          "url": "https://www.youtube.com/@Brackeys"
+        },
+        {
+          "label": "itch.io game jams",
+          "url": "https://itch.io/jams"
+        }
+      ]
+    },
+    "building apps for my hobbies": {
+      "why": "Building for yourself means you always know what to make next.",
+      "steps": [
+        "Pick one small problem from your own life.",
+        "Build the simplest version that works, even if it's ugly.",
+        "Use it for a week and add one feature at a time."
+      ],
+      "links": [
+        {
+          "label": "freeCodeCamp",
+          "url": "https://www.freecodecamp.org"
+        },
+        {
+          "label": "React docs",
+          "url": "https://react.dev"
+        },
+        {
+          "label": "Expo (mobile apps)",
+          "url": "https://expo.dev"
+        }
+      ]
+    },
+    "3d modeling & printing": {
+      "why": "Like Lego, but you design the pieces yourself.",
+      "steps": [
+        "Start in Tinkercad. It's simple and works in the browser.",
+        "Make something small and useful (a keychain, a phone stand).",
+        "Move to Blender when you want more control."
+      ],
+      "links": [
+        {
+          "label": "Tinkercad",
+          "url": "https://www.tinkercad.com"
+        },
+        {
+          "label": "Blender (free)",
+          "url": "https://www.blender.org"
+        },
+        {
+          "label": "Blender Guru",
+          "url": "https://www.youtube.com/@blenderguru"
+        }
+      ]
+    },
+    "puzzle games": {
+      "why": "Short brain workouts that fit into any break.",
+      "steps": [
+        "Do the daily puzzles as a quick ritual (with coffee or between classes).",
+        "Track your times and try to beat your best.",
+        "For escape rooms, go with 3–5 friends and talk through everything you find."
+      ],
+      "links": [
+        {
+          "label": "NYT Games",
+          "url": "https://www.nytimes.com/crosswords"
+        },
+        {
+          "label": "Sudoku.com",
+          "url": "https://sudoku.com"
+        },
+        {
+          "label": "Cracking the Cryptic",
+          "url": "https://www.youtube.com/@CrackingTheCryptic"
+        }
+      ]
+    },
+    "martial arts": {
+      "why": "Basics can start at home, but sparring and grappling need a real coach.",
+      "steps": [
+        "At home: practice stance, footwork and basic strikes with a video.",
+        "Stretch daily if you're interested in kicking styles.",
+        "Drop in on a USC club practice. All of these welcome beginners."
+      ],
+      "links": [
+        {
+          "label": "USC Taekwondo",
+          "url": "https://sites.google.com/usc.edu/usctkd/home"
+        },
+        {
+          "label": "USC Brazilian Jiu Jitsu",
+          "url": "https://engage.usc.edu/brazilianjiujitsu/home/"
+        },
+        {
+          "label": "USC Kendo",
+          "url": "https://engage.usc.edu/kendoclubatusc/home/"
+        },
+        {
+          "label": "Shadowboxing for beginners",
+          "url": "https://www.youtube.com/results?search_query=shadowboxing%20for%20beginners"
+        }
+      ]
+    },
+    "skateboarding / roller skating": {
+      "why": "A fun way to get around campus and explore.",
+      "steps": [
+        "Wear a helmet and learn to fall safely first.",
+        "Practice balance, pushing and stopping on smooth, flat ground.",
+        "Learn one trick at a time with short tutorials."
+      ],
+      "links": [
+        {
+          "label": "Braille Skateboarding",
+          "url": "https://www.youtube.com/@BrailleSkateboarding"
+        },
+        {
+          "label": "Roller skating basics",
+          "url": "https://www.youtube.com/results?search_query=roller%20skating%20for%20beginners"
+        }
+      ]
+    },
+    "volunteering": {
+      "why": "Feels good, meets new people and gets you out exploring.",
+      "steps": [
+        "Pick a cause you care about (animals, kids, environment).",
+        "Sign up for one shift. No long commitment needed.",
+        "Bring a friend if you're nervous."
+      ],
+      "links": [
+        {
+          "label": "LA Works",
+          "url": "https://www.laworks.com"
+        },
+        {
+          "label": "VolunteerMatch",
+          "url": "https://www.volunteermatch.org"
+        },
+        {
+          "label": "Heal the Bay (beach cleanups)",
+          "url": "https://healthebay.org"
+        }
+      ]
+    },
+    "thrifting": {
+      "why": "Treasure hunting plus exploring, on a budget.",
+      "steps": [
+        "Set a budget and a mission before you go (a jacket, a lamp, a $15 outfit).",
+        "Check every rack quickly first, then go back to the good ones.",
+        "Upcycle what you find with stickers, paint or patches."
+      ],
+      "links": [
+        {
+          "label": "Rose Bowl Flea Market",
+          "url": "https://rgcshows.com"
+        },
+        {
+          "label": "Thrifting tips",
+          "url": "https://www.youtube.com/results?search_query=thrifting%20tips%20how%20to%20thrift"
+        }
+      ]
+    },
+    "wildcard": {
+      "why": "Wildcards are a break from the rules. Have fun with it.",
+      "steps": [
+        "Don't overthink it. Pick the first thing that comes to mind.",
+        "If you're stuck, combine two hobbies you love.",
+        "Tell someone what you did. Sharing makes hobbies stick."
+      ],
+      "links": []
+    }
+  },
+  "chits": [
+    {
+      "id": "c0",
+      "category": "quick",
+      "text": "Fill one page of your sticker book",
+      "hobby": "Sticker book",
+      "guideKeys": [
+        "sticker book"
+      ]
+    },
+    {
+      "id": "c1",
+      "category": "quick",
+      "text": "Sketch one object in your room — 15 min timer",
+      "hobby": "Sketching",
+      "guideKeys": [
+        "sketching"
+      ]
+    },
+    {
+      "id": "c2",
+      "category": "quick",
+      "text": "Add 5 words from your novel to your word bank, each with your own sentence",
+      "hobby": "English vocabulary",
+      "guideKeys": [
+        "english vocabulary"
+      ]
+    },
+    {
+      "id": "c3",
+      "category": "quick",
+      "text": "Read one chapter of your novel",
+      "hobby": "Reading novels",
+      "guideKeys": [
+        "reading novels"
+      ]
+    },
+    {
+      "id": "c4",
+      "category": "quick",
+      "text": "Finish one section or corner of your puzzle",
+      "hobby": "Puzzle",
+      "guideKeys": [
+        "puzzle"
+      ]
+    },
+    {
+      "id": "c5",
+      "category": "quick",
+      "text": "Learn one new chord shape on electric and use it in a song",
+      "hobby": "Electric guitar",
+      "guideKeys": [
+        "electric guitar"
+      ]
+    },
+    {
+      "id": "c6",
+      "category": "quick",
+      "text": "Pick a GK topic and explain it out loud in 60 seconds",
+      "hobby": "Speaking & articulation",
+      "guideKeys": [
+        "speaking & articulation"
+      ]
+    },
+    {
+      "id": "c7",
+      "category": "quick",
+      "text": "Record a 1-min voice memo about your day — no 'um's, use pauses",
+      "hobby": "Speaking & articulation",
+      "guideKeys": [
+        "speaking & articulation"
+      ]
+    },
+    {
+      "id": "c8",
+      "category": "quick",
+      "text": "Look up how one country got its borders",
+      "hobby": "Geography",
+      "guideKeys": [
+        "geography"
+      ]
+    },
+    {
+      "id": "c9",
+      "category": "quick",
+      "text": "15 min of palm muting + power chords",
+      "hobby": "Electric guitar",
+      "guideKeys": [
+        "electric guitar"
+      ]
+    },
+    {
+      "id": "c10",
+      "category": "quick",
+      "text": "Write 5 sentences in your language book",
+      "hobby": "French / Japanese / Korean",
+      "guideKeys": [
+        "languages"
+      ]
+    },
+    {
+      "id": "c11",
+      "category": "quick",
+      "text": "Watch one science or history explainer video",
+      "hobby": "Science / history",
+      "guideKeys": [
+        "science & the body",
+        "history"
+      ]
+    },
+    {
+      "id": "c12",
+      "category": "quick",
+      "text": "Sing one karaoke track at home, full voice",
+      "hobby": "Karaoke",
+      "guideKeys": [
+        "karaoke"
+      ]
+    },
+    {
+      "id": "c13",
+      "category": "quick",
+      "text": "Free doodle — fill a page, no rules",
+      "hobby": "Sketching",
+      "guideKeys": [
+        "sketching"
+      ]
+    },
+    {
+      "id": "c14",
+      "category": "quick",
+      "text": "Learn 10 words in your 'maintenance' language",
+      "hobby": "French / Japanese / Korean",
+      "guideKeys": [
+        "languages"
+      ]
+    },
+    {
+      "id": "c15",
+      "category": "quick",
+      "text": "String bends + vibrato drill, 15 min",
+      "hobby": "Electric guitar",
+      "guideKeys": [
+        "electric guitar"
+      ]
+    },
+    {
+      "id": "c16",
+      "category": "quick",
+      "text": "Step outside tonight and find one constellation with a stargazing app",
+      "hobby": "Stargazing & astronomy",
+      "guideKeys": [
+        "stargazing & astronomy"
+      ]
+    },
+    {
+      "id": "c17",
+      "category": "quick",
+      "text": "Learn the flags + capitals of 10 countries in one region",
+      "hobby": "Flags & capitals",
+      "guideKeys": [
+        "flags & capitals"
+      ]
+    },
+    {
+      "id": "c18",
+      "category": "quick",
+      "text": "Do today's NYT games — Wordle, Connections, the Mini",
+      "hobby": "Puzzle games",
+      "guideKeys": [
+        "puzzle games"
+      ]
+    },
+    {
+      "id": "c19",
+      "category": "quick",
+      "text": "Read one myth — Greek, Norse, Japanese or Korean",
+      "hobby": "Mythology",
+      "guideKeys": [
+        "mythology"
+      ]
+    },
+    {
+      "id": "c20",
+      "category": "quick",
+      "text": "Shadowboxing + footwork, 15 min with a YouTube video",
+      "hobby": "Martial arts",
+      "guideKeys": [
+        "martial arts"
+      ]
+    },
+    {
+      "id": "c21",
+      "category": "quick",
+      "text": "Build a memory palace and memorize 10 vocab words in it",
+      "hobby": "Memory techniques",
+      "guideKeys": [
+        "memory techniques"
+      ]
+    },
+    {
+      "id": "c22",
+      "category": "quick",
+      "text": "Play one song on acoustic and sing it through",
+      "hobby": "Acoustic guitar & singing",
+      "guideKeys": [
+        "acoustic guitar & singing"
+      ]
+    },
+    {
+      "id": "c23",
+      "category": "medium",
+      "text": "Lego session — 1 hour",
+      "hobby": "Lego",
+      "guideKeys": [
+        "lego"
+      ]
+    },
+    {
+      "id": "c24",
+      "category": "medium",
+      "text": "Follow a YouTube dance tutorial start to finish",
+      "hobby": "Dance",
+      "guideKeys": [
+        "dance"
+      ]
+    },
+    {
+      "id": "c25",
+      "category": "medium",
+      "text": "Read a CS paper's abstract, intro + figures; write a 5-line summary",
+      "hobby": "CS research",
+      "guideKeys": [
+        "cs research"
+      ]
+    },
+    {
+      "id": "c26",
+      "category": "medium",
+      "text": "Learn one minor pentatonic shape across the neck",
+      "hobby": "Music theory",
+      "guideKeys": [
+        "music theory"
+      ]
+    },
+    {
+      "id": "c27",
+      "category": "medium",
+      "text": "Learn a full song on electric guitar",
+      "hobby": "Electric guitar",
+      "guideKeys": [
+        "electric guitar"
+      ]
+    },
+    {
+      "id": "c28",
+      "category": "medium",
+      "text": "Deep-dive one country: how it formed + its key history",
+      "hobby": "History",
+      "guideKeys": [
+        "history"
+      ]
+    },
+    {
+      "id": "c29",
+      "category": "medium",
+      "text": "How the body works: pick one system (heart, brain, immune…)",
+      "hobby": "Science & the body",
+      "guideKeys": [
+        "science & the body"
+      ]
+    },
+    {
+      "id": "c30",
+      "category": "medium",
+      "text": "Sketch a scene from a window or café",
+      "hobby": "Sketching",
+      "guideKeys": [
+        "sketching"
+      ]
+    },
+    {
+      "id": "c31",
+      "category": "medium",
+      "text": "Language book: one grammar point + a practice page",
+      "hobby": "French / Japanese / Korean",
+      "guideKeys": [
+        "languages"
+      ]
+    },
+    {
+      "id": "c32",
+      "category": "medium",
+      "text": "Read for one uninterrupted hour",
+      "hobby": "Reading novels",
+      "guideKeys": [
+        "reading novels"
+      ]
+    },
+    {
+      "id": "c33",
+      "category": "medium",
+      "text": "Find a USC professor whose work you like and skim a recent paper",
+      "hobby": "CS research",
+      "guideKeys": [
+        "cs research"
+      ]
+    },
+    {
+      "id": "c34",
+      "category": "medium",
+      "text": "Record a rough phone take of a song",
+      "hobby": "Recording songs",
+      "guideKeys": [
+        "recording songs"
+      ]
+    },
+    {
+      "id": "c35",
+      "category": "medium",
+      "text": "Watch a great talk and note how the speaker pauses and structures",
+      "hobby": "Speaking & articulation",
+      "guideKeys": [
+        "speaking & articulation"
+      ]
+    },
+    {
+      "id": "c36",
+      "category": "medium",
+      "text": "Learn a K-pop / J-pop / French song for pronunciation",
+      "hobby": "Languages + singing",
+      "guideKeys": [
+        "languages",
+        "acoustic guitar & singing"
+      ]
+    },
+    {
+      "id": "c37",
+      "category": "medium",
+      "text": "Puzzle marathon — 1 hour",
+      "hobby": "Puzzle",
+      "guideKeys": [
+        "puzzle"
+      ]
+    },
+    {
+      "id": "c38",
+      "category": "medium",
+      "text": "Mini coding project inspired by something you read",
+      "hobby": "CS research",
+      "guideKeys": [
+        "cs research"
+      ]
+    },
+    {
+      "id": "c39",
+      "category": "medium",
+      "text": "Learn why chords in a key work together (I–IV–V, ii–V–I)",
+      "hobby": "Music theory",
+      "guideKeys": [
+        "music theory"
+      ]
+    },
+    {
+      "id": "c40",
+      "category": "medium",
+      "text": "Watch a documentary and tell someone the 3 best things you learned",
+      "hobby": "Documentaries",
+      "guideKeys": [
+        "documentaries"
+      ]
+    },
+    {
+      "id": "c41",
+      "category": "medium",
+      "text": "Deep-dive one mythology: its main gods and best stories",
+      "hobby": "Mythology",
+      "guideKeys": [
+        "mythology"
+      ]
+    },
+    {
+      "id": "c42",
+      "category": "medium",
+      "text": "Follow a beginner Godot tutorial for an hour",
+      "hobby": "Making a small game",
+      "guideKeys": [
+        "making a small game"
+      ]
+    },
+    {
+      "id": "c43",
+      "category": "medium",
+      "text": "Add one small feature to an app for your hobbies",
+      "hobby": "Building apps for my hobbies",
+      "guideKeys": [
+        "building apps for my hobbies"
+      ]
+    },
+    {
+      "id": "c44",
+      "category": "medium",
+      "text": "Model a simple object in Tinkercad or Blender",
+      "hobby": "3D modeling & printing",
+      "guideKeys": [
+        "3d modeling & printing"
+      ]
+    },
+    {
+      "id": "c45",
+      "category": "medium",
+      "text": "Skate or roller skate around campus for an hour",
+      "hobby": "Skateboarding / roller skating",
+      "guideKeys": [
+        "skateboarding / roller skating"
+      ]
+    },
+    {
+      "id": "c46",
+      "category": "medium",
+      "text": "Sudoku or crossword session with a coffee",
+      "hobby": "Puzzle games",
+      "guideKeys": [
+        "puzzle games"
+      ]
+    },
+    {
+      "id": "c47",
+      "category": "medium",
+      "text": "Find out which planets are visible this month and spot one",
+      "hobby": "Stargazing & astronomy",
+      "guideKeys": [
+        "stargazing & astronomy"
+      ]
+    },
+    {
+      "id": "c48",
+      "category": "medium",
+      "text": "Flags & capitals quiz: try to beat your score on a whole continent",
+      "hobby": "Flags & capitals",
+      "guideKeys": [
+        "flags & capitals"
+      ]
+    },
+    {
+      "id": "c49",
+      "category": "big",
+      "text": "Record a full song — guitar + vocals layered",
+      "hobby": "Recording songs",
+      "guideKeys": [
+        "recording songs"
+      ]
+    },
+    {
+      "id": "c50",
+      "category": "big",
+      "text": "Karaoke night with friends",
+      "hobby": "Karaoke",
+      "guideKeys": [
+        "karaoke"
+      ]
+    },
+    {
+      "id": "c51",
+      "category": "big",
+      "text": "Explore an LA neighborhood you've never been to",
+      "hobby": "Exploring places",
+      "guideKeys": [
+        "exploring places"
+      ]
+    },
+    {
+      "id": "c52",
+      "category": "big",
+      "text": "Take a drop-in beginner dance class",
+      "hobby": "Dance",
+      "guideKeys": [
+        "dance"
+      ]
+    },
+    {
+      "id": "c53",
+      "category": "big",
+      "text": "Visit a museum (Natural History Museum and Science Center are next to campus!)",
+      "hobby": "Exploring + GK",
+      "guideKeys": [
+        "exploring places",
+        "history"
+      ]
+    },
+    {
+      "id": "c54",
+      "category": "big",
+      "text": "2-hr research block: read a paper, take notes, draft an email to a professor",
+      "hobby": "CS research",
+      "guideKeys": [
+        "cs research"
+      ]
+    },
+    {
+      "id": "c55",
+      "category": "big",
+      "text": "Go on a hike and sketch the view at the top",
+      "hobby": "Exploring + sketching",
+      "guideKeys": [
+        "exploring places",
+        "sketching"
+      ]
+    },
+    {
+      "id": "c56",
+      "category": "big",
+      "text": "Build a big chunk of a Lego set",
+      "hobby": "Lego",
+      "guideKeys": [
+        "lego"
+      ]
+    },
+    {
+      "id": "c57",
+      "category": "big",
+      "text": "Learn a full dance choreo (K-pop counts!)",
+      "hobby": "Dance",
+      "guideKeys": [
+        "dance"
+      ]
+    },
+    {
+      "id": "c58",
+      "category": "big",
+      "text": "Write your own chord progression + melody using theory",
+      "hobby": "Music theory + songwriting",
+      "guideKeys": [
+        "music theory"
+      ]
+    },
+    {
+      "id": "c59",
+      "category": "big",
+      "text": "Café day: read + sketch + language book",
+      "hobby": "Reading · sketching · languages",
+      "guideKeys": [
+        "reading novels",
+        "sketching",
+        "languages"
+      ]
+    },
+    {
+      "id": "c60",
+      "category": "big",
+      "text": "Dance night out with friends",
+      "hobby": "Dance",
+      "guideKeys": [
+        "dance"
+      ]
+    },
+    {
+      "id": "c61",
+      "category": "big",
+      "text": "Drop in on a USC martial arts practice — Taekwondo, Kendo, BJJ or boxing",
+      "hobby": "Martial arts",
+      "guideKeys": [
+        "martial arts"
+      ]
+    },
+    {
+      "id": "c62",
+      "category": "big",
+      "text": "Escape room with friends",
+      "hobby": "Puzzle games",
+      "guideKeys": [
+        "puzzle games"
+      ]
+    },
+    {
+      "id": "c63",
+      "category": "big",
+      "text": "Thrift trip to a neighborhood you haven't explored",
+      "hobby": "Thrifting",
+      "guideKeys": [
+        "thrifting"
+      ]
+    },
+    {
+      "id": "c64",
+      "category": "big",
+      "text": "Volunteer for an afternoon — animal shelter, tutoring or an LA event",
+      "hobby": "Volunteering",
+      "guideKeys": [
+        "volunteering"
+      ]
+    },
+    {
+      "id": "c65",
+      "category": "big",
+      "text": "Night trip to Griffith Observatory or somewhere with dark skies",
+      "hobby": "Stargazing & astronomy",
+      "guideKeys": [
+        "stargazing & astronomy"
+      ]
+    },
+    {
+      "id": "c66",
+      "category": "big",
+      "text": "Build a tiny playable game in one sitting",
+      "hobby": "Making a small game",
+      "guideKeys": [
+        "making a small game"
+      ]
+    },
+    {
+      "id": "c67",
+      "category": "big",
+      "text": "Design something and get it 3D printed",
+      "hobby": "3D modeling & printing",
+      "guideKeys": [
+        "3d modeling & printing"
+      ]
+    },
+    {
+      "id": "c68",
+      "category": "big",
+      "text": "Skate to a new spot and explore it",
+      "hobby": "Skateboarding / roller skating",
+      "guideKeys": [
+        "skateboarding / roller skating"
+      ]
+    },
+    {
+      "id": "c69",
+      "category": "big",
+      "text": "Documentary marathon on one big topic (space, WWII, the ocean…)",
+      "hobby": "Documentaries",
+      "guideKeys": [
+        "documentaries"
+      ]
+    },
+    {
+      "id": "c70",
+      "category": "wild",
+      "text": "🃏 Your choice — anything you're in the mood for",
+      "hobby": "Wildcard",
+      "guideKeys": [
+        "wildcard"
+      ]
+    },
+    {
+      "id": "c71",
+      "category": "wild",
+      "text": "🃏 Do two quick ones",
+      "hobby": "Wildcard",
+      "guideKeys": [
+        "wildcard"
+      ]
+    },
+    {
+      "id": "c72",
+      "category": "wild",
+      "text": "🃏 Invite a friend to join any hobby",
+      "hobby": "Wildcard",
+      "guideKeys": [
+        "wildcard"
+      ]
+    },
+    {
+      "id": "c73",
+      "category": "wild",
+      "text": "🃏 Combo: dance tutorial, then karaoke at home",
+      "hobby": "Wildcard",
+      "guideKeys": [
+        "wildcard"
+      ]
+    },
+    {
+      "id": "c74",
+      "category": "quick",
+      "text": "Improvise over an A-minor backing track on YouTube for 15 min",
+      "hobby": "Electric guitar",
+      "guideKeys": [
+        "electric guitar"
+      ]
+    },
+    {
+      "id": "c75",
+      "category": "quick",
+      "text": "Learn the main riff of a song stuck in your head",
+      "hobby": "Electric guitar",
+      "guideKeys": [
+        "electric guitar"
+      ]
+    },
+    {
+      "id": "c76",
+      "category": "quick",
+      "text": "Play with your eyes closed for 10 min to feel your way around the fretboard",
+      "hobby": "Electric guitar",
+      "guideKeys": [
+        "electric guitar"
+      ]
+    },
+    {
+      "id": "c77",
+      "category": "medium",
+      "text": "Take an acoustic song you know and turn it into a rock version with distortion",
+      "hobby": "Electric guitar",
+      "guideKeys": [
+        "electric guitar"
+      ]
+    },
+    {
+      "id": "c78",
+      "category": "medium",
+      "text": "Pick one guitarist and copy their style for a whole song",
+      "hobby": "Electric guitar",
+      "guideKeys": [
+        "electric guitar"
+      ]
+    },
+    {
+      "id": "c79",
+      "category": "big",
+      "text": "Learn a full guitar solo: slowly first, then up to speed",
+      "hobby": "Electric guitar",
+      "guideKeys": [
+        "electric guitar"
+      ]
+    },
+    {
+      "id": "c80",
+      "category": "quick",
+      "text": "Figure out the key of a song you love by ear",
+      "hobby": "Music theory",
+      "guideKeys": [
+        "music theory"
+      ]
+    },
+    {
+      "id": "c81",
+      "category": "quick",
+      "text": "Learn every note on the low E and A strings",
+      "hobby": "Music theory",
+      "guideKeys": [
+        "music theory"
+      ]
+    },
+    {
+      "id": "c82",
+      "category": "medium",
+      "text": "Write out a favorite song's chords as numbers (like I–V–vi–IV) and find 3 other songs that use them",
+      "hobby": "Music theory",
+      "guideKeys": [
+        "music theory"
+      ]
+    },
+    {
+      "id": "c83",
+      "category": "medium",
+      "text": "Learn the CAGED shapes for one chord all the way up the neck",
+      "hobby": "Music theory",
+      "guideKeys": [
+        "music theory"
+      ]
+    },
+    {
+      "id": "c84",
+      "category": "big",
+      "text": "Rewrite a happy song in a minor key and see how the mood changes",
+      "hobby": "Music theory",
+      "guideKeys": [
+        "music theory"
+      ]
+    },
+    {
+      "id": "c85",
+      "category": "quick",
+      "text": "Learn a new strumming pattern and use it on a song you know",
+      "hobby": "Acoustic guitar & singing",
+      "guideKeys": [
+        "acoustic guitar & singing"
+      ]
+    },
+    {
+      "id": "c86",
+      "category": "quick",
+      "text": "Sing a song in a totally different style than the original",
+      "hobby": "Acoustic guitar & singing",
+      "guideKeys": [
+        "acoustic guitar & singing"
+      ]
+    },
+    {
+      "id": "c87",
+      "category": "medium",
+      "text": "Make an acoustic mashup of two songs that share the same chords",
+      "hobby": "Acoustic guitar & singing",
+      "guideKeys": [
+        "acoustic guitar & singing"
+      ]
+    },
+    {
+      "id": "c88",
+      "category": "medium",
+      "text": "Sing a harmony line over the original recording",
+      "hobby": "Acoustic guitar & singing",
+      "guideKeys": [
+        "acoustic guitar & singing"
+      ]
+    },
+    {
+      "id": "c89",
+      "category": "big",
+      "text": "Play a mini 5-song set for friends or roommates",
+      "hobby": "Acoustic guitar & singing",
+      "guideKeys": [
+        "acoustic guitar & singing"
+      ]
+    },
+    {
+      "id": "c90",
+      "category": "quick",
+      "text": "Record a 30-sec riff idea in voice memos and start a \"riff vault\"",
+      "hobby": "Recording songs",
+      "guideKeys": [
+        "recording songs"
+      ]
+    },
+    {
+      "id": "c91",
+      "category": "medium",
+      "text": "Record a cover in one take, no edits allowed",
+      "hobby": "Recording songs",
+      "guideKeys": [
+        "recording songs"
+      ]
+    },
+    {
+      "id": "c92",
+      "category": "medium",
+      "text": "Record the same song 3 ways: acoustic, rock and lo-fi",
+      "hobby": "Recording songs",
+      "guideKeys": [
+        "recording songs"
+      ]
+    },
+    {
+      "id": "c93",
+      "category": "big",
+      "text": "Shoot a phone music video for one of your recordings",
+      "hobby": "Recording songs",
+      "guideKeys": [
+        "recording songs"
+      ]
+    },
+    {
+      "id": "c94",
+      "category": "big",
+      "text": "Record a duet with a friend",
+      "hobby": "Recording songs",
+      "guideKeys": [
+        "recording songs"
+      ]
+    },
+    {
+      "id": "c95",
+      "category": "quick",
+      "text": "Karaoke a song in a language you're learning",
+      "hobby": "Karaoke",
+      "guideKeys": [
+        "karaoke"
+      ]
+    },
+    {
+      "id": "c96",
+      "category": "medium",
+      "text": "Pick a genre you never sing (rap, musical theatre, country) and nail one song",
+      "hobby": "Karaoke",
+      "guideKeys": [
+        "karaoke"
+      ]
+    },
+    {
+      "id": "c97",
+      "category": "big",
+      "text": "Themed karaoke night: anime openings, 2000s hits or one decade only",
+      "hobby": "Karaoke",
+      "guideKeys": [
+        "karaoke"
+      ]
+    },
+    {
+      "id": "c98",
+      "category": "big",
+      "text": "Koreatown noraebang night with friends",
+      "hobby": "Karaoke",
+      "guideKeys": [
+        "karaoke"
+      ]
+    },
+    {
+      "id": "c99",
+      "category": "quick",
+      "text": "Learn one 8-count from a choreo",
+      "hobby": "Dance",
+      "guideKeys": [
+        "dance"
+      ]
+    },
+    {
+      "id": "c100",
+      "category": "quick",
+      "text": "Freestyle alone in your room to 3 random songs",
+      "hobby": "Dance",
+      "guideKeys": [
+        "dance"
+      ]
+    },
+    {
+      "id": "c101",
+      "category": "medium",
+      "text": "Learn a viral dance and film it",
+      "hobby": "Dance",
+      "guideKeys": [
+        "dance"
+      ]
+    },
+    {
+      "id": "c102",
+      "category": "medium",
+      "text": "Try a style you've never done: salsa, bachata, popping or waacking",
+      "hobby": "Dance",
+      "guideKeys": [
+        "dance"
+      ]
+    },
+    {
+      "id": "c103",
+      "category": "big",
+      "text": "Film a full dance cover somewhere cool around LA",
+      "hobby": "Dance",
+      "guideKeys": [
+        "dance"
+      ]
+    },
+    {
+      "id": "c104",
+      "category": "quick",
+      "text": "Learn perfect form for one lift from a coach's video",
+      "hobby": "Gym",
+      "guideKeys": [
+        "gym"
+      ]
+    },
+    {
+      "id": "c105",
+      "category": "medium",
+      "text": "Try a workout you've never done: spin, climbing, swimming, a new split",
+      "hobby": "Gym",
+      "guideKeys": [
+        "gym"
+      ]
+    },
+    {
+      "id": "c106",
+      "category": "quick",
+      "text": "Make a themed sticker page: one color, one animal or one memory",
+      "hobby": "Sticker book",
+      "guideKeys": [
+        "sticker book"
+      ]
+    },
+    {
+      "id": "c107",
+      "category": "quick",
+      "text": "Decorate your planner, laptop or water bottle",
+      "hobby": "Sticker book",
+      "guideKeys": [
+        "sticker book"
+      ]
+    },
+    {
+      "id": "c108",
+      "category": "medium",
+      "text": "Make a \"my week\" spread with stickers, doodles and ticket stubs",
+      "hobby": "Sticker book",
+      "guideKeys": [
+        "sticker book"
+      ]
+    },
+    {
+      "id": "c109",
+      "category": "big",
+      "text": "Stationery hunt in Little Tokyo or Koreatown for new stickers",
+      "hobby": "Sticker book",
+      "guideKeys": [
+        "sticker book"
+      ]
+    },
+    {
+      "id": "c110",
+      "category": "quick",
+      "text": "Draw your own non-dominant hand",
+      "hobby": "Sketching",
+      "guideKeys": [
+        "sketching"
+      ]
+    },
+    {
+      "id": "c111",
+      "category": "quick",
+      "text": "Blind contour: draw someone across the room without looking at the paper",
+      "hobby": "Sketching",
+      "guideKeys": [
+        "sketching"
+      ]
+    },
+    {
+      "id": "c112",
+      "category": "quick",
+      "text": "Five 1-minute sketches of people at the library or gym",
+      "hobby": "Sketching",
+      "guideKeys": [
+        "sketching"
+      ]
+    },
+    {
+      "id": "c113",
+      "category": "quick",
+      "text": "Draw a map of your day",
+      "hobby": "Sketching",
+      "guideKeys": [
+        "sketching"
+      ]
+    },
+    {
+      "id": "c114",
+      "category": "medium",
+      "text": "Draw one object 3 ways: realistic, cartoon and minimalist",
+      "hobby": "Sketching",
+      "guideKeys": [
+        "sketching"
+      ]
+    },
+    {
+      "id": "c115",
+      "category": "medium",
+      "text": "Draw your meal before you eat it",
+      "hobby": "Sketching",
+      "guideKeys": [
+        "sketching"
+      ]
+    },
+    {
+      "id": "c116",
+      "category": "big",
+      "text": "Urban sketching: sit on campus and draw a building",
+      "hobby": "Sketching",
+      "guideKeys": [
+        "sketching"
+      ]
+    },
+    {
+      "id": "c117",
+      "category": "quick",
+      "text": "Sort puzzle pieces by color while listening to a podcast",
+      "hobby": "Puzzle",
+      "guideKeys": [
+        "puzzle"
+      ]
+    },
+    {
+      "id": "c118",
+      "category": "medium",
+      "text": "Puzzle race: you vs a friend vs the timer",
+      "hobby": "Puzzle",
+      "guideKeys": [
+        "puzzle"
+      ]
+    },
+    {
+      "id": "c119",
+      "category": "big",
+      "text": "Start a new puzzle of a place you want to visit someday",
+      "hobby": "Puzzle",
+      "guideKeys": [
+        "puzzle"
+      ]
+    },
+    {
+      "id": "c120",
+      "category": "quick",
+      "text": "Free build: make something from random bricks in 15 min, no instructions",
+      "hobby": "Lego",
+      "guideKeys": [
+        "lego"
+      ]
+    },
+    {
+      "id": "c121",
+      "category": "medium",
+      "text": "Build a mini version of your room or a USC building",
+      "hobby": "Lego",
+      "guideKeys": [
+        "lego"
+      ]
+    },
+    {
+      "id": "c122",
+      "category": "big",
+      "text": "Build a scene from your favorite novel",
+      "hobby": "Lego",
+      "guideKeys": [
+        "lego"
+      ]
+    },
+    {
+      "id": "c123",
+      "category": "quick",
+      "text": "Read in a new spot: a park, a café, a library you've never used",
+      "hobby": "Reading novels",
+      "guideKeys": [
+        "reading novels"
+      ]
+    },
+    {
+      "id": "c124",
+      "category": "quick",
+      "text": "Write down your favorite line from today's reading",
+      "hobby": "Reading novels",
+      "guideKeys": [
+        "reading novels"
+      ]
+    },
+    {
+      "id": "c125",
+      "category": "medium",
+      "text": "Read a chapter aloud with full dramatic voices",
+      "hobby": "Reading novels",
+      "guideKeys": [
+        "reading novels"
+      ]
+    },
+    {
+      "id": "c126",
+      "category": "medium",
+      "text": "Write a one-paragraph review and give it a rating",
+      "hobby": "Reading novels",
+      "guideKeys": [
+        "reading novels"
+      ]
+    },
+    {
+      "id": "c127",
+      "category": "big",
+      "text": "Read a novel by a French, Japanese or Korean author",
+      "hobby": "Reading novels",
+      "guideKeys": [
+        "reading novels"
+      ]
+    },
+    {
+      "id": "c128",
+      "category": "quick",
+      "text": "Narrate everything you're doing in French for 5 minutes",
+      "hobby": "French",
+      "guideKeys": [
+        "french"
+      ]
+    },
+    {
+      "id": "c129",
+      "category": "quick",
+      "text": "Text yourself 5 sentences in French about your day",
+      "hobby": "French",
+      "guideKeys": [
+        "french"
+      ]
+    },
+    {
+      "id": "c130",
+      "category": "medium",
+      "text": "Watch a French film scene with French subtitles and repeat the lines",
+      "hobby": "French",
+      "guideKeys": [
+        "french"
+      ]
+    },
+    {
+      "id": "c131",
+      "category": "medium",
+      "text": "Cook a French recipe from a French-language recipe",
+      "hobby": "French",
+      "guideKeys": [
+        "french"
+      ]
+    },
+    {
+      "id": "c132",
+      "category": "big",
+      "text": "Change your phone to French for a whole day",
+      "hobby": "French",
+      "guideKeys": [
+        "french"
+      ]
+    },
+    {
+      "id": "c133",
+      "category": "quick",
+      "text": "Write 10 kana or kanji in your language book",
+      "hobby": "Japanese",
+      "guideKeys": [
+        "japanese"
+      ]
+    },
+    {
+      "id": "c134",
+      "category": "quick",
+      "text": "Read one NHK News Web Easy article",
+      "hobby": "Japanese",
+      "guideKeys": [
+        "japanese"
+      ]
+    },
+    {
+      "id": "c135",
+      "category": "medium",
+      "text": "Watch an anime episode with Japanese subtitles",
+      "hobby": "Japanese",
+      "guideKeys": [
+        "japanese"
+      ]
+    },
+    {
+      "id": "c136",
+      "category": "medium",
+      "text": "Learn to sing an anime opening",
+      "hobby": "Japanese",
+      "guideKeys": [
+        "japanese"
+      ]
+    },
+    {
+      "id": "c137",
+      "category": "big",
+      "text": "Little Tokyo trip: order everything in Japanese",
+      "hobby": "Japanese",
+      "guideKeys": [
+        "japanese"
+      ]
+    },
+    {
+      "id": "c138",
+      "category": "quick",
+      "text": "Write your friends' names in Hangul",
+      "hobby": "Korean",
+      "guideKeys": [
+        "korean"
+      ]
+    },
+    {
+      "id": "c139",
+      "category": "quick",
+      "text": "Learn 5 phrases from a K-drama scene",
+      "hobby": "Korean",
+      "guideKeys": [
+        "korean"
+      ]
+    },
+    {
+      "id": "c140",
+      "category": "medium",
+      "text": "Translate a K-pop chorus line by line",
+      "hobby": "Korean",
+      "guideKeys": [
+        "korean"
+      ]
+    },
+    {
+      "id": "c141",
+      "category": "big",
+      "text": "Koreatown trip: order your food in Korean",
+      "hobby": "Korean",
+      "guideKeys": [
+        "korean"
+      ]
+    },
+    {
+      "id": "c142",
+      "category": "quick",
+      "text": "Play 3 rounds of GeoGuessr",
+      "hobby": "Geography",
+      "guideKeys": [
+        "geography"
+      ]
+    },
+    {
+      "id": "c143",
+      "category": "quick",
+      "text": "Draw a world map from memory, then check how close you got",
+      "hobby": "Geography",
+      "guideKeys": [
+        "geography"
+      ]
+    },
+    {
+      "id": "c144",
+      "category": "quick",
+      "text": "Look up the weirdest border in the world",
+      "hobby": "Geography",
+      "guideKeys": [
+        "geography"
+      ]
+    },
+    {
+      "id": "c145",
+      "category": "medium",
+      "text": "Pick a random country and learn 5 surprising facts about it",
+      "hobby": "Geography",
+      "guideKeys": [
+        "geography"
+      ]
+    },
+    {
+      "id": "c146",
+      "category": "medium",
+      "text": "Plan a dream trip through 3 countries: route, food, sights",
+      "hobby": "Geography",
+      "guideKeys": [
+        "geography"
+      ]
+    },
+    {
+      "id": "c147",
+      "category": "quick",
+      "text": "Look up what happened on today's date in history",
+      "hobby": "History",
+      "guideKeys": [
+        "history"
+      ]
+    },
+    {
+      "id": "c148",
+      "category": "medium",
+      "text": "Listen to a history podcast episode on a long walk",
+      "hobby": "History",
+      "guideKeys": [
+        "history"
+      ]
+    },
+    {
+      "id": "c149",
+      "category": "medium",
+      "text": "Draw a timeline of one empire in your notebook",
+      "hobby": "History",
+      "guideKeys": [
+        "history"
+      ]
+    },
+    {
+      "id": "c150",
+      "category": "big",
+      "text": "Visit a historic spot in LA like Olvera Street and learn its story",
+      "hobby": "History",
+      "guideKeys": [
+        "history"
+      ]
+    },
+    {
+      "id": "c151",
+      "category": "quick",
+      "text": "Learn what happens inside your body during a workout",
+      "hobby": "Science & the body",
+      "guideKeys": [
+        "science & the body"
+      ]
+    },
+    {
+      "id": "c152",
+      "category": "quick",
+      "text": "Answer one random \"why\" question (why do we yawn? why is the sky blue?)",
+      "hobby": "Science & the body",
+      "guideKeys": [
+        "science & the body"
+      ]
+    },
+    {
+      "id": "c153",
+      "category": "medium",
+      "text": "Learn the muscles you train at the gym and sketch them",
+      "hobby": "Science & the body",
+      "guideKeys": [
+        "science & the body"
+      ]
+    },
+    {
+      "id": "c154",
+      "category": "medium",
+      "text": "Watch one lecture from a free online science course",
+      "hobby": "Science & the body",
+      "guideKeys": [
+        "science & the body"
+      ]
+    },
+    {
+      "id": "c155",
+      "category": "quick",
+      "text": "Read one arXiv abstract from a CS field you know nothing about",
+      "hobby": "CS research",
+      "guideKeys": [
+        "cs research"
+      ]
+    },
+    {
+      "id": "c156",
+      "category": "quick",
+      "text": "Browse trending papers on Hugging Face and save one to read",
+      "hobby": "CS research",
+      "guideKeys": [
+        "cs research"
+      ]
+    },
+    {
+      "id": "c157",
+      "category": "medium",
+      "text": "Explain a paper to a non-CS friend in 5 minutes",
+      "hobby": "CS research",
+      "guideKeys": [
+        "cs research"
+      ]
+    },
+    {
+      "id": "c158",
+      "category": "medium",
+      "text": "Write a short blog post about a paper you liked",
+      "hobby": "CS research",
+      "guideKeys": [
+        "cs research"
+      ]
+    },
+    {
+      "id": "c159",
+      "category": "medium",
+      "text": "Try to reproduce one figure or result from a paper",
+      "hobby": "CS research",
+      "guideKeys": [
+        "cs research"
+      ]
+    },
+    {
+      "id": "c160",
+      "category": "big",
+      "text": "Attend a USC CS seminar or research talk",
+      "hobby": "CS research",
+      "guideKeys": [
+        "cs research"
+      ]
+    },
+    {
+      "id": "c161",
+      "category": "quick",
+      "text": "Learn one word and use it 3 times today",
+      "hobby": "English vocabulary",
+      "guideKeys": [
+        "english vocabulary"
+      ]
+    },
+    {
+      "id": "c162",
+      "category": "quick",
+      "text": "Look up where 3 words come from (etymology)",
+      "hobby": "English vocabulary",
+      "guideKeys": [
+        "english vocabulary"
+      ]
+    },
+    {
+      "id": "c163",
+      "category": "quick",
+      "text": "All day: swap one boring word in your texts for a better one",
+      "hobby": "English vocabulary",
+      "guideKeys": [
+        "english vocabulary"
+      ]
+    },
+    {
+      "id": "c164",
+      "category": "medium",
+      "text": "Write a short story using 10 of your new words",
+      "hobby": "English vocabulary",
+      "guideKeys": [
+        "english vocabulary"
+      ]
+    },
+    {
+      "id": "c165",
+      "category": "quick",
+      "text": "5 minutes of tongue twisters",
+      "hobby": "Speaking & articulation",
+      "guideKeys": [
+        "speaking & articulation"
+      ]
+    },
+    {
+      "id": "c166",
+      "category": "quick",
+      "text": "Describe a random object for 1 minute without saying \"um\"",
+      "hobby": "Speaking & articulation",
+      "guideKeys": [
+        "speaking & articulation"
+      ]
+    },
+    {
+      "id": "c167",
+      "category": "quick",
+      "text": "Answer a random question with point → reason → example → point",
+      "hobby": "Speaking & articulation",
+      "guideKeys": [
+        "speaking & articulation"
+      ]
+    },
+    {
+      "id": "c168",
+      "category": "medium",
+      "text": "Record yourself explaining your major, listen back, then redo it better",
+      "hobby": "Speaking & articulation",
+      "guideKeys": [
+        "speaking & articulation"
+      ]
+    },
+    {
+      "id": "c169",
+      "category": "medium",
+      "text": "Read a famous speech out loud like you're giving it",
+      "hobby": "Speaking & articulation",
+      "guideKeys": [
+        "speaking & articulation"
+      ]
+    },
+    {
+      "id": "c170",
+      "category": "big",
+      "text": "Go to a Toastmasters or debate meetup",
+      "hobby": "Speaking & articulation",
+      "guideKeys": [
+        "speaking & articulation"
+      ]
+    },
+    {
+      "id": "c171",
+      "category": "quick",
+      "text": "Take a new route to class",
+      "hobby": "Exploring places",
+      "guideKeys": [
+        "exploring places"
+      ]
+    },
+    {
+      "id": "c172",
+      "category": "medium",
+      "text": "Try a cuisine you've never had",
+      "hobby": "Exploring places",
+      "guideKeys": [
+        "exploring places"
+      ]
+    },
+    {
+      "id": "c173",
+      "category": "big",
+      "text": "Pick a random Metro stop and explore what's there",
+      "hobby": "Exploring places",
+      "guideKeys": [
+        "exploring places"
+      ]
+    },
+    {
+      "id": "c174",
+      "category": "big",
+      "text": "Catch the sunset from an LA viewpoint",
+      "hobby": "Exploring places",
+      "guideKeys": [
+        "exploring places"
+      ]
+    },
+    {
+      "id": "c175",
+      "category": "big",
+      "text": "Spend a morning at a farmers market",
+      "hobby": "Exploring places",
+      "guideKeys": [
+        "exploring places"
+      ]
+    },
+    {
+      "id": "c176",
+      "category": "quick",
+      "text": "Look at the moon with your phone zoom or binoculars and sketch it",
+      "hobby": "Stargazing & astronomy",
+      "guideKeys": [
+        "stargazing & astronomy"
+      ]
+    },
+    {
+      "id": "c177",
+      "category": "medium",
+      "text": "Learn the myth behind one constellation",
+      "hobby": "Stargazing & astronomy",
+      "guideKeys": [
+        "stargazing & astronomy"
+      ]
+    },
+    {
+      "id": "c178",
+      "category": "quick",
+      "text": "Compare a Greek god with their Norse or Roman version",
+      "hobby": "Mythology",
+      "guideKeys": [
+        "mythology"
+      ]
+    },
+    {
+      "id": "c179",
+      "category": "medium",
+      "text": "Draw a mythical creature from a story you read",
+      "hobby": "Mythology",
+      "guideKeys": [
+        "mythology"
+      ]
+    },
+    {
+      "id": "c180",
+      "category": "big",
+      "text": "Read a novel that retells a myth",
+      "hobby": "Mythology",
+      "guideKeys": [
+        "mythology"
+      ]
+    },
+    {
+      "id": "c181",
+      "category": "quick",
+      "text": "Watch a 15-min mini-documentary on YouTube",
+      "hobby": "Documentaries",
+      "guideKeys": [
+        "documentaries"
+      ]
+    },
+    {
+      "id": "c182",
+      "category": "medium",
+      "text": "Watch a documentary about a country you're learning about",
+      "hobby": "Documentaries",
+      "guideKeys": [
+        "documentaries"
+      ]
+    },
+    {
+      "id": "c183",
+      "category": "quick",
+      "text": "Memorize 10 more digits of pi with a memory trick",
+      "hobby": "Memory techniques",
+      "guideKeys": [
+        "memory techniques"
+      ]
+    },
+    {
+      "id": "c184",
+      "category": "medium",
+      "text": "Use a memory palace to memorize all the planets' moons or a country list",
+      "hobby": "Memory techniques",
+      "guideKeys": [
+        "memory techniques"
+      ]
+    },
+    {
+      "id": "c185",
+      "category": "quick",
+      "text": "Draw 5 flags from memory",
+      "hobby": "Flags & capitals",
+      "guideKeys": [
+        "flags & capitals"
+      ]
+    },
+    {
+      "id": "c186",
+      "category": "medium",
+      "text": "Learn what the symbols on 5 flags actually mean",
+      "hobby": "Flags & capitals",
+      "guideKeys": [
+        "flags & capitals"
+      ]
+    },
+    {
+      "id": "c187",
+      "category": "quick",
+      "text": "Sketch a game idea on paper: goal, controls, one cool mechanic",
+      "hobby": "Making a small game",
+      "guideKeys": [
+        "making a small game"
+      ]
+    },
+    {
+      "id": "c188",
+      "category": "medium",
+      "text": "Make Pong or Snake from scratch",
+      "hobby": "Making a small game",
+      "guideKeys": [
+        "making a small game"
+      ]
+    },
+    {
+      "id": "c189",
+      "category": "big",
+      "text": "Join a weekend game jam on itch.io",
+      "hobby": "Making a small game",
+      "guideKeys": [
+        "making a small game"
+      ]
+    },
+    {
+      "id": "c190",
+      "category": "quick",
+      "text": "List 5 app ideas that would help with your hobbies",
+      "hobby": "Building apps for my hobbies",
+      "guideKeys": [
+        "building apps for my hobbies"
+      ]
+    },
+    {
+      "id": "c191",
+      "category": "medium",
+      "text": "Build a mini flashcard app for your language vocab",
+      "hobby": "Building apps for my hobbies",
+      "guideKeys": [
+        "building apps for my hobbies"
+      ]
+    },
+    {
+      "id": "c192",
+      "category": "big",
+      "text": "Build a tracker app for your hobby streaks",
+      "hobby": "Building apps for my hobbies",
+      "guideKeys": [
+        "building apps for my hobbies"
+      ]
+    },
+    {
+      "id": "c193",
+      "category": "quick",
+      "text": "Watch one part of a beginner Blender tutorial",
+      "hobby": "3D modeling & printing",
+      "guideKeys": [
+        "3d modeling & printing"
+      ]
+    },
+    {
+      "id": "c194",
+      "category": "medium",
+      "text": "Model a Lego brick that would actually snap together",
+      "hobby": "3D modeling & printing",
+      "guideKeys": [
+        "3d modeling & printing"
+      ]
+    },
+    {
+      "id": "c195",
+      "category": "big",
+      "text": "Find a campus makerspace and print your first design",
+      "hobby": "3D modeling & printing",
+      "guideKeys": [
+        "3d modeling & printing"
+      ]
+    },
+    {
+      "id": "c196",
+      "category": "quick",
+      "text": "Sudoku against a timer: beat your best time",
+      "hobby": "Puzzle games",
+      "guideKeys": [
+        "puzzle games"
+      ]
+    },
+    {
+      "id": "c197",
+      "category": "medium",
+      "text": "Try a cryptic crossword with a guide",
+      "hobby": "Puzzle games",
+      "guideKeys": [
+        "puzzle games"
+      ]
+    },
+    {
+      "id": "c198",
+      "category": "big",
+      "text": "Design your own mini escape room for friends",
+      "hobby": "Puzzle games",
+      "guideKeys": [
+        "puzzle games"
+      ]
+    },
+    {
+      "id": "c199",
+      "category": "quick",
+      "text": "Learn one basic punch or kick combo and drill it",
+      "hobby": "Martial arts",
+      "guideKeys": [
+        "martial arts"
+      ]
+    },
+    {
+      "id": "c200",
+      "category": "medium",
+      "text": "Flexibility session for higher kicks",
+      "hobby": "Martial arts",
+      "guideKeys": [
+        "martial arts"
+      ]
+    },
+    {
+      "id": "c201",
+      "category": "big",
+      "text": "Watch a local martial arts tournament or an open practice",
+      "hobby": "Martial arts",
+      "guideKeys": [
+        "martial arts"
+      ]
+    },
+    {
+      "id": "c202",
+      "category": "quick",
+      "text": "15 min of balance and pushing practice",
+      "hobby": "Skateboarding / roller skating",
+      "guideKeys": [
+        "skateboarding / roller skating"
+      ]
+    },
+    {
+      "id": "c203",
+      "category": "medium",
+      "text": "Learn one trick: turning, stopping, or an ollie attempt",
+      "hobby": "Skateboarding / roller skating",
+      "guideKeys": [
+        "skateboarding / roller skating"
+      ]
+    },
+    {
+      "id": "c204",
+      "category": "big",
+      "text": "Skate or roll the beach path at Venice or Santa Monica",
+      "hobby": "Skateboarding / roller skating",
+      "guideKeys": [
+        "skateboarding / roller skating"
+      ]
+    },
+    {
+      "id": "c205",
+      "category": "medium",
+      "text": "Find one volunteer opportunity and sign up",
+      "hobby": "Volunteering",
+      "guideKeys": [
+        "volunteering"
+      ]
+    },
+    {
+      "id": "c206",
+      "category": "big",
+      "text": "Join a beach cleanup",
+      "hobby": "Volunteering",
+      "guideKeys": [
+        "volunteering"
+      ]
+    },
+    {
+      "id": "c207",
+      "category": "big",
+      "text": "Teach kids or beginners some coding",
+      "hobby": "Volunteering",
+      "guideKeys": [
+        "volunteering"
+      ]
+    },
+    {
+      "id": "c208",
+      "category": "quick",
+      "text": "Upcycle one thrifted item: sticker it, paint it, patch it",
+      "hobby": "Thrifting",
+      "guideKeys": [
+        "thrifting"
+      ]
+    },
+    {
+      "id": "c209",
+      "category": "medium",
+      "text": "Thrift challenge: a full outfit under $15",
+      "hobby": "Thrifting",
+      "guideKeys": [
+        "thrifting"
+      ]
+    },
+    {
+      "id": "c210",
+      "category": "big",
+      "text": "Go to a big flea market (Rose Bowl Flea Market is monthly)",
+      "hobby": "Thrifting",
+      "guideKeys": [
+        "thrifting"
+      ]
+    },
+    {
+      "id": "c211",
+      "category": "wild",
+      "text": "🃏 Teach someone one of your hobbies",
+      "hobby": "Wildcard",
+      "guideKeys": [
+        "wildcard"
+      ]
+    },
+    {
+      "id": "c212",
+      "category": "wild",
+      "text": "🃏 Combine two random hobbies into one activity",
+      "hobby": "Wildcard",
+      "guideKeys": [
+        "wildcard"
+      ]
+    },
+    {
+      "id": "c213",
+      "category": "wild",
+      "text": "🃏 Do any hobby somewhere you've never done it before",
+      "hobby": "Wildcard",
+      "guideKeys": [
+        "wildcard"
+      ]
+    },
+    {
+      "id": "c214",
+      "category": "wild",
+      "text": "🃏 Phone-off hobby hour: pick anything, no screens",
+      "hobby": "Wildcard",
+      "guideKeys": [
+        "wildcard"
+      ]
+    },
+    {
+      "id": "c215",
+      "category": "wild",
+      "text": "🃏 Draw again and do that one with a friend",
+      "hobby": "Wildcard",
+      "guideKeys": [
+        "wildcard"
+      ]
+    }
+  ]
+}

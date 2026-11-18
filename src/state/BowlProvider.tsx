@@ -1,0 +1,244 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createBowlData, hobbyInfoFor, newId, rebuildChits, resolveHobbies } from "@/domain/createBowl";
+import { afterDone, afterDraw, afterPutBack, canDraw, canPutBack, drawChit, type Filter } from "@/domain/draw";
+import type { HobbyInfo } from "@/domain/guide";
+import type { CategoryId, DoneEntry, UserChit, UserData, UserHobby } from "@/domain/schemas";
+import { getUserRepo, library } from "@/repos";
+import type { LibraryRepo, UserRepo } from "@/repos/types";
+
+type Status = "loading" | "empty" | "ready";
+
+export type BowlApi = {
+  status: Status;
+  data: UserData | null;
+  info: Record<string, HobbyInfo>;
+  current: UserChit | null;
+  /** Start a new bowl from typed hobby names. */
+  create(inputs: string[]): Promise<void>;
+  addHobbies(inputs: string[]): Promise<void>;
+  removeHobby(key: string): Promise<void>;
+  toggleFocus(key: string): Promise<void>;
+  draw(filter: Filter): UserChit | null;
+  putBack(filter: Filter): UserChit | null;
+  markDone(): DoneEntry | null;
+  addNote(entryId: string, note: string): void;
+  removeChit(id: string): void;
+  restoreRemoved(): void;
+  editChit(id: string, patch: { text?: string; category?: CategoryId }): void;
+  addCustomChit(input: { text: string; category: CategoryId; hobbyKey?: string; label?: string }): void;
+  clearDone(): void;
+  resetAll(): Promise<void>;
+};
+
+const Ctx = createContext<BowlApi | null>(null);
+
+export function BowlProvider({
+  children,
+  repo: repoProp,
+  lib = library,
+  seedHobbies,
+}: {
+  children: ReactNode;
+  /** Defaults to the browser's local bowl. The landing demo passes a MemoryUserRepo. */
+  repo?: UserRepo;
+  lib?: LibraryRepo;
+  /** If set and the repo is empty, create a bowl from these (used by the demo). */
+  seedHobbies?: string[];
+}) {
+  const [repo] = useState<UserRepo>(() => repoProp ?? getUserRepo());
+  const [status, setStatus] = useState<Status>("loading");
+  const [data, setData] = useState<UserData | null>(null);
+  const [info, setInfo] = useState<Record<string, HobbyInfo>>({});
+  const dataRef = useRef<UserData | null>(null);
+
+  const commit = useCallback((next: UserData | null) => {
+    dataRef.current = next;
+    setData(next);
+    setStatus(next ? "ready" : "empty");
+  }, []);
+
+  const loadFromRepo = useCallback(async () => {
+    let d = await repo.load();
+    if (!d && seedHobbies) {
+      d = await createBowlData(await resolveHobbies(seedHobbies, lib), lib);
+      await repo.create(d);
+    }
+    return { d, info: d ? await hobbyInfoFor(d.profile, lib) : {} };
+  }, [repo, lib, seedHobbies]);
+
+  useEffect(() => {
+    let live = true;
+    const apply = ({ d, info }: Awaited<ReturnType<typeof loadFromRepo>>) => {
+      if (!live) return;
+      setInfo(info);
+      commit(d);
+    };
+    loadFromRepo().then(apply, (e) => console.error("Hobby Bowl: failed to load", e));
+    const unsub = repo.subscribe?.(() => void loadFromRepo().then(apply));
+    return () => {
+      live = false;
+      unsub?.();
+    };
+  }, [repo, loadFromRepo, commit]);
+
+  const need = () => {
+    const d = dataRef.current;
+    if (!d) throw new Error("Bowl not loaded");
+    return d;
+  };
+
+  const setChits = useCallback(
+    (fn: (chits: UserChit[]) => UserChit[], sessionFix?: (d: UserData) => UserData["session"]) => {
+      const d = need();
+      const chits = fn(d.chits);
+      const next = { ...d, chits };
+      if (sessionFix) next.session = sessionFix(next);
+      commit(next);
+      void repo.saveChits(chits);
+      if (sessionFix) void repo.saveSession(next.session);
+    },
+    [commit, repo],
+  );
+
+  const changeHobbies = useCallback(
+    async (hobbies: UserHobby[]) => {
+      const d = need();
+      const profile = { ...d.profile, hobbies };
+      const [chits, newInfo] = await Promise.all([rebuildChits(profile, d.chits, lib), hobbyInfoFor(profile, lib)]);
+      const live = new Set(chits.filter((c) => !c.removed).map((c) => c.id));
+      const session = d.session.currentId && !live.has(d.session.currentId) ? { ...d.session, currentId: null } : d.session;
+      setInfo(newInfo);
+      commit({ ...d, profile, chits, session });
+      await repo.saveProfile(profile);
+      await repo.saveChits(chits);
+      if (session !== d.session) await repo.saveSession(session);
+    },
+    [commit, lib, repo],
+  );
+
+  const api = useMemo<BowlApi>(() => {
+    const current = data?.session.currentId ? (data.chits.find((c) => c.id === data.session.currentId && !c.removed) ?? null) : null;
+
+    const doDraw = (filter: Filter, base: UserData): UserChit | null => {
+      const chit = drawChit({
+        chits: base.chits,
+        filter,
+        lastId: base.session.lastId,
+        done: base.done,
+        focusKeys: base.profile.hobbies.filter((h) => h.focus).map((h) => h.key),
+      });
+      if (!chit) return null;
+      const session = afterDraw(base.session, chit);
+      commit({ ...base, session });
+      void repo.saveSession(session);
+      return chit;
+    };
+
+    return {
+      status,
+      data,
+      info,
+      current,
+
+      async create(inputs) {
+        const hobbies = await resolveHobbies(inputs, lib);
+        const d = await createBowlData(hobbies, lib);
+        await repo.create(d);
+        setInfo(await hobbyInfoFor(d.profile, lib));
+        commit(d);
+      },
+      async addHobbies(inputs) {
+        await changeHobbies(await resolveHobbies(inputs, lib, need().profile.hobbies));
+      },
+      async removeHobby(key) {
+        await changeHobbies(need().profile.hobbies.filter((h) => h.key !== key));
+      },
+      async toggleFocus(key) {
+        const d = need();
+        const profile = { ...d.profile, hobbies: d.profile.hobbies.map((h) => (h.key === key ? { ...h, focus: !h.focus } : h)) };
+        commit({ ...d, profile });
+        await repo.saveProfile(profile);
+      },
+
+      draw(filter) {
+        const d = need();
+        if (!canDraw(d.session)) return null;
+        return doDraw(filter, d);
+      },
+      putBack(filter) {
+        const d = need();
+        if (!canPutBack(d.session)) return null;
+        return doDraw(filter, { ...d, session: afterPutBack(d.session) });
+      },
+      markDone() {
+        const d = need();
+        if (!d.session.currentId) return null;
+        const entry: DoneEntry = { id: newId("done"), userChitId: d.session.currentId, doneAt: new Date().toISOString() };
+        const session = afterDone(d.session);
+        commit({ ...d, done: [...d.done, entry], session });
+        void repo.addDone(entry).then(() => repo.saveSession(session));
+        return entry;
+      },
+      addNote(entryId, note) {
+        const d = need();
+        const entry = d.done.find((e) => e.id === entryId);
+        if (!entry) return;
+        const updated = { ...entry, note: note.trim() || undefined };
+        commit({ ...d, done: d.done.map((e) => (e.id === entryId ? updated : e)) });
+        void repo.updateDone(updated);
+      },
+
+      removeChit(id) {
+        setChits(
+          (cs) => cs.map((c) => (c.id === id ? { ...c, removed: true } : c)),
+          (n) => (n.session.currentId === id ? { ...n.session, currentId: null } : n.session),
+        );
+      },
+      restoreRemoved() {
+        setChits((cs) => cs.map((c) => (c.removed ? { ...c, removed: false } : c)));
+      },
+      editChit(id, patch) {
+        setChits((cs) =>
+          cs.map((c) =>
+            c.id === id ? { ...c, text: patch.text?.trim() || c.text, category: patch.category ?? c.category, edited: true } : c,
+          ),
+        );
+      },
+      addCustomChit({ text, category, hobbyKey, label }) {
+        const t = text.trim();
+        if (!t) return;
+        const chit: UserChit = {
+          id: newId("custom"),
+          hobbyKeys: hobbyKey ? [hobbyKey] : [],
+          guideKeys: hobbyKey ? [hobbyKey] : [],
+          category,
+          text: t,
+          origin: "custom",
+          ...(label?.trim() ? { label: label.trim() } : {}),
+          createdAt: new Date().toISOString(),
+        };
+        setChits((cs) => [...cs, chit]);
+      },
+      clearDone() {
+        const d = need();
+        commit({ ...d, done: [] });
+        void repo.clearDone();
+      },
+      async resetAll() {
+        await repo.reset();
+        setInfo({});
+        commit(null);
+      },
+    };
+  }, [status, data, info, commit, repo, lib, changeHobbies, setChits]);
+
+  return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
+}
+
+export function useBowl(): BowlApi {
+  const v = useContext(Ctx);
+  if (!v) throw new Error("useBowl must be used inside <BowlProvider>");
+  return v;
+}
