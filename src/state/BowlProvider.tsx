@@ -108,7 +108,8 @@ export function BowlProvider({
   const changeHobbies = useCallback(
     async (hobbies: UserHobby[]) => {
       const d = need();
-      const profile = { ...d.profile, hobbies };
+      // Every rebuild uses the current library, so stamp its revision.
+      const profile = { ...d.profile, hobbies, libraryRevision: lib.revision() };
       const [chits, newInfo] = await Promise.all([rebuildChits(profile, d.chits, lib), hobbyInfoFor(profile, lib)]);
       const live = new Set(chits.filter((c) => !c.removed).map((c) => c.id));
       const session = d.session.currentId && !live.has(d.session.currentId) ? { ...d.session, currentId: null } : d.session;
@@ -121,22 +122,33 @@ export function BowlProvider({
     [commit, lib, repo],
   );
 
-  // M2: hobbies that only got the starter set (API was down, limited, or pre-M2)
-  // get upgraded to real chits in the background, a few per visit.
-  const upgradeTried = useRef(false);
+  // Background maintenance, once per visit:
+  // 1. Library changed since this bowl was built (new or retagged chits) → rebuild it.
+  //    Removals, edits, custom chits and levels are kept by mergeBowl.
+  // 2. Hobbies that only got the starter set (API was down, limited, or pre-M2)
+  //    get upgraded to real chits, a few per visit.
+  const maintained = useRef(false);
   useEffect(() => {
     const d = dataRef.current;
-    if (status !== "ready" || !d || upgradeTried.current || seedHobbies) return;
+    if (status !== "ready" || !d || maintained.current || seedHobbies) return;
+    maintained.current = true;
+    const stale = d.profile.libraryRevision !== lib.revision();
     const todo = d.profile.hobbies.filter((h) => h.source === "fallback").slice(0, 3);
-    upgradeTried.current = true;
-    if (!todo.length) return;
+    if (!todo.length) {
+      if (stale) void changeHobbies(d.profile.hobbies);
+      return;
+    }
     void (async () => {
       const swaps = new Map<string, { key: string; name: string; source: UserHobby["source"] }>();
       for (const h of todo) {
         const m = await lib.resolve(h.name);
         if (m && (m.kind === "generated" || m.kind === "library")) swaps.set(h.key, { key: m.key, name: m.name, source: m.kind });
       }
-      if (!swaps.size || !dataRef.current) return;
+      if (!dataRef.current) return;
+      if (!swaps.size) {
+        if (stale) await changeHobbies(dataRef.current.profile.hobbies);
+        return;
+      }
       const cur = dataRef.current;
       const hobbies: UserHobby[] = [];
       for (const h of cur.profile.hobbies) {

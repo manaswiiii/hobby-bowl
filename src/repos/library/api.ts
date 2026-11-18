@@ -17,6 +17,9 @@ export class ApiLibraryRepo implements LibraryRepo {
     private endpoint = "/api/hobbies",
   ) {}
 
+  revision() {
+    return this.base.revision();
+  }
   categories() {
     return this.base.categories();
   }

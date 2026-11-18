@@ -5,6 +5,7 @@
  *
  * M3 will reuse this transform to seed the Supabase library tables.
  */
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Library, type ComboChit, type Hobby, type LibraryChit } from "../src/domain/schemas";
@@ -80,12 +81,9 @@ for (const [guideName, chits] of Object.entries(EXTRA_CHITS)) {
   }
 }
 
-const library = Library.parse({
-  version: 1,
-  categories: raw.categories,
-  hobbies: [...hobbies.values()],
-  combos,
-});
+const content = { categories: raw.categories, hobbies: [...hobbies.values()], combos };
+const revision = createHash("sha256").update(JSON.stringify(content)).digest("hex").slice(0, 12);
+const library = Library.parse({ version: 1, revision, ...content });
 
 // Sanity checks
 const allText = JSON.stringify(library.hobbies.map((h) => [h.guide, h.chits.map((c) => c.text)]));
@@ -96,5 +94,5 @@ const out = resolve(root, "src/data/library.json");
 writeFileSync(out, JSON.stringify(library, null, 1) + "\n");
 const chitCount = library.hobbies.reduce((n, h) => n + h.chits.length, 0) + library.combos.length;
 console.log(
-  `Wrote ${out}\n  ${library.hobbies.length} hobbies, ${chitCount} chits (${library.combos.length} combos, ${extras} added chits), ${rewritten} chits rewritten`,
+  `Wrote ${out}\n  ${library.hobbies.length} hobbies, ${chitCount} chits (${library.combos.length} combos, ${extras} added chits), ${rewritten} chits rewritten, revision ${revision}`,
 );

@@ -11,6 +11,8 @@ import type { HobbyMatch } from "@/domain/normalize";
 import type { Category, CategoryId, ComboChit, DoneEntry, DrawSession, Hobby, UserChit, UserData, UserProfile } from "@/domain/schemas";
 
 export interface LibraryRepo {
+  /** Changes whenever the curated library's content changes. */
+  revision(): string;
   /** Fixed category metadata (colors, time ranges, nudges). */
   categories(): Record<CategoryId, Category>;
   /** All selectable hobbies, for autocomplete. */

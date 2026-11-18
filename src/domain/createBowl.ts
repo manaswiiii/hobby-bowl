@@ -58,7 +58,7 @@ export async function createBowlData(
   now = new Date().toISOString(),
   sources: ChitSource[] = M1_SOURCES,
 ): Promise<UserData> {
-  const profile = newProfile(hobbies, now);
+  const profile = { ...newProfile(hobbies, now), libraryRevision: library.revision() };
   const chits = await buildDesiredChits({ profile, library, now }, sources);
   return { schemaVersion: 1, profile, chits, done: [], session: NEW_SESSION };
 }

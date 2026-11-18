@@ -78,6 +78,8 @@ export type ComboChit = z.infer<typeof ComboChit>;
 
 export const Library = z.object({
   version: z.number(),
+  /** Content hash; changes whenever curated chits change, so bowls know to refresh. */
+  revision: z.string().optional(),
   categories: z.record(CategoryId, Category),
   hobbies: z.array(Hobby),
   combos: z.array(ComboChit),
@@ -109,6 +111,8 @@ export const UserProfile = z.object({
   social: Social,
   freeTime: z.object({ weekday: z.string(), weekend: z.string() }),
   createdAt: z.string(),
+  /** Library revision this bowl was last built from. */
+  libraryRevision: z.string().optional(),
 });
 export type UserProfile = z.infer<typeof UserProfile>;
 

@@ -89,3 +89,18 @@ describe("level-filtered bowls (curated library)", () => {
     expect(chits.find((c) => c.id === victim.id)?.removed).toBe(true);
   });
 });
+
+describe("refreshing a bowl built from an older library", () => {
+  it("stamps new bowls with the library revision", async () => {
+    const d = await bowl(undefined, "Lego");
+    expect(d.profile.libraryRevision).toBe(lib.revision());
+  });
+  it("picks up chits added since, keeping removals", async () => {
+    const d = await bowl(undefined, "Sketching");
+    // pretend the bowl predates the added "x" chits, and the user removed one old chit
+    const old = d.chits.filter((c) => !c.id.startsWith("lib:x")).map((c, i) => (i === 0 ? { ...c, removed: true } : c));
+    const refreshed = await rebuildChits({ ...d.profile, libraryRevision: "old" }, old, lib);
+    expect(refreshed.some((c) => c.id.startsWith("lib:x") && !c.removed)).toBe(true);
+    expect(refreshed.find((c) => c.id === old[0].id)?.removed).toBe(true);
+  });
+});

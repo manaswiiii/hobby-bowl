@@ -15,6 +15,9 @@ export class StaticLibraryRepo implements LibraryRepo {
     this.selectable = this.lib.hobbies.filter((h) => !h.hidden);
   }
 
+  revision() {
+    return this.lib.revision ?? String(this.lib.version);
+  }
   categories() {
     return this.lib.categories;
   }
