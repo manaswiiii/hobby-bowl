@@ -6,7 +6,7 @@ import { BowlSvg } from "./BowlSvg";
 const COLORS = ["var(--color-quick)", "var(--color-medium)", "var(--color-big)", "var(--color-wild)", "var(--color-card)"];
 
 /** "Filling your bowl…": chits drop in, one per hobby (and then some). */
-export function FillingBowl({ hobbies }: { hobbies: string[] }) {
+export function FillingBowl({ hobbies, writing = [] }: { hobbies: string[]; writing?: string[] }) {
   const reduce = useReducedMotion();
   const drops = Array.from({ length: Math.min(18, Math.max(8, hobbies.length * 3)) }, (_, i) => i);
   return (
@@ -30,6 +30,7 @@ export function FillingBowl({ hobbies }: { hobbies: string[] }) {
       <p className="mt-1 text-muted">
         {hobbies.length === 1 ? hobbies[0] : `${hobbies.slice(0, -1).join(", ")} and ${hobbies.at(-1)}`}
       </p>
+      {writing.length > 0 && <p className="mt-3 text-sm text-muted">✨ Writing fresh chits for {writing.join(", ")}…</p>}
     </div>
   );
 }

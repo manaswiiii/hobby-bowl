@@ -2,11 +2,11 @@
 
 import { useId, useMemo, useRef, useState } from "react";
 import { matchHobby, suggestHobbies } from "@/domain/normalize";
-import { library } from "@/repos";
+import { staticLibrary } from "@/repos";
 
 export type HobbyChip = { key: string; name: string; emoji?: string; known: boolean };
 
-const HOBBIES = library.raw.hobbies;
+const HOBBIES = staticLibrary.raw.hobbies;
 
 /** Resolve typed text to a chip (sync, from the bundled library). */
 export function toChip(input: string): HobbyChip | null {
@@ -77,7 +77,7 @@ export function HobbyInput({
             <li key={c.key} className="pill gap-1.5 py-1 pr-1.5">
               <span aria-hidden>{c.emoji ?? "✨"}</span>
               {c.name}
-              {!c.known && <span className="rounded-full bg-wild-bg px-2 py-0.5 text-xs text-ink">starter set</span>}
+              {!c.known && <span className="rounded-full bg-wild-bg px-2 py-0.5 text-xs text-ink">✨ AI</span>}
               <button
                 type="button"
                 onClick={() => remove(c.key)}
@@ -158,7 +158,7 @@ export function HobbyInput({
                     ) : (
                       <>
                         <span aria-hidden>✨</span> Add “{o.name}”
-                        <span className="ml-auto text-xs text-muted">starter set for now</span>
+                        <span className="ml-auto text-xs text-muted">AI writes chits</span>
                       </>
                     )
                   ) : (

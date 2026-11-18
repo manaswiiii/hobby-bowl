@@ -37,7 +37,14 @@ function Onboarding() {
     setFilling(true);
     setError(null);
     try {
-      await Promise.all([bowl.create(chips.map((c) => c.name)), new Promise((r) => setTimeout(r, MIN_ANIMATION_MS))]);
+      const [{ rejected }] = await Promise.all([bowl.create(chips.map((c) => c.name)), new Promise((r) => setTimeout(r, MIN_ANIMATION_MS))]);
+      if (rejected.length) {
+        const bad = new Set(rejected.map((r) => r.input));
+        setChips((cs) => cs.filter((c) => !bad.has(c.name)));
+        setError(rejected.map((r) => `“${r.input}”: ${r.reason}`).join(" "));
+        setFilling(false);
+        return;
+      }
       router.push("/bowl");
     } catch (e) {
       console.error(e);
@@ -53,7 +60,7 @@ function Onboarding() {
       <Header sub="What are you into, or want to get into?" />
 
       {filling ? (
-        <FillingBowl hobbies={chips.map((c) => c.name)} />
+        <FillingBowl hobbies={chips.map((c) => c.name)} writing={unknown.map((c) => c.name)} />
       ) : (
         <form
           onSubmit={(e) => {
@@ -96,7 +103,7 @@ function Onboarding() {
           {unknown.length > 0 && (
             <p className="mt-4 rounded-xl bg-wild-bg px-4 py-3 text-[.92rem]">
               ✨ <b>{unknown.map((c) => c.name).join(", ")}</b> {unknown.length === 1 ? "isn't" : "aren't"} in our curated
-              library yet, so you&apos;ll get a starter set for now. Personalized chits are coming soon.
+              library yet, so AI will write chits for {unknown.length === 1 ? "it" : "them"}. Takes a few seconds.
             </p>
           )}
           {error && (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { DrawStage } from "@/components/DrawStage";
+import { staticLibrary } from "@/repos";
 import { MemoryUserRepo, STORAGE_KEY } from "@/repos/user/local";
 import { BowlProvider, useBowl } from "@/state/BowlProvider";
 
@@ -43,7 +44,7 @@ export function HeroCta() {
 export function DemoBowl() {
   const [repo] = useState(() => new MemoryUserRepo());
   return (
-    <BowlProvider repo={repo} seedHobbies={DEMO_HOBBIES}>
+    <BowlProvider repo={repo} lib={staticLibrary} seedHobbies={DEMO_HOBBIES}>
       <DemoInner />
     </BowlProvider>
   );

@@ -38,17 +38,22 @@ const toUserChit = (
   createdAt: now,
 });
 
-/** Curated chits for library hobbies (plus chits of hobbies they `include`). */
+/**
+ * Chits from the shared library: curated hobbies (plus hobbies they `include`)
+ * and AI-generated ones (M2). A generated hobby we can't fetch right now yields
+ * nothing here; fallbackSource covers it.
+ */
 export const librarySource: ChitSource = {
   id: "library",
   async chitsFor({ profile, library, now }) {
-    const keys = profile.hobbies.filter((h) => h.source === "library").map((h) => h.key);
+    const keys = profile.hobbies.filter((h) => h.source !== "fallback").map((h) => h.key);
     const hobbies = await library.getHobbies(keys);
     const out: UserChit[] = [];
     for (const key of keys) {
       const h = hobbies.get(key);
       if (!h) continue;
-      for (const c of h.chits) out.push(toUserChit(c, `lib:${c.id}`, [key], "library", now));
+      const origin = h.source === "generated" ? "generated" : "library";
+      for (const c of h.chits) out.push(toUserChit(c, `${origin === "generated" ? "gen" : "lib"}:${c.id}`, [key], origin, now));
       if (h.includes?.length) {
         const extra = await library.getHobbies(h.includes);
         for (const inc of extra.values()) {
@@ -119,13 +124,14 @@ export async function buildDesiredChits(ctx: BuildContext, sources: ChitSource[]
  *   tombstones (removed) — those are kept so re-adding the hobby doesn't revive them.
  * - Custom chits are always kept.
  */
-export function mergeBowl(existing: UserChit[], desired: UserChit[]): UserChit[] {
+export function mergeBowl(existing: UserChit[], desired: UserChit[], keepHobbyKeys: ReadonlySet<string> = new Set()): UserChit[] {
   const want = new Map(desired.map((c) => [c.id, c]));
   const out: UserChit[] = [];
   const kept = new Set<string>();
   for (const c of existing) {
     const d = want.get(c.id);
-    if (c.origin === "custom") {
+    if (c.origin === "custom" || (!d && c.hobbyKeys.some((k) => keepHobbyKeys.has(k)))) {
+      // custom chits always stay; so do chits of hobbies we couldn't load right now
       out.push(c);
     } else if (d) {
       // Refresh non-user fields (hobby attribution, guides) but keep edits/removal.

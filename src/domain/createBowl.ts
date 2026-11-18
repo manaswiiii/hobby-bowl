@@ -12,15 +12,29 @@ import type { UserChit, UserData, UserHobby, UserProfile } from "./schemas";
 export const newId = (prefix: string) =>
   `${prefix}:${typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : Math.random().toString(36).slice(2)}`;
 
-/** Resolve typed hobby names into UserHobby entries (deduped by key). */
+export type Rejected = { input: string; reason: string };
+
+/** Resolve typed hobby names (in parallel) into UserHobby entries, deduped by key. */
+export async function resolveHobbiesDetailed(
+  inputs: string[],
+  library: LibraryRepo,
+  existing: UserHobby[] = [],
+): Promise<{ hobbies: UserHobby[]; rejected: Rejected[] }> {
+  const matches = await Promise.all(inputs.map((i) => library.resolve(i)));
+  const hobbies = [...existing];
+  const rejected: Rejected[] = [];
+  matches.forEach((m, i) => {
+    if (!m) return;
+    if (m.kind === "rejected") return void rejected.push({ input: inputs[i], reason: m.reason });
+    if (hobbies.some((h) => h.key === m.key)) return;
+    const source = m.kind === "library" ? "library" : m.kind === "generated" ? "generated" : "fallback";
+    hobbies.push({ key: m.key, name: m.name, source });
+  });
+  return { hobbies, rejected };
+}
+
 export async function resolveHobbies(inputs: string[], library: LibraryRepo, existing: UserHobby[] = []): Promise<UserHobby[]> {
-  const out = [...existing];
-  for (const input of inputs) {
-    const m = await library.resolve(input);
-    if (!m || out.some((h) => h.key === m.key)) continue;
-    out.push({ key: m.key, name: m.name, source: m.kind === "library" ? "library" : "fallback" });
-  }
-  return out;
+  return (await resolveHobbiesDetailed(inputs, library, existing)).hobbies;
 }
 
 export function newProfile(hobbies: UserHobby[], now: string): UserProfile {
@@ -55,13 +69,17 @@ export async function rebuildChits(
   sources: ChitSource[] = M1_SOURCES,
 ): Promise<UserChit[]> {
   const desired = await buildDesiredChits({ profile, library, now }, sources);
-  return mergeBowl(existing, desired);
+  // A generated hobby we can't fetch (offline, API down) keeps the chits it already has.
+  const genKeys = profile.hobbies.filter((h) => h.source === "generated").map((h) => h.key);
+  const loaded = await library.getHobbies(genKeys);
+  const unavailable = new Set(genKeys.filter((k) => !loaded.has(k)));
+  return mergeBowl(existing, desired, unavailable);
 }
 
 /** Guide + display info for every hobby a user's chits can reference. */
 export async function hobbyInfoFor(profile: UserProfile, library: LibraryRepo): Promise<Record<string, HobbyInfo>> {
   const info: Record<string, HobbyInfo> = {};
-  const libKeys = profile.hobbies.filter((h) => h.source === "library").map((h) => h.key);
+  const libKeys = profile.hobbies.filter((h) => h.source !== "fallback").map((h) => h.key);
   const hobbies = await library.getHobbies(libKeys);
   const extraKeys = new Set<string>(["wildcard"]);
   for (const h of hobbies.values()) h.includes?.forEach((k) => extraKeys.add(k));
@@ -71,10 +89,10 @@ export async function hobbyInfoFor(profile: UserProfile, library: LibraryRepo): 
     info[h.key] = { key: h.key, name: h.name, emoji: h.emoji, guide: h.guide };
   }
   for (const h of profile.hobbies) {
-    if (h.source === "library") {
-      if (info[h.key]) info[h.key] = { ...info[h.key], name: h.name };
+    if (info[h.key]) {
+      info[h.key] = { ...info[h.key], name: h.name };
     } else {
-      // M2: generated hobbies will carry their own guide from the library cache.
+      // Starter-set hobbies, or a generated one we couldn't fetch right now.
       info[h.key] = { key: h.key, name: h.name, guide: fallbackGuide(h.name) };
     }
   }

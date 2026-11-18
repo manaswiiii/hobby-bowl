@@ -7,7 +7,10 @@ import type { Hobby } from "./schemas";
 
 export type HobbyMatch =
   | { kind: "library"; key: string; name: string; emoji?: string }
-  | { kind: "unknown"; key: string; name: string };
+  | { kind: "generated"; key: string; name: string; emoji?: string }
+  /** Not in the library and no AI chits (yet): gets the starter set. `note` says why. */
+  | { kind: "unknown"; key: string; name: string; note?: string }
+  | { kind: "rejected"; key: string; name: string; reason: string };
 
 export function clean(input: string): string {
   return input

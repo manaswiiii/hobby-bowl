@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { createBowlData, hobbyInfoFor, newId, rebuildChits, resolveHobbies } from "@/domain/createBowl";
+import { createBowlData, hobbyInfoFor, newId, rebuildChits, resolveHobbies, resolveHobbiesDetailed, type Rejected } from "@/domain/createBowl";
 import { afterDone, afterDraw, afterPutBack, canDraw, canPutBack, drawChit, type Filter } from "@/domain/draw";
 import type { HobbyInfo } from "@/domain/guide";
 import type { CategoryId, DoneEntry, UserChit, UserData, UserHobby } from "@/domain/schemas";
@@ -15,9 +15,9 @@ export type BowlApi = {
   data: UserData | null;
   info: Record<string, HobbyInfo>;
   current: UserChit | null;
-  /** Start a new bowl from typed hobby names. */
-  create(inputs: string[]): Promise<void>;
-  addHobbies(inputs: string[]): Promise<void>;
+  /** Start a new bowl from typed hobby names. If any are rejected, nothing is created. */
+  create(inputs: string[]): Promise<{ rejected: Rejected[] }>;
+  addHobbies(inputs: string[]): Promise<{ rejected: Rejected[] }>;
   removeHobby(key: string): Promise<void>;
   toggleFocus(key: string): Promise<void>;
   draw(filter: Filter): UserChit | null;
@@ -118,6 +118,38 @@ export function BowlProvider({
     [commit, lib, repo],
   );
 
+  // M2: hobbies that only got the starter set (API was down, limited, or pre-M2)
+  // get upgraded to real chits in the background, a few per visit.
+  const upgradeTried = useRef(false);
+  useEffect(() => {
+    const d = dataRef.current;
+    if (status !== "ready" || !d || upgradeTried.current || seedHobbies) return;
+    const todo = d.profile.hobbies.filter((h) => h.source === "fallback").slice(0, 3);
+    upgradeTried.current = true;
+    if (!todo.length) return;
+    void (async () => {
+      const swaps = new Map<string, { key: string; name: string; source: UserHobby["source"] }>();
+      for (const h of todo) {
+        const m = await lib.resolve(h.name);
+        if (m && (m.kind === "generated" || m.kind === "library")) swaps.set(h.key, { key: m.key, name: m.name, source: m.kind });
+      }
+      if (!swaps.size || !dataRef.current) return;
+      const cur = dataRef.current;
+      const hobbies: UserHobby[] = [];
+      for (const h of cur.profile.hobbies) {
+        const s = swaps.get(h.key);
+        const next = s ? { ...h, ...s } : h;
+        if (!hobbies.some((x) => x.key === next.key)) hobbies.push(next);
+      }
+      // Starter-set chits for upgraded hobbies go away (incl. removed ones); custom chits follow the new key.
+      const chits = cur.chits
+        .filter((c) => !(c.origin === "fallback" && c.hobbyKeys.some((k) => swaps.has(k))))
+        .map((c) => (c.hobbyKeys.some((k) => swaps.has(k)) ? { ...c, hobbyKeys: c.hobbyKeys.map((k) => swaps.get(k)?.key ?? k), guideKeys: c.guideKeys.map((k) => swaps.get(k)?.key ?? k) } : c));
+      dataRef.current = { ...cur, chits };
+      await changeHobbies(hobbies);
+    })();
+  }, [status, lib, seedHobbies, changeHobbies]);
+
   const api = useMemo<BowlApi>(() => {
     const current = data?.session.currentId ? (data.chits.find((c) => c.id === data.session.currentId && !c.removed) ?? null) : null;
 
@@ -143,14 +175,18 @@ export function BowlProvider({
       current,
 
       async create(inputs) {
-        const hobbies = await resolveHobbies(inputs, lib);
+        const { hobbies, rejected } = await resolveHobbiesDetailed(inputs, lib);
+        if (rejected.length || !hobbies.length) return { rejected };
         const d = await createBowlData(hobbies, lib);
         await repo.create(d);
         setInfo(await hobbyInfoFor(d.profile, lib));
         commit(d);
+        return { rejected };
       },
       async addHobbies(inputs) {
-        await changeHobbies(await resolveHobbies(inputs, lib, need().profile.hobbies));
+        const { hobbies, rejected } = await resolveHobbiesDetailed(inputs, lib, need().profile.hobbies);
+        if (hobbies.length !== need().profile.hobbies.length) await changeHobbies(hobbies);
+        return { rejected };
       },
       async removeHobby(key) {
         await changeHobbies(need().profile.hobbies.filter((h) => h.key !== key));

@@ -202,6 +202,7 @@ function HobbiesPanel() {
   const bowl = useBowl();
   const data = bowl.data!;
   const [busy, setBusy] = useState(false);
+  const [addError, setAddError] = useState<string | null>(null);
   const stats = hobbyStats(data.profile.hobbies, data.chits, data.done);
   const counts = new Map<string, number>();
   for (const c of activeChits(data.chits)) for (const k of c.hobbyKeys) counts.set(k, (counts.get(k) ?? 0) + 1);
@@ -217,8 +218,9 @@ function HobbiesPanel() {
             <span aria-hidden>{bowl.info[hobby.key]?.emoji ?? "✨"}</span>
             <span className="font-bold">{hobby.name}</span>
             {hobby.source === "fallback" && (
-              <span className="rounded-full bg-wild-bg px-2 py-0.5 text-xs">starter set · AI chits coming soon</span>
+              <span className="rounded-full bg-wild-bg px-2 py-0.5 text-xs">starter set · AI chits next visit</span>
             )}
+            {hobby.source === "generated" && <span className="rounded-full bg-wild-bg px-2 py-0.5 text-xs">✨ AI-written</span>}
             <span className="ml-auto flex items-center gap-1">
               <span className="text-[.8rem] text-muted">
                 {counts.get(hobby.key) ?? 0} chits · {count ? `done ${count}×${lastDone ? `, last ${ago(lastDone)}` : ""}` : "not tried yet"}
@@ -249,17 +251,24 @@ function HobbiesPanel() {
         ))}
       </ul>
       <p className="mt-2 text-[.8rem] text-muted">★ = focus: drawn a bit more often.</p>
+      {addError && (
+        <p role="alert" className="mt-2 text-[.9rem] text-big">
+          {addError}
+        </p>
+      )}
       <div className="mt-4">
         <HobbyInput
-          label={busy ? "Adding…" : "Add a hobby"}
+          label={busy ? "Adding… (new hobbies take a few seconds)" : "Add a hobby"}
           placeholder="e.g. pottery, French, skating…"
           chips={[]}
           hideChips
           onChange={async (chips) => {
             if (!chips.length || busy) return;
             setBusy(true);
+            setAddError(null);
             try {
-              await bowl.addHobbies(chips.map((c) => c.name));
+              const { rejected } = await bowl.addHobbies(chips.map((c) => c.name));
+              if (rejected.length) setAddError(rejected.map((r) => `“${r.input}”: ${r.reason}`).join(" "));
             } finally {
               setBusy(false);
             }
