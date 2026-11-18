@@ -51,7 +51,7 @@ export default function Home() {
 
       <section className="mt-14 text-center">
         <h2 className="font-display text-2xl font-semibold">Ready for your own?</h2>
-        <p className="mt-1 mb-5 text-muted">Takes about a minute. Everything stays in this browser.</p>
+        <p className="mt-1 mb-5 text-muted">Saved in this browser — sign in to sync across devices</p>
         <HeroCta />
       </section>
     </main>

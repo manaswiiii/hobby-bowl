@@ -107,10 +107,10 @@ export function DrawStage({ demo = false }: { demo?: boolean }) {
         <button type="button" className="btn-primary cursor-pointer" onClick={onDraw} disabled={!!current || pool.length === 0}>
           Draw a chit
         </button>
-        <button type="button" className="btn-ghost cursor-pointer" onClick={onPutBack} disabled={!putBackLeft || !shown}>
+        <button type="button" className="btn-ghost cursor-pointer" onClick={onPutBack} disabled={!putBackLeft}>
           ↩︎ {current && session.putBacksLeft === 0 ? "No put-backs left" : "Put back (1 left)"}
         </button>
-        <button type="button" className="btn-ghost cursor-pointer" onClick={onDone} disabled={!shown}>
+        <button type="button" className="btn-ghost cursor-pointer" onClick={onDone} disabled={!current}>
           ✅ Did it!
         </button>
       </div>
@@ -120,7 +120,7 @@ export function DrawStage({ demo = false }: { demo?: boolean }) {
         <button
           type="button"
           className="btn-ghost cursor-pointer"
-          disabled={!shown}
+          disabled={!current}
           aria-expanded={guideOpen}
           aria-controls={guideId}
           onClick={() => setGuideOpen((o) => !o)}
@@ -128,7 +128,7 @@ export function DrawStage({ demo = false }: { demo?: boolean }) {
           💡 How do I start?
         </button>
       </div>
-      {shown && guideOpen && <GuidePanel id={guideId} chit={shown} info={info} />}
+      {current && guideOpen && <GuidePanel id={guideId} chit={current} info={info} />}
 
       {celebrate && (
         <Celebration

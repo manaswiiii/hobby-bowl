@@ -21,6 +21,9 @@ export type AuthApi = AuthState & {
   /** Changes whenever `repo` does; use as a React key to reset bowl state. */
   repoKey: string;
   sendMagicLink(email: string): Promise<{ error?: string }>;
+  /** Google is switched on in Supabase (checked at runtime, so the button never shows broken). */
+  googleEnabled: boolean;
+  signInWithGoogle(): Promise<{ error?: string }>;
   signOut(): Promise<void>;
 };
 
@@ -45,6 +48,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Same first render on server and client ("loading"); the browser-only client is created after mount.
   const [state, setState] = useState<AuthState>(() => (enabled ? { status: "loading" } : { status: "signedOut" }));
   const [accountRepo, setAccountRepo] = useState<SupabaseUserRepo | null>(null);
+  const [googleEnabled, setGoogleEnabled] = useState(false);
+
+  // Which sign-in providers are on (public endpoint).
+  useEffect(() => {
+    if (!enabled) return;
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
+    fetch(`${url}/auth/v1/settings`, { headers: { apikey: key } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((s: { external?: Record<string, boolean> } | null) => setGoogleEnabled(!!s?.external?.google))
+      .catch(() => {});
+  }, [enabled]);
 
   const apply = useCallback(
     async (session: Session | null) => {
@@ -105,6 +120,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         return { error: error.message };
       },
+      googleEnabled,
+      async signInWithGoogle() {
+        const sb = supabaseBrowser();
+        if (!sb) return { error: "Accounts aren't set up on this site yet." };
+        const { error } = await sb.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: `${window.location.origin}/auth/callback` },
+        });
+        return error ? { error: error.message } : {};
+      },
       async signOut() {
         const sb = supabaseBrowser();
         if (!sb) return;
@@ -112,7 +137,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await sb.auth.signOut();
       },
     };
-  }, [state, accountRepo, enabled]);
+  }, [state, accountRepo, enabled, googleEnabled]);
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

@@ -36,6 +36,7 @@ For "new", write:
   - specific and doable in its time, never vague ("Practice birdwatching" is bad; "Identify 3 birds outside your window using the Merlin app" is good);
   - creative and playful: most chits should have a twist, like a constraint, a mini game, a funny angle or a surprising combination ("Dance like a different animal for each song on a 3-song shuffle", "Give a 60-second retirement toast to an object in your room", "Draw what's in your bag as museum artifacts, each with a fancy label"). At most one "watch a tutorial" chit; avoid bland ones like "practice X for 30 minutes";
   - quick and medium chits need no gear purchases; mostly free; no place names or city-specific spots;
+  - don't assume what people have: no yard, garden, balcony or car (say "a nearby park", "a window", "on foot or by transit"), and no supplies or gear lying around, for this hobby or any other (no "with your Lego", "your paints", "your guitar"). Beginner chits should work with things almost everyone has: a phone, paper, a pen, kitchen basics, or a free app or website. If a chit needs something, name the cheap or free way to get it;
   - cover every skill level so beginners and experts both get a full bowl: at least 4 "beginner" (true first steps someone who has never tried it could do today), 3 "intermediate" (assumes the basics) and 2 "advanced" (stretch goals for experienced people); use "any" only for chits that truly suit everyone;
   - tag level, cost, social and setting honestly.
 - why: one encouraging line on why this hobby is worth it.

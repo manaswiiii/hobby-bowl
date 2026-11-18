@@ -100,6 +100,9 @@ export const CHIT_OVERRIDES: Record<string, { text: string; la?: boolean }> = {
   c168: { text: "Record yourself explaining your work or studies, listen back, then redo it better" },
   c171: { text: "Take a new route somewhere you go every day" },
   c180: { text: "Read a novel that retells a myth" },
+  // Don't assume people already own gear for the hobby
+  c0: { text: "Fill one page of a notebook with stickers, washi tape or doodles" },
+  c4: { text: "Do 15 minutes of a free online jigsaw puzzle, or one corner of a real one" },
 };
 
 /** Chits moved out of their original pool (e.g. a wildcard that assumes two hobbies). */
@@ -219,6 +222,13 @@ export const TAG_FIXES: Record<string, Partial<{ level: "any" | "beginner" | "in
   c127: { level: "any" }, // read a translated novel
   c48: { level: "intermediate" }, // flags quiz on a whole continent
   c132: { level: "advanced" }, // whole phone in French for a day
+  // need your own bricks / puzzle / board → not for brand-new beginners
+  c23: { level: "intermediate" },
+  c120: { level: "intermediate" },
+  c117: { level: "intermediate" },
+  c37: { level: "intermediate" },
+  c118: { level: "intermediate" },
+  c202: { level: "intermediate" },
   c128: { level: "intermediate" }, // narrate everything in French
 };
 
@@ -284,12 +294,16 @@ export const EXTRA_CHITS: Record<string, Extra[]> = {
   ],
   puzzle: [
     b("x29", "medium", "Make your own 12-piece puzzle from a cereal box and one of your drawings"),
+    b("x109", "quick", "Turn a photo you love into a free online jigsaw and race the clock"),
+    b("x110", "medium", "Pick up a cheap secondhand puzzle at a thrift store and do just the edges"),
     i("x30", "quick", "Build any 20 pieces without ever looking at the box picture"),
   ],
   lego: [
-    b("x31", "quick", "Build a tiny creature from exactly 10 bricks and give it a name and backstory"),
-    b("x32", "quick", "Build today's breakfast out of bricks"),
-    b("x33", "medium", "Recreate your favorite emoji flat on a baseplate"),
+    b("x31", "quick", "Design a tiny creature on graph paper, one square per brick, so it's ready to build"),
+    b("x32", "quick", "Sketch today's breakfast as a brick build, then try it in a free online brick builder"),
+    b("x33", "medium", "Get a small starter set or a free brick-building app and make your first mini build"),
+    b("x107", "quick", "Watch one speed-build video and write down 3 tricks to try once you have bricks"),
+    b("x108", "big", "Find a library Lego club or a toy store build table and make something there"),
     i("x34", "big", "Build a mini diorama of your room and hide a minifig in it for a friend to find"),
   ],
   "reading novels": [
@@ -400,9 +414,11 @@ export const EXTRA_CHITS: Record<string, Extra[]> = {
   ],
   "martial arts": [b("x95", "quick", "Learn a fighting stance from a beginner video and hold it through one whole song")],
   "skateboarding / roller skating": [
-    b("x96", "quick", "Practice falling safely on grass with your pads on"),
-    b("x97", "quick", "Balance on your board or skates on carpet for one full song"),
-    b("x98", "medium", "Watch a beginner stopping tutorial, then practice it on flat ground"),
+    b("x96", "quick", "Practice falling safely on grass: knees, then hands, then a gentle roll"),
+    b("x97", "quick", "No board yet? Balance on one foot on a pillow for a whole song to train skating balance"),
+    b("x98", "medium", "Watch a beginner stopping tutorial, then try it on flat ground in borrowed or rented skates"),
+    b("x111", "quick", "Compare 3 beginner boards or skates online and write down which you'd pick and why"),
+    b("x112", "big", "Rent skates at a rink or borrow a board and do one slow, proud lap"),
   ],
   volunteering: [
     b("x99", "quick", "Write 3 causes you care about and one tiny thing you could do for each this week"),

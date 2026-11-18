@@ -1,6 +1,6 @@
 {
  "version": 1,
- "revision": "572d0195d08d",
+ "revision": "6f3f393def03",
  "categories": {
   "quick": {
    "label": "Quick",
@@ -920,7 +920,7 @@
     {
      "id": "c0",
      "category": "quick",
-     "text": "Fill one page of your sticker book",
+     "text": "Fill one page of a notebook with stickers, washi tape or doodles",
      "level": "any",
      "cost": "free",
      "setting": "home",
@@ -1161,7 +1161,7 @@
     {
      "id": "c4",
      "category": "quick",
-     "text": "Finish one section or corner of your puzzle",
+     "text": "Do 15 minutes of a free online jigsaw puzzle, or one corner of a real one",
      "level": "beginner",
      "cost": "free",
      "setting": "home",
@@ -1171,7 +1171,7 @@
      "id": "c37",
      "category": "medium",
      "text": "Puzzle marathon — 1 hour",
-     "level": "any",
+     "level": "intermediate",
      "cost": "free",
      "setting": "home",
      "social": "either"
@@ -1180,7 +1180,7 @@
      "id": "c117",
      "category": "quick",
      "text": "Sort puzzle pieces by color while listening to a podcast",
-     "level": "beginner",
+     "level": "intermediate",
      "cost": "free",
      "setting": "home",
      "social": "solo"
@@ -1189,7 +1189,7 @@
      "id": "c118",
      "category": "medium",
      "text": "Puzzle race: you vs a friend vs the timer",
-     "level": "any",
+     "level": "intermediate",
      "cost": "free",
      "setting": "home",
      "social": "friends"
@@ -1207,6 +1207,18 @@
      "id": "x29",
      "category": "medium",
      "text": "Make your own 12-piece puzzle from a cereal box and one of your drawings",
+     "level": "beginner"
+    },
+    {
+     "id": "x109",
+     "category": "quick",
+     "text": "Turn a photo you love into a free online jigsaw and race the clock",
+     "level": "beginner"
+    },
+    {
+     "id": "x110",
+     "category": "medium",
+     "text": "Pick up a cheap secondhand puzzle at a thrift store and do just the edges",
      "level": "beginner"
     },
     {
@@ -1252,7 +1264,7 @@
      "id": "c23",
      "category": "medium",
      "text": "Lego session — 1 hour",
-     "level": "any",
+     "level": "intermediate",
      "cost": "free",
      "setting": "home",
      "social": "solo"
@@ -1270,7 +1282,7 @@
      "id": "c120",
      "category": "quick",
      "text": "Free build: make something from random bricks in 15 min, no instructions",
-     "level": "any",
+     "level": "intermediate",
      "cost": "free",
      "setting": "home",
      "social": "solo"
@@ -1302,19 +1314,31 @@
     {
      "id": "x31",
      "category": "quick",
-     "text": "Build a tiny creature from exactly 10 bricks and give it a name and backstory",
+     "text": "Design a tiny creature on graph paper, one square per brick, so it's ready to build",
      "level": "beginner"
     },
     {
      "id": "x32",
      "category": "quick",
-     "text": "Build today's breakfast out of bricks",
+     "text": "Sketch today's breakfast as a brick build, then try it in a free online brick builder",
      "level": "beginner"
     },
     {
      "id": "x33",
      "category": "medium",
-     "text": "Recreate your favorite emoji flat on a baseplate",
+     "text": "Get a small starter set or a free brick-building app and make your first mini build",
+     "level": "beginner"
+    },
+    {
+     "id": "x107",
+     "category": "quick",
+     "text": "Watch one speed-build video and write down 3 tricks to try once you have bricks",
+     "level": "beginner"
+    },
+    {
+     "id": "x108",
+     "category": "big",
+     "text": "Find a library Lego club or a toy store build table and make something there",
      "level": "beginner"
     },
     {
@@ -3741,7 +3765,7 @@
      "id": "c202",
      "category": "quick",
      "text": "15 min of balance and pushing practice",
-     "level": "beginner",
+     "level": "intermediate",
      "cost": "free",
      "setting": "out",
      "social": "solo"
@@ -3773,19 +3797,31 @@
     {
      "id": "x96",
      "category": "quick",
-     "text": "Practice falling safely on grass with your pads on",
+     "text": "Practice falling safely on grass: knees, then hands, then a gentle roll",
      "level": "beginner"
     },
     {
      "id": "x97",
      "category": "quick",
-     "text": "Balance on your board or skates on carpet for one full song",
+     "text": "No board yet? Balance on one foot on a pillow for a whole song to train skating balance",
      "level": "beginner"
     },
     {
      "id": "x98",
      "category": "medium",
-     "text": "Watch a beginner stopping tutorial, then practice it on flat ground",
+     "text": "Watch a beginner stopping tutorial, then try it on flat ground in borrowed or rented skates",
+     "level": "beginner"
+    },
+    {
+     "id": "x111",
+     "category": "quick",
+     "text": "Compare 3 beginner boards or skates online and write down which you'd pick and why",
+     "level": "beginner"
+    },
+    {
+     "id": "x112",
+     "category": "big",
+     "text": "Rent skates at a rink or borrow a board and do one slow, proud lap",
      "level": "beginner"
     }
    ]

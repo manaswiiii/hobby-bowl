@@ -35,7 +35,8 @@ export function HobbyInput({
   hideChips?: boolean;
 }) {
   const [text, setText] = useState("");
-  const [active, setActive] = useState(0);
+  /** -1 = nothing chosen: Enter adds exactly what was typed. Arrows/hover pick a suggestion. */
+  const [active, setActive] = useState(-1);
   const [open, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const id = useId();
@@ -60,7 +61,7 @@ export function HobbyInput({
   const add = (input: string) => {
     const chip = toChip(input);
     setText("");
-    setActive(0);
+    setActive(-1);
     if (!chip || chips.some((c) => c.key === chip.key)) return;
     onChange([...chips, chip]);
   };
@@ -98,7 +99,7 @@ export function HobbyInput({
           aria-expanded={showList && options.length > 0}
           aria-controls={listId}
           aria-autocomplete="list"
-          aria-activedescendant={showList && options.length ? `${listId}-${active}` : undefined}
+          aria-activedescendant={showList && active >= 0 && options.length ? `${listId}-${active}` : undefined}
           autoComplete="off"
           className="field w-full py-3 text-base"
           placeholder={placeholder}
@@ -107,7 +108,7 @@ export function HobbyInput({
             const v = e.target.value;
             if (v.endsWith(",")) return add(v.slice(0, -1));
             setText(v);
-            setActive(0);
+            setActive(-1);
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
@@ -118,10 +119,10 @@ export function HobbyInput({
               setActive((a) => (a + 1) % options.length);
             } else if (e.key === "ArrowUp" && options.length) {
               e.preventDefault();
-              setActive((a) => (a - 1 + options.length) % options.length);
+              setActive((a) => (a <= 0 ? options.length - 1 : a - 1));
             } else if (e.key === "Enter") {
               e.preventDefault();
-              const o = options[active];
+              const o = active >= 0 ? options[active] : undefined;
               if (o) add(o.name);
               else if (text.trim()) add(text);
             } else if (e.key === "Escape") {
