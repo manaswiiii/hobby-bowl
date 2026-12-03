@@ -120,6 +120,10 @@ The UI only talks to the `domain/` and `repos/` interfaces. Signed out, the bowl
 
 Hobby Bowl stores as little as it can, shows no ads and sells nothing. Only the *name* of a new hobby is sent to Claude. Details: [Privacy](https://hobby-bowl.vercel.app/privacy) · [Terms](https://hobby-bowl.vercel.app/terms)
 
+## 📄 License
+
+[MIT](LICENSE): use it, remix it, build on it, just keep the copyright notice.
+
 <div align="center">
 
 ---
