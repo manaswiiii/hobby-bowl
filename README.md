@@ -21,14 +21,14 @@ Deciding **what** to do takes more energy than doing it. Hobby Bowl takes the de
 1. ✍️ **Type your hobbies.** Anything at all, and tell us if you're a beginner, intermediate or expert.
 2. 🥣 **Get your bowl.** Each hobby turns into little paper chits: specific, doable activities sized to the time you have.
    Not "sketching", but *"Blind contour: draw someone across the room without looking at the paper."*
-3. 🎲 **Pick your time, draw, do it.** One put-back allowed. After that, the chit is yours. 💪
+3. 🎲 **Pick your time, draw, do it.** Up to three put-backs. After that, the chit is yours. 💪
 
 Stuck? Every chit has a **💡 How do I start?** guide: why it's worth it, 3 tiny first steps, and links to good free resources.
 
 ## 🍡 Features
 
 - 🎲 **The draw.** Bowl shake, springy chit pop, never the same chit twice in a row, nudges toward hobbies you haven't touched lately; wildcards stay a rare treat
-- ↩️ **The put-back rule.** One put-back per draw, then the next one is locked in (no rerolling your way out of it)
+- ↩️ **The put-back rule.** Up to three put-backs per draw, then the next one is locked in (no rerolling your way out of it)
 - ✅ **Did it!** Little confetti, an optional note, a streak 🔥, and a reset button when you want a fresh start
 - 🌱 **Your level, per hobby.** Beginners get real first steps (no gear, yard or car assumed), experts get stretch goals
 - ✨ **AI chits for any hobby.** Not in the curated library? Your bowl fills instantly, and Claude writes fresh, playful chits plus a starter guide in the background. Every link is checked, and the result is cached so the next person gets it for free

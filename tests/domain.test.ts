@@ -11,6 +11,7 @@ import {
   isLocked,
   NEW_SESSION,
   poolFor,
+  PUT_BACKS,
 } from "@/domain/draw";
 import { guideSections } from "@/domain/guide";
 import { matchHobby, suggestHobbies } from "@/domain/normalize";
@@ -181,19 +182,23 @@ describe("draw", () => {
 });
 
 describe("put-back rule", () => {
-  const chit = { id: "a" } as UserChit;
-  it("one put-back per cycle, then locked until Did it!", () => {
-    let s = afterDraw(NEW_SESSION, chit);
+  const chit = (id: string) => ({ id }) as UserChit;
+  it(`${PUT_BACKS} put-backs per cycle, then locked until Did it!`, () => {
+    expect(PUT_BACKS).toBe(3);
+    let s = afterDraw(NEW_SESSION, chit("a"));
     expect(canDraw(s)).toBe(false);
-    expect(canPutBack(s)).toBe(true);
-    s = afterPutBack(s);
-    s = afterDraw(s, { id: "b" } as UserChit);
+    for (let i = 0; i < PUT_BACKS; i++) {
+      expect(canPutBack(s)).toBe(true);
+      expect(isLocked(s)).toBe(false);
+      s = afterDraw(afterPutBack(s), chit(`n${i}`));
+    }
+    expect(s.putBacksLeft).toBe(0);
     expect(canPutBack(s)).toBe(false);
     expect(isLocked(s)).toBe(true);
     expect(afterPutBack(s)).toBe(s); // no-op
     s = afterDone(s);
     expect(canDraw(s)).toBe(true);
-    expect(s.putBacksLeft).toBe(1);
+    expect(s.putBacksLeft).toBe(PUT_BACKS);
   });
 });
 

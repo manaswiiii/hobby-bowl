@@ -73,7 +73,10 @@ export function drawChit({ chits, filter, lastId, done, focusKeys = [], now = ne
 
 // ---------- session (put-back rule) ----------
 
-export const NEW_SESSION: DrawSession = { currentId: null, lastId: null, putBacksLeft: 1 };
+/** Put-backs allowed per draw cycle; after the last one, the next chit is locked in. */
+export const PUT_BACKS = 3;
+
+export const NEW_SESSION: DrawSession = { currentId: null, lastId: null, putBacksLeft: PUT_BACKS };
 
 export const canDraw = (s: DrawSession) => s.currentId === null;
 export const canPutBack = (s: DrawSession) => s.currentId !== null && s.putBacksLeft > 0;
@@ -91,5 +94,5 @@ export function afterPutBack(s: DrawSession): DrawSession {
 }
 
 export function afterDone(s: DrawSession): DrawSession {
-  return { ...s, currentId: null, putBacksLeft: 1 };
+  return { ...s, currentId: null, putBacksLeft: PUT_BACKS };
 }

@@ -4,7 +4,7 @@ import { DemoBowl, HeroCta, LandingNav } from "./landing-client";
 const STEPS = [
   { emoji: "✍️", title: "Type your hobbies", body: "Guitar, Korean, Lego, birdwatching. Anything you keep meaning to get into." },
   { emoji: "🥣", title: "Get your bowl", body: "Each hobby becomes a handful of specific, doable chits for 15 minutes, an hour or an afternoon." },
-  { emoji: "🎲", title: "Draw one and do it", body: "Pick how much time you've got and draw. One put-back allowed, then it's yours." },
+  { emoji: "🎲", title: "Draw one and do it", body: "Pick how much time you've got and draw. Three put-backs allowed, then it's yours." },
 ];
 
 export default function Home() {

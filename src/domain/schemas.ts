@@ -157,7 +157,7 @@ export type DoneEntry = z.infer<typeof DoneEntry>;
 export const DrawSession = z.object({
   currentId: z.string().nullable(),
   lastId: z.string().nullable(),
-  putBacksLeft: z.number().int().min(0).max(1),
+  putBacksLeft: z.number().int().min(0).max(3),
 });
 export type DrawSession = z.infer<typeof DrawSession>;
 

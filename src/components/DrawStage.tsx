@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
-import { canPutBack, isLocked, poolFor, type Filter } from "@/domain/draw";
+import { canPutBack, isLocked, poolFor, type Filter, PUT_BACKS } from "@/domain/draw";
 import { hobbyLabel } from "@/domain/guide";
 import type { DoneEntry } from "@/domain/schemas";
 import { doneThisWeek, streak } from "@/domain/stats";
@@ -64,7 +64,7 @@ export function DrawStage({ demo = false }: { demo?: boolean }) {
   const putBackLeft = canPutBack(session);
   const locked = isLocked(session);
 
-  let rule = "Rule: you can put back one chit. After that, you do the next one you draw.";
+  let rule = `Rule: you can put back up to ${PUT_BACKS} chits. After that, you do the next one you draw.`;
   if (celebrate) rule = "Nice! 🎉 Logged. Draw another whenever you're ready.";
   else if (locked) rule = "No more put-backs: this one's yours. 💪";
   else if (pool.length === 0) rule = "No chits for this filter. Try another one, or add your own.";
@@ -108,7 +108,7 @@ export function DrawStage({ demo = false }: { demo?: boolean }) {
           Draw a chit
         </button>
         <button type="button" className="btn-ghost cursor-pointer" onClick={onPutBack} disabled={!putBackLeft}>
-          ↩︎ {current && session.putBacksLeft === 0 ? "No put-backs left" : "Put back (1 left)"}
+          ↩︎ {current && session.putBacksLeft === 0 ? "No put-backs left" : `Put back (${session.putBacksLeft} left)`}
         </button>
         <button type="button" className="btn-ghost cursor-pointer" onClick={onDone} disabled={!current}>
           ✅ Did it!
