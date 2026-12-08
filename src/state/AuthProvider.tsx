@@ -23,7 +23,10 @@ export type AuthApi = AuthState & {
   sendMagicLink(email: string): Promise<{ error?: string }>;
   /** Google is switched on in Supabase (checked at runtime, so the button never shows broken). */
   googleEnabled: boolean;
-  signInWithGoogle(): Promise<{ error?: string }>;
+  /** Finish Google sign-in with the ID token from Google's button on our page (shows our domain to Google). */
+  signInWithGoogleToken(token: string, nonce: string): Promise<{ error?: string }>;
+  /** Fallback if Google's button can't load: redirect through Supabase (shows the Supabase domain). */
+  signInWithGoogleRedirect(): Promise<{ error?: string }>;
   signOut(): Promise<void>;
 };
 
@@ -121,7 +124,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { error: error.message };
       },
       googleEnabled,
-      async signInWithGoogle() {
+      async signInWithGoogleToken(token, nonce) {
+        const sb = supabaseBrowser();
+        if (!sb) return { error: "Accounts aren't set up on this site yet." };
+        const { error } = await sb.auth.signInWithIdToken({ provider: "google", token, nonce });
+        return error ? { error: error.message } : {};
+      },
+      async signInWithGoogleRedirect() {
         const sb = supabaseBrowser();
         if (!sb) return { error: "Accounts aren't set up on this site yet." };
         const { error } = await sb.auth.signInWithOAuth({

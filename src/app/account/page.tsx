@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Header } from "@/components/Header";
+import { GOOGLE_CLIENT_ID, loadGoogleIdentity, makeNonce } from "@/lib/googleSignIn";
 import { useAuth } from "@/state/AuthProvider";
 
 export default function AccountPage() {
@@ -72,22 +73,7 @@ function SignIn() {
       </ul>
       {auth.googleEnabled && (
         <>
-          <button
-            type="button"
-            className="btn-ghost mt-5 w-full cursor-pointer gap-2.5"
-            disabled={busy}
-            onClick={async () => {
-              setBusy(true);
-              setError(null);
-              const res = await auth.signInWithGoogle(); // navigates to Google on success
-              if (res.error) {
-                setError(res.error);
-                setBusy(false);
-              }
-            }}
-          >
-            <GoogleMark /> Continue with Google
-          </button>
+          <GoogleButton onError={setError} />
           <div className="mt-4 flex items-center gap-3 text-sm text-muted" aria-hidden>
             <span className="h-px flex-1 bg-line" />
             or get an email link
@@ -166,6 +152,82 @@ function SignedIn({ email }: { email: string }) {
       </div>
       <p className="mt-4 text-sm text-muted">Signing out removes the bowl from this device only. It stays in your account.</p>
     </section>
+  );
+}
+
+/**
+ * Google's own sign-in button, rendered on our page so Google shows hobby-bowl.vercel.app.
+ * If Google's script can't load (blocked, offline), falls back to the redirect flow.
+ */
+function GoogleButton({ onError }: { onError: (msg: string | null) => void }) {
+  const auth = useAuth();
+  const router = useRouter();
+  const box = useRef<HTMLDivElement>(null);
+  const [fallback, setFallback] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const { signInWithGoogleToken } = auth;
+
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      try {
+        const [gid, nonce] = await Promise.all([loadGoogleIdentity(), makeNonce()]);
+        if (!live || !box.current) return;
+        gid.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          nonce: nonce.hashed,
+          ux_mode: "popup",
+          context: "signin",
+          callback: async ({ credential }) => {
+            if (!credential) return onError("Google sign-in was cancelled.");
+            setBusy(true);
+            onError(null);
+            const res = await signInWithGoogleToken(credential, nonce.raw);
+            if (res.error) {
+              setBusy(false);
+              onError(res.error);
+            } else {
+              router.push("/bowl");
+            }
+          },
+        });
+        gid.renderButton(box.current, {
+          theme: "outline",
+          size: "large",
+          text: "continue_with",
+          shape: "pill",
+          logo_alignment: "center",
+          width: Math.min(400, box.current.offsetWidth || 320),
+        });
+      } catch {
+        if (live) setFallback(true);
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [signInWithGoogleToken, onError, router]);
+
+  if (fallback) {
+    return (
+      <button
+        type="button"
+        className="btn-ghost mt-5 w-full cursor-pointer gap-2.5"
+        onClick={async () => {
+          onError(null);
+          const res = await auth.signInWithGoogleRedirect();
+          if (res.error) onError(res.error);
+        }}
+      >
+        <GoogleMark /> Continue with Google
+      </button>
+    );
+  }
+  return (
+    <div className="mt-5 flex min-h-[44px] justify-center" aria-busy={busy}>
+      {busy ? <p className="py-2 text-muted">Signing you in…</p> : null}
+      <div ref={box} className={`w-full max-w-[400px] ${busy ? "hidden" : ""}`} />
+    </div>
   );
 }
 
